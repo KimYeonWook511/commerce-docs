@@ -1,6 +1,6 @@
 # commerce-docs
 
-commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 쓰고, PRD를 기능으로 나눠 기능마다 요구·시나리오·계약을 확정한 뒤 버전 태그로 동결한다. 어떻게 만들지는 구현 저장소(`commerce-server`, `commerce-frontend`)가 정하고, 각 저장소는 동결된 태그를 기준으로 구현한다.
+commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 쓰고 PRD를 기능으로 나눠 기능마다 요구·시나리오·계약을 확정한 뒤 버전 태그로 동결한다. 어떻게 만들지는 구현 저장소(`commerce-server`, `commerce-frontend`)가 정하고 각 저장소는 동결된 태그를 기준으로 구현한다.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart TD
 
 | 단계 | 하는 일 | 산출물 | skill |
 | --- | --- | --- | --- |
-| 1. PRD | PRD를 쓰고, 크게 고친 뒤에는 가정과 실패 위험을 점검한다 | `prd/` | `/pm-execution:create-prd`, `/pm-execution:strategy-red-team`, `/pm-execution:pre-mortem`, `/humanize-korean:humanize-korean` |
+| 1. PRD | PRD를 쓰고 크게 고친 뒤에는 가정과 실패 위험을 점검한다 | `prd/` | `/pm-execution:create-prd`, `/pm-execution:strategy-red-team`, `/pm-execution:pre-mortem`, `/humanize-korean:humanize-korean` |
 | 2. 기능 나누기 | PRD 항목을 기능에 대응시키고 기능 사이의 경계를 정한다 | `features/index.md` | `/spec-harness:feature` |
 | 3. 기능 spec 확정 | 요구·시나리오·계약을 쓰고 검사한다 | `features/F01-<slug>/`, `domain/`, `glossary.md`, `api/openapi.yaml`, `adr/` | `/spec-harness:feature` |
 | 4. 동결 | 확정한 기능 spec에 태그를 붙인다 | 태그 `F01-v1`, `CHANGELOG.md` | `/spec-harness:feature` |

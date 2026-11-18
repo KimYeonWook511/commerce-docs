@@ -32,9 +32,9 @@ commerce 쇼핑몰의 PRD와 기능 spec을 두는 docs 저장소다.
 
 ## PRD
 
-쇼핑몰 전체 PRD는 `prd/README.md`, 영역 PRD는 `prd/<영역>.md`다. 목표·사용자·지표가 따로 서는 일은 영역 PRD를 새로 쓰고, 아니면 기존 PRD를 고친다. 영역 PRD는 전체 PRD의 "원칙과 하지 않는 것"을 따른다.
+쇼핑몰 전체 PRD는 `prd/README.md`, 영역 PRD는 `prd/<영역>.md`다. 목표·사용자·지표가 따로 서는 일은 영역 PRD를 새로 쓰고 아니면 기존 PRD를 고친다. 영역 PRD는 전체 PRD의 "원칙과 하지 않는 것"을 따른다.
 
-PRD를 새로 쓰면 `/pm-execution:create-prd`로 시작하고, 새로 쓰거나 크게 고친 뒤에는 `/pm-execution:strategy-red-team`·`/pm-execution:pre-mortem`으로 점검한다.
+PRD를 새로 쓰면 `/pm-execution:create-prd`로 시작하고 새로 쓰거나 크게 고친 뒤에는 `/pm-execution:strategy-red-team`·`/pm-execution:pre-mortem`으로 점검한다.
 
 ---
 
@@ -50,7 +50,7 @@ PRD를 새로 쓰면 `/pm-execution:create-prd`로 시작하고, 새로 쓰거�
 - 같은 규칙을 여러 곳에 반복하지 않는다. 정본은 한 곳에 두고 나머지는 그곳을 가리킨다.
 - 없어진 단계·옛 이름을 남기지 않는다.
 - 서식을 보여 주거나 판단이 갈리는 경계를 가르는 예시는 남긴다.
-- 표준 기술 용어(멱등, 단일 출처 등)는 그대로 쓰고, 흔치 않은 비유·축약·난해한 표현은 풀어 쓴다. 기준은 "누가 읽어도 바로 이해되는가"다.
+- 표준 기술 용어(멱등, 단일 출처 등)는 그대로 쓰고 흔치 않은 비유·축약·난해한 표현은 풀어 쓴다. 기준은 "누가 읽어도 바로 이해되는가"다.
 - 영문 용어 뒤 조사는 붙여 쓴다(`token이`, `API로`). 의존명사(`자체`, `간`, `등`)와 일반 명사는 띄어 쓴다(`token 갱신`, `API 간`).
 - 한국어는 `\uXXXX`로 이스케이프하지 않고 UTF-8 글자 그대로 쓴다. 파일에 쓸 때도 같다(`json.dump`는 `ensure_ascii=False`).
 - README·`CLAUDE.md`·`conventions/`·`prd/`의 PRD는 `##` 섹션 사이에 `---` 구분선을 넣는다. 기능 spec과 ADR은 각자의 템플릿 서식을 따른다.
