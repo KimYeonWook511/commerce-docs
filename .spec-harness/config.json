@@ -1,0 +1,5 @@
+{
+  "workspace": {
+    "types": ["prd", "spec", "docs", "chore"]
+  }
+}
