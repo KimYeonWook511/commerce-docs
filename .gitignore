@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.vscode/
+
+.claude/settings.local.json
+
+/worktrees/
+/.spec-harness/run/
+features/*/workflow-checklist.json
+
+.log4brains/
