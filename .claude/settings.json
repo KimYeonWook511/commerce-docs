@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "KimYeonWook511-harness": {
+      "source": {
+        "source": "github",
+        "repo": "KimYeonWook511/spec-harness-plugin"
+      }
+    },
+    "im-not-ai": {
+      "source": {
+        "source": "github",
+        "repo": "epoko77-ai/im-not-ai"
+      }
+    },
+    "pm-skills": {
+      "source": {
+        "source": "github",
+        "repo": "phuryn/pm-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "spec-harness@KimYeonWook511-harness": true,
+    "humanize-korean@im-not-ai": true,
+    "pm-execution@pm-skills": true
+  }
+}
