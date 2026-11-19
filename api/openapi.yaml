@@ -10,7 +10,7 @@ paths:
   /payments:
     post:
       summary: 결제 시작
-      description: F01 contract.md "결제 시작"
+      description: F01 contract.md "엔드포인트"
       operationId: startPayment
       security:
         - bearerAuth: []
@@ -43,7 +43,7 @@ paths:
   /payments/{paymentNumber}/approve:
     post:
       summary: 승인 요청
-      description: F01 contract.md "승인 요청"
+      description: F01 contract.md "엔드포인트"
       operationId: approvePayment
       security:
         - bearerAuth: []
@@ -76,7 +76,7 @@ paths:
   /payments/{paymentNumber}:
     get:
       summary: 결제 상태 조회
-      description: F01 contract.md "결제 상태 조회"
+      description: F01 contract.md "엔드포인트"
       operationId: getPayment
       security:
         - bearerAuth: []
@@ -129,7 +129,7 @@ components:
   schemas:
     PaymentNumber:
       type: string
-      description: 형식과 형식이 다를 때의 오류는 contract.md "입력 제약"
+      description: 결제 번호. 형식과 형식이 다를 때의 오류는 contract.md "입력 제약"
 
     PaymentStatus:
       type: string
@@ -143,6 +143,7 @@ components:
           type: integer
           format: int64
           minimum: 1
+          description: 주문 번호
         provider:
           type: string
           description: 결제 방식. 받는 값과 다른 값일 때의 오류는 contract.md "입력 제약"
@@ -155,6 +156,7 @@ components:
           type: string
           minLength: 1
           maxLength: 200
+          description: 결제 키
         amount:
           type: integer
           format: int64
