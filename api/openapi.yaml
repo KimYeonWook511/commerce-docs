@@ -1,0 +1,249 @@
+openapi: 3.1.0
+info:
+  title: commerce API
+  version: F01-v1
+  description: |
+    기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
+    응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
+
+paths:
+  /payments:
+    post:
+      summary: 결제 시작
+      description: F01 contract.md "엔드포인트"
+      operationId: startPayment
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentStartRequest'
+      responses:
+        '200':
+          description: 새 결제 시도, 또는 같은 요청 키에 묶인 결제 시도
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentStartEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /payments/{paymentNumber}/approve:
+    post:
+      summary: 승인 요청
+      description: F01 contract.md "엔드포인트"
+      operationId: approvePayment
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PaymentNumber'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentApproveRequest'
+      responses:
+        '200':
+          description: 결제 시도의 지금 상태. 뜻은 contract.md "엔드포인트"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /payments/{paymentNumber}:
+    get:
+      summary: 결제 상태 조회
+      description: F01 contract.md "엔드포인트"
+      operationId: getPayment
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PaymentNumber'
+      responses:
+        '200':
+          description: 결제 시도의 지금 상태
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+    PaymentNumber:
+      name: paymentNumber
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/PaymentNumber'
+
+  responses:
+    Error:
+      description: 실패. code 값과 뜻은 contract.md "오류"
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+
+  schemas:
+    PaymentNumber:
+      type: string
+      description: 결제 번호. 형식과 형식이 다를 때의 오류는 contract.md "입력 제약"
+
+    PaymentStatus:
+      type: string
+      enum: [READY, PENDING, SUCCEEDED, FAILED, REJECTED, EXPIRED]
+
+    PaymentStartRequest:
+      type: object
+      required: [orderId, provider]
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          minimum: 1
+          description: 주문 번호
+        provider:
+          type: string
+          description: 결제 방식. 받는 값과 다른 값일 때의 오류는 contract.md "입력 제약"
+
+    PaymentApproveRequest:
+      type: object
+      required: [paymentKey, amount]
+      properties:
+        paymentKey:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: 결제 키
+        amount:
+          type: integer
+          format: int64
+          minimum: 1
+          description: 결제창 금액(원)
+
+    PaymentStart:
+      allOf:
+        - $ref: '#/components/schemas/Payment'
+        - type: object
+          required: [amount]
+          properties:
+            amount:
+              type: integer
+              format: int64
+              description: 결제 금액(원)
+
+    Payment:
+      type: object
+      required: [paymentNumber, status]
+      if:
+        properties:
+          status:
+            const: REJECTED
+      then:
+        required: [refundAmount]
+      properties:
+        paymentNumber:
+          $ref: '#/components/schemas/PaymentNumber'
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+        failureReason:
+          type: string
+          description: 결제사가 승인을 거절한 FAILED에만 있다. 구매자에게 보일 수 있는 거절 사유
+        refundAmount:
+          type: integer
+          format: int64
+          description: REJECTED에만 있다. 돌려줄 금액(원)
+
+    PaymentStartEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/PaymentStart'
+
+    PaymentEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/Payment'
+
+    ErrorEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          enum:
+            - INVALID_REQUEST
+            - UNAUTHORIZED
+            - INTERNAL_ERROR
+            - PAYMENT_PG_NOT_SUPPORTED
+            - ORDER_NOT_FOUND
+            - PAYMENT_NOT_FOUND
+            - PAYMENT_IDEMPOTENCY_KEY_CONFLICT
+            - ORDER_ALREADY_PAID
+            - PAYMENT_RESULT_PENDING
+            - ORDER_NOT_PAYABLE
+            - PAYMENT_ATTEMPT_CLOSED
+        message:
+          type: string
+        data:
+          description: INVALID_REQUEST일 때만 필드별 사유를 담고, 그 밖에는 null이다
+          oneOf:
+            - type: 'null'
+            - type: object
+              additionalProperties:
+                type: string
