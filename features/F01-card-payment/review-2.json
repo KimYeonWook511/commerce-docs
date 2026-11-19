@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-19T23:48:54+09:00",
-  "closed_at": "2026-11-20T00:42:16.588007+09:00",
+  "closed_at": "2026-11-20T00:44:46.904139+09:00",
   "inspectors": [
     "traceability",
     "domain",
@@ -467,7 +467,7 @@
     "spec.md": "cd0714025752",
     "scenarios.md": "bf2b0709cead",
     "contract.md": "01d36ff4424a",
-    "/glossary.md": "a55efccc7c92",
+    "/glossary.md": "ef11df263859",
     "/domain/order.md": "fc1f8e0713ba",
     "/domain/payment.md": "01de25d745f2",
     "/api/openapi.yaml": "aa3d16a16a0d"
@@ -830,7 +830,7 @@
       "/glossary.md",
       "contract.md"
     ],
-    "reason": "2회차 MEDIUM·LOW 9건을 고쳤다. 요청 키 규칙을 한 줄로 모으고, 승인 가능 시간 조건을 빼고, 주문 PAID 표시 불변식·결제 방식 조건·주문 번호 용어·domain 문구·관련 요구 기준을 맞췄다. CRITICAL·HIGH가 없어 사용자 확인 뒤 3회차 없이 닫는다 / PR 리뷰 반영(사용자 확인): domain 요청 순서 표에 로그인 다음 입력 검증 줄을 더하고, openapi 버전을 F01-v1로, ADR의 버전 표현을 고치고, 용어집에 결제 필드 식별자와 거절 사유를 더했다",
-    "at": "2026-11-20T00:42:16.586961+09:00"
+    "reason": "2회차 MEDIUM·LOW 9건을 고쳤다. 요청 키 규칙을 한 줄로 모으고, 승인 가능 시간 조건을 빼고, 주문 PAID 표시 불변식·결제 방식 조건·주문 번호 용어·domain 문구·관련 요구 기준을 맞췄다. CRITICAL·HIGH가 없어 사용자 확인 뒤 3회차 없이 닫는다 / PR 리뷰 반영(사용자 확인): domain 요청 순서 표에 로그인 다음 입력 검증 줄을 더하고, openapi 버전을 F01-v1로, ADR의 버전 표현을 고치고, 용어집에 결제 필드 식별자와 거절 사유를 더했다 / 용어집 요청 키에 Idempotency-Key를 적었다",
+    "at": "2026-11-20T00:44:46.903481+09:00"
   }
 }
