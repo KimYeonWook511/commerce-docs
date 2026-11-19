@@ -29,4 +29,4 @@
 
 - `PAID`인 주문에는 `SUCCEEDED`인 결제 시도가 정확히 하나 있다.
 - 취소된 수량은 주문 수량을 넘지 않는다.
-- 결제 시도가 `SUCCEEDED`로 보이면 그 주문은 `PAID`로 보인다.
+- 결제 시도가 `SUCCEEDED`로 보이면 그 주문은 `PAID`나 `CANCELED`로 보인다.
