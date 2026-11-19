@@ -26,7 +26,7 @@ commerce 쇼핑몰의 PRD와 기능 spec을 두는 docs 저장소다.
 
 ## 태그
 
-태그는 `/spec-harness:feature` skill의 Freeze 단계에서만 만든다(`F<번호>-v<N>`). 손으로 만들거나 옮기지 않는다.
+태그는 `/spec-harness:feature` skill의 Freeze 단계에서만 만든다(`F<번호>-v<N>` 또는 `F<번호>-v<N>.<M>`). 손으로 만들거나 옮기지 않는다.
 
 ---
 
