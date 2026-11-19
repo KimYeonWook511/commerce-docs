@@ -57,7 +57,7 @@ paths:
               $ref: '#/components/schemas/PaymentApproveRequest'
       responses:
         '200':
-          description: 결제 시도의 지금 상태. 확인 중·실패·받아들이지 않음도 200이다
+          description: 결제 시도의 지금 상태. 뜻은 contract.md "엔드포인트"
           content:
             application/json:
               schema:
@@ -129,9 +129,7 @@ components:
   schemas:
     PaymentNumber:
       type: string
-      minLength: 6
-      maxLength: 64
-      pattern: '^[A-Za-z0-9_=-]+$'
+      description: 형식과 형식이 다를 때의 오류는 contract.md "입력 제약"
 
     PaymentStatus:
       type: string
@@ -147,7 +145,7 @@ components:
           minimum: 1
         provider:
           type: string
-          enum: [TOSSPAYMENTS]
+          description: 결제 방식. 받는 값과 다른 값일 때의 오류는 contract.md "입력 제약"
 
     PaymentApproveRequest:
       type: object
@@ -177,6 +175,12 @@ components:
     Payment:
       type: object
       required: [paymentNumber, status]
+      if:
+        properties:
+          status:
+            const: REJECTED
+      then:
+        required: [refundAmount]
       properties:
         paymentNumber:
           $ref: '#/components/schemas/PaymentNumber'
@@ -184,11 +188,11 @@ components:
           $ref: '#/components/schemas/PaymentStatus'
         failureReason:
           type: string
-          description: status가 FAILED일 때만 있다. 구매자에게 보일 수 있는 거절 사유
+          description: 결제사가 승인을 거절한 FAILED에만 있다. 구매자에게 보일 수 있는 거절 사유
         refundAmount:
           type: integer
           format: int64
-          description: status가 REJECTED일 때만 있다. 돌려줄 금액(원)
+          description: REJECTED에만 있다. 돌려줄 금액(원)
 
     PaymentStartEnvelope:
       type: object
@@ -230,7 +234,7 @@ components:
             - PAYMENT_IDEMPOTENCY_KEY_CONFLICT
             - ORDER_ALREADY_PAID
             - PAYMENT_RESULT_PENDING
-            - PAYMENT_ORDER_EXPIRED
+            - ORDER_NOT_PAYABLE
             - PAYMENT_ATTEMPT_CLOSED
         message:
           type: string
