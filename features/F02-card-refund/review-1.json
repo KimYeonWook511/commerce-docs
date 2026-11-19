@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-20T03:50:41+09:00",
+  "generated_at": "2026-11-20T03:54:50+09:00",
   "closed_at": null,
   "inspectors": [
     "traceability",
@@ -9,27 +9,22 @@
     "rules",
     "clarity"
   ],
-  "round": 3,
+  "round": 4,
   "findings": [
     {
       "id": "H1",
       "severity": "HIGH",
-      "category": "전이 조건 불일치",
-      "location": "domain/refund.md#식별·#전이, spec.md#F02-FR-008·F02-SC-005",
-      "summary": "다시 확인한 결과가 세 분류와 맞지 않고 '결제사가 응답한다'의 뜻이 없어, 남이 먼저 취소한 결제의 환불이 1시간과 15일 사이에서 갈린다",
-      "recommendation": "결제사 답을 성립·닿지 않음·확실한 거절·판단할 수 없음 넷으로 정하고 '결제사가 응답한다'를 앞 셋 가운데 하나가 돌아오는 것으로 정의해, 1시간 보장을 그 응답에만 건다",
+      "category": "상태 전이 막힘",
+      "location": "domain/refund.md#식별·#전이",
+      "summary": "일시적으로 거절된 환불은 다시 확인해도 판단할 수 없음이라 다시 보낼 전이가 없다",
+      "recommendation": "'닿지 않음'을 '다시 보낼 수 있음'(닿지 않음과 일시적 거절)으로 넓힌다",
       "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "HIGH"
-        },
         {
           "inspector": "domain",
           "severity": "HIGH"
         }
       ],
       "merged_from": [
-        "clarity C1",
         "domain D1"
       ],
       "origin": "changed",
@@ -41,17 +36,22 @@
     {
       "id": "M1",
       "severity": "MEDIUM",
-      "category": "외부 응답 분류 경계",
-      "location": "domain/refund.md#식별",
-      "summary": "거절 사유가 담겼다는 이유만으로 일시적인 거절도 확실한 거절이 된다",
-      "recommendation": "확실한 거절을 '다시 보내도 받아들여질 수 없는 답'으로 좁히고 일시적 거절은 판단할 수 없음에 넣는다",
+      "category": "측정 기준 없음",
+      "location": "domain/refund.md#식별, spec.md#F02-FR-008·F02-SC-005, scenarios.md",
+      "summary": "'결제사가 응답한다'가 답 하나 기준이라 1시간 약속의 구간이 정해지지 않고 문구가 곳마다 다르다",
+      "recommendation": "열린 때부터 1시간 동안 다시 확인할 때마다 분류 가능한 답이 돌아오는 것으로 정의하고 1시간 약속이 모두 이 정의를 가리키게 한다",
       "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        },
         {
           "inspector": "concurrency",
           "severity": "MEDIUM"
         }
       ],
       "merged_from": [
+        "clarity C2",
         "concurrency C1"
       ],
       "origin": "changed",
@@ -63,10 +63,54 @@
     {
       "id": "M2",
       "severity": "MEDIUM",
-      "category": "플랫폼 내부 섞임",
-      "location": "spec.md#가정",
-      "summary": "서버가 결제사 취소를 가르는 방법이 가정에 다시 들어왔다",
-      "recommendation": "가정에는 결제사의 동작만 남기고 서버 방법 문장과 '멱등키'라는 말을 뺀다",
+      "category": "다르게 읽히는 문장",
+      "location": "spec.md#F02-FR-008",
+      "summary": "FR-008의 1시간 문장이 성립 응답까지 사람이 처리로 가는 것처럼 읽힌다",
+      "recommendation": "주어를 '확실한 거절인 환불'로 좁힌다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "merged_from": [
+        "clarity C1"
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M3",
+      "severity": "MEDIUM",
+      "category": "다르게 읽히는 문장",
+      "location": "scenarios.md#F02-SCN-025",
+      "summary": "'같은 취소 요청 키로 다시 보낸 두 취소'가 키 하나를 공유하는 것으로 읽힌다",
+      "recommendation": "'각자의 취소 요청 키로'로 고친다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "merged_from": [
+        "clarity C3"
+      ],
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M4",
+      "severity": "MEDIUM",
+      "category": "관찰 지점 누락",
+      "location": "scenarios.md#F02-SCN-008·012·020·027",
+      "summary": "시나리오가 재고·상점관리자 결과를 주장하는데 관찰 지점이 API 응답뿐이다",
+      "recommendation": "관찰 지점에 상품 조회·결제사 상점관리자를 더하고 SCN-020은 '새 취소가 생기지 않는다'로 쓴다",
       "reported_by": [
         {
           "inspector": "rules",
@@ -649,6 +693,82 @@
             "rules R3"
           ],
           "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "findings": [
+        {
+          "id": "H1",
+          "severity": "HIGH",
+          "category": "전이 조건 불일치",
+          "location": "domain/refund.md#식별·#전이, spec.md#F02-FR-008·F02-SC-005",
+          "summary": "다시 확인한 결과가 세 분류와 맞지 않고 '결제사가 응답한다'의 뜻이 없어, 남이 먼저 취소한 결제의 환불이 1시간과 15일 사이에서 갈린다",
+          "recommendation": "결제사 답을 성립·닿지 않음·확실한 거절·판단할 수 없음 넷으로 정하고 '결제사가 응답한다'를 앞 셋 가운데 하나가 돌아오는 것으로 정의해, 1시간 보장을 그 응답에만 건다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            }
+          ],
+          "merged_from": [
+            "clarity C1",
+            "domain D1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "severity": "MEDIUM",
+          "category": "외부 응답 분류 경계",
+          "location": "domain/refund.md#식별",
+          "summary": "거절 사유가 담겼다는 이유만으로 일시적인 거절도 확실한 거절이 된다",
+          "recommendation": "확실한 거절을 '다시 보내도 받아들여질 수 없는 답'으로 좁히고 일시적 거절은 판단할 수 없음에 넣는다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "concurrency C1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "severity": "MEDIUM",
+          "category": "플랫폼 내부 섞임",
+          "location": "spec.md#가정",
+          "summary": "서버가 결제사 취소를 가르는 방법이 가정에 다시 들어왔다",
+          "recommendation": "가정에는 결제사의 동작만 남기고 서버 방법 문장과 '멱등키'라는 말을 뺀다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "rules R1"
+          ],
+          "origin": "changed",
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed"
