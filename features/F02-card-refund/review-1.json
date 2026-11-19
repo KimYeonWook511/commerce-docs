@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-20T03:54:50+09:00",
-  "closed_at": null,
+  "closed_at": "2026-11-20T03:55:18.833482+09:00",
   "inspectors": [
     "traceability",
     "domain",
@@ -129,7 +129,14 @@
   ],
   "not_applicable": {},
   "coverage": [],
-  "fingerprint": {},
+  "fingerprint": {
+    "spec.md": "cf99a4ec2fde",
+    "scenarios.md": "e2baaa4b921f",
+    "/glossary.md": "ef11df263859",
+    "/domain/order.md": "b8dcf0480110",
+    "/domain/payment.md": "01de25d745f2",
+    "/domain/refund.md": "8a4a18a24f65"
+  },
   "previous_rounds": [
     {
       "round": 1,
@@ -776,5 +783,14 @@
         }
       ]
     }
-  ]
+  ],
+  "edited_after_review": {
+    "files": [
+      "/domain/refund.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "4회차 HIGH 1·MEDIUM 4를 반영했다. 결제사 답의 '닿지 않음'을 '다시 보낼 수 있음'으로 넓히고, '결제사가 응답한다'를 열린 때부터 1시간 동안의 다시 확인 기준으로 정의했으며, FR-008 주어·SCN-025 문구·시나리오 관찰 지점을 고쳤다. CRITICAL이 없어 사용자 확인 뒤 5회차 없이 닫는다",
+    "at": "2026-11-20T03:55:18.833281+09:00"
+  }
 }
