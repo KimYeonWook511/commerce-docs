@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T19:32:35+09:00",
+  "generated_at": "2026-11-19T20:14:24+09:00",
   "closed_at": null,
   "inspectors": [
     "traceability",
@@ -1114,8 +1114,140 @@
           }
         }
       ]
+    },
+    {
+      "round": 4,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "거부 순서·빈 경우",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-004·005·010·011·012, domain/payment.md#전이, domain/order.md",
+          "summary": "만료 처리된(CANCELED) 주문, 결제 완료·확인 중인 주문의 중단 시도, 만료+금액 불일치처럼 거부 조건이 겹치거나 빠진 경우의 응답이 FR 여러 곳에 흩어져 정해지지 않았다",
+          "scenario": "만료 처리된 주문에 결제를 누르거나 중단된 탭에서 승인을 요청하면 '다시 주문'·'끝난 결제'·찾을 수 없음이 구현마다 갈린다",
+          "recommendation": "요청을 받을 때 따지는 순서를 domain/payment.md 한 표로 정하고 '결제할 수 없는 주문'을 domain/order.md에 정의한다. FR-004·005·010·011·012는 그 표를 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "domain D1",
+            "clarity CL1",
+            "concurrency C1",
+            "domain D2",
+            "traceability T1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H2",
+          "category": "규칙 반복·정본 불일치",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-002·008·014",
+          "summary": "FR이 domain의 식별·결제사 승인·전이 조건을 다시 적었고 FR-008 사본은 '때만'으로 좁혀 결제 키 바꿔 넣기 규칙과 어긋난다. FR-002의 '절대로'는 never로 읽힌다",
+          "scenario": "결제 키를 바꿔 넣은 시도가 FR-008대로면 확인 중에 영구히 남고 FR-014대로면 실패로 끝나 구현이 갈린다",
+          "recommendation": "FR-002·008·014에서 domain 사본 문장을 지우고 'domain/payment.md의 ○○ 절을 따른다'로 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "rules R1",
+            "clarity CL2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "측정 기준",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-SC-003·007, scenarios.md F01-SCN-016·032",
+          "summary": "SC-003·SCN-016이 확인 중인 시도의 판정 시점을 정하지 않았고, SC-007의 기준 시점과 SCN-032의 결제사 쪽 관찰이 없다",
+          "scenario": "확인 중인 시도를 두고 QA마다 합격·불합격이 갈리고, 만료 뒤 승인 요청으로 돈이 빠져도 SCN-032가 통과한다",
+          "recommendation": "SC-003·SCN-016은 그 주문의 모든 시도가 확인 중을 벗어난 뒤로, SC-007은 만료 시점 뒤에 보낸 승인 요청으로 기준을 적고, SCN-032에 결제사 상점관리자 관찰을 더한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "merged_from": [
+            "clarity CL3",
+            "traceability T2",
+            "clarity CL4"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "옛 표기·웹 내부 동작",
+          "severity": "MEDIUM",
+          "location": "interview.md",
+          "summary": "interview에 spec에서 뺀 웹 내부 동작과 지운 시나리오를 가리키는 '(Scenarios에서 확인)'이 남았다",
+          "scenario": "구현자가 없는 시나리오를 누락으로 판단해 다시 넣거나 웹 QA가 웹 내부 동작을 F01 합의로 검증한다",
+          "recommendation": "spec에서 뺀 웹 내부 동작 서술과 지운 시나리오 표기를 interview에서 지운다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "rules R2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
-  "round": 3,
+  "round": 4,
   "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)"
 }
