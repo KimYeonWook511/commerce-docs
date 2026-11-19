@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F01-v1
+  version: F02-v1
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
@@ -92,6 +92,47 @@ paths:
         '401':
           $ref: '#/components/responses/Error'
         '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /orders/{orderId}/cancel:
+    post:
+      summary: 취소
+      description: F02 contract.md "엔드포인트"
+      operationId: cancelOrder
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: 주문 번호
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+      responses:
+        '200':
+          description: 받아들인 취소의 결과. 뜻은 contract.md "엔드포인트"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderCancelEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
           $ref: '#/components/responses/Error'
         '500':
           $ref: '#/components/responses/Error'
@@ -220,6 +261,66 @@ components:
         data:
           $ref: '#/components/schemas/Payment'
 
+    RefundStatus:
+      type: string
+      enum: [PENDING, SUCCEEDED]
+
+    OrderStatus:
+      type: string
+      enum: [PAID, CANCELED]
+
+    OrderCancelRequest:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 없거나 비면 남은 수량 전부를 취소한다
+          items:
+            type: object
+            required: [orderItemId, quantity]
+            properties:
+              orderItemId:
+                type: integer
+                format: int64
+                minimum: 1
+                description: 주문 품목 번호
+              quantity:
+                type: integer
+                description: 취소 수량. 1보다 작을 때의 오류는 contract.md "입력 제약"
+
+    OrderCancelResult:
+      type: object
+      required: [orderId, status, refundStatus, refundedAmount, remainingAmount]
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: 주문 번호
+        status:
+          $ref: '#/components/schemas/OrderStatus'
+        refundStatus:
+          $ref: '#/components/schemas/RefundStatus'
+        refundedAmount:
+          type: integer
+          format: int64
+          description: 환불 금액(원)
+        remainingAmount:
+          type: integer
+          format: int64
+          description: 더 취소할 수 있는 금액(원)
+
+    OrderCancelEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/OrderCancelResult'
+
     ErrorEnvelope:
       type: object
       required: [code, message, data]
@@ -238,6 +339,10 @@ components:
             - PAYMENT_RESULT_PENDING
             - ORDER_NOT_PAYABLE
             - PAYMENT_ATTEMPT_CLOSED
+            - CANCEL_IDEMPOTENCY_KEY_CONFLICT
+            - ORDER_NOT_CANCELLABLE
+            - CANCEL_ITEMS_INVALID
+            - CANCEL_QUANTITY_EXCEEDED
         message:
           type: string
         data:
