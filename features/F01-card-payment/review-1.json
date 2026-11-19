@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T18:19:11+09:00",
+  "generated_at": "2026-11-18T18:36:51+09:00",
   "closed_at": null,
   "inspectors": [
     "traceability",
@@ -24,12 +24,13 @@
       "결제 시도와 주문 상태를 함께 기록하는 원자성: 구현 저장소 몫"
     ],
     "access": [
-      "비회원 흐름 없음, 목록 API 없음, 서버가 하는 전이는 외부 호출자 없음",
-      "인증 수단·결제사 비밀 키 보관: 구현 저장소 몫"
+      "새 발견 없음. 1회차 S5·M1·M2 해소",
+      "FR-014 경로에서 남의 결제 키로 다른 시도가 확정되는 것: 결제 키는 인증한 본인의 성공 주소에만 실리고 호출자는 실패만 받는다"
     ],
     "rules": [
       "서버 락·트랜잭션·캐시는 spec에 없다",
-      "웹 화면 전환·로컬 저장·다시 조회 간격, 서버의 결제사 응답 해석: 구현 저장소 몫(spec에 남길지는 사용자 판단)"
+      "웹 화면 전환·로컬 저장·다시 조회 간격, 서버의 결제사 응답 해석: 구현 저장소 몫(spec에 남길지는 사용자 판단)",
+      "웹 화면 전환·결제 중 주문 기억(Edge Cases 1·2번째)은 템플릿 작성 규칙 3과 문자 그대로 맞지 않아 남길지는 사용자 판단"
     ],
     "clarity": [
       "미해소 마커 없음",
@@ -433,6 +434,362 @@
           }
         }
       ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "멱등성·승인 재요청",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-004, scenarios.md F01-SCN-009·011·020, spec.md#Edge Cases",
+          "summary": "승인 재요청 때 서버가 결제사를 다시 부르는지가 FR-004(지금 상태만)와 SCN-011(이미 처리된 결제로 완료)에서 갈리고, SCN-011은 완료 조건 확인을 건너뛴다",
+          "scenario": "UNKNOWN 시도에 웹이 승인을 재요청하면 한 구현은 확인 중, 다른 구현은 결제사를 불러 완료를 돌려준다. 다른 주문의 완료된 결제 키를 넣은 요청에 '이미 처리된 결제'가 오면 돈이 안 들어온 주문이 결제 완료가 된다",
+          "recommendation": "승인 재요청은 결제사를 부르지 않고 지금 상태만 돌려준다. '이미 처리된 결제' 응답은 확인 중으로 두고 서버가 결제 키로 다시 확인해 완료 조건으로 확정한다(FR-008로 옮김)",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "merged_from": [
+            "clarity CL1",
+            "concurrency C1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H2",
+          "category": "멱등성·같은 승인의 중복 반영",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-014·016, domain/payment.md#전이",
+          "summary": "이미 완료·받아들이지 않음인 시도에서 같은 승인이 다시 드러나면 결과가 없고, FR-016의 '같은 주문에 완료된 결제가 있다'가 그 시도 자신을 빼지 않는다",
+          "scenario": "완료된 P2의 결제 번호가 다른 시도의 승인 응답에 실려 오면 P2가 자기 자신 때문에 받아들이지 않음에 걸려 결제 완료 주문의 돈을 환불할 수 있다",
+          "recommendation": "완료·받아들이지 않음인 시도에서 같은 결제 키의 승인이 다시 드러나면 시도·주문·환불이 바뀌지 않는다. FR-016 조건은 '같은 주문에 다른 시도의 완료된 결제가 있다'로 좁힌다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "merged_from": [
+            "concurrency C2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H3",
+          "category": "경합 검증 범위",
+          "severity": "HIGH",
+          "location": "spec.md F01-SC-003, scenarios.md F01-SCN-014",
+          "summary": "동시 결제의 완료 기준이 우리 쪽 완료 개수만 보고 결제사에서 두 번 승인됐는지는 보지 않는다",
+          "scenario": "두 탭 동시 결제에서 두 시도가 모두 결제사에서 승인되고 하나만 완료, 다른 하나는 환불 없이 실패로 남아도 SC-003은 통과한다",
+          "recommendation": "SC-003·SCN-014에 '그 주문에서 결제사가 승인한 결제 번호 가운데 완료가 아닌 것은 모두 받아들이지 않음이고 환불이 접수돼 있다'를 더한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "merged_from": [
+            "concurrency C3"
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "conflicts_with": [
+            "H4"
+          ]
+        },
+        {
+          "id": "H4",
+          "category": "관찰 지점·기능 경계",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-016·F01-SC-010, scenarios.md F01-SCN-003·023·036·038·039",
+          "summary": "받아들이지 않은 결제의 환불을 결제사 상점관리자로 확인하는데 환불 실행은 F02라 F01만으로는 관찰이 성립하지 않고, 환불 접수는 DB로만 보인다",
+          "scenario": "F01에서 접수만 하고 결제사 취소는 F02로 넘기면 QA는 상점관리자에 환불이 없어 실패로, 서버는 DB 접수로 통과로 판정한다",
+          "recommendation": "결제 상태 조회가 받아들이지 않은 결제에 돌려줄 금액(접수한 환불 금액)을 함께 돌려주게 해 F01 안에서 API로 관찰한다. 상점관리자 환불 확인은 F02로 옮긴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "HIGH"
+            }
+          ],
+          "merged_from": [
+            "rules R1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "conflicts_with": [
+            "H3"
+          ]
+        },
+        {
+          "id": "M1",
+          "category": "시나리오 누락",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-SC-002, F01-FR-004·016",
+          "summary": "결제사 무응답 동안 확인 중으로 남는 경우, 받아들이지 않음 시도의 승인 재요청에 시나리오가 없다",
+          "scenario": "결제사 장애 중 한 구현은 1시간 뒤 실패로 확정하고 다른 구현은 확인 중으로 남긴다",
+          "recommendation": "두 경우의 불변 시나리오를 더한다. '주문이 결제 전이 아니다' 갈래는 만들 수 없는 상태 조합이라 FR-016에서 빼고 domain 완료 조건의 방어 조건으로만 둔다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "traceability T1",
+            "traceability T2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "용어 정의",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-005·010·011, F01-SC-001, F01-SCN-005·030",
+          "summary": "'새 결제 시작'이 새 요청 키인지 정의가 없다",
+          "scenario": "같은 키로 보낸 시작이 거부인지 기존 시도 반환인지 QA마다 갈린다",
+          "recommendation": "새 결제 시작 = 이 회원이 쓴 적 없는 요청 키로 보내는 결제 시작으로 정의하고 통일한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "상태 이름·진입 조건",
+          "severity": "MEDIUM",
+          "location": "glossary.md, domain/payment.md EXPIRED, spec.md F01-FR-005·011·012·016",
+          "summary": "끝남(EXPIRED)이 동사·묶음 이름과 겹치고, 진입 조건이 같은 키 재전송을 가르지 않으며, 정의 '승인을 요청하지 않은 채'가 만료된 주문의 승인 요청 경로와 어긋나 재요청 응답이 갈린다",
+          "scenario": "만료된 주문의 승인 요청으로 끝남이 된 시도에 재요청이 오면 FR-004·011·012 가운데 어느 응답인지 갈린다",
+          "recommendation": "EXPIRED 이름을 '중단'으로 바꾸고 '결제사에 승인을 요청하지 않은 채 끝났다'로 정의한다. 진입 조건은 '다른 요청 키로 새 시도가 만들어진다'. 중단인 시도의 승인 요청은 처음·재전송 모두 한 응답(주문 만료면 다시 주문, 아니면 끝난 결제)",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL3",
+            "domain D1",
+            "concurrency C4"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "용어 정의",
+          "severity": "MEDIUM",
+          "location": "glossary.md 실패, spec.md F01-FR-004·007·008",
+          "summary": "실패 정의가 서버가 결제사를 부르지 않고 끝낸 경우와 REJECTED를 실패로 보이는 쓰임을 덮지 못하고, '승인 요청'이 구매자 요청인지 서버의 결제사 호출인지 갈린다",
+          "scenario": "한 구현은 조회에서 FAILED·REJECTED를 구분하고 다른 구현은 섞어 웹 분기가 갈린다",
+          "recommendation": "FAILED 정의에 서버가 결제사를 부르지 않고 끝낸 경우를 넣고, 조회는 실패와 받아들이지 않음을 구분해 돌려준다. '승인 요청'(구매자→서버)과 '결제사 승인 요청'(서버→결제사)을 나눠 쓴다. FR-008의 실패 조건은 확인 중 확정에만 건다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL4",
+            "clarity CL5"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "용어 정의·완료 기준 불일치",
+          "severity": "MEDIUM",
+          "location": "glossary.md, domain/payment.md, domain/order.md, spec.md F01-FR-001·007·016·SC-005",
+          "summary": "금액 네 가지(주문·결제·결제창·승인)의 정의와 비교 기준 시점이 없고, SC-005의 '인증이 완료되지 않는다'가 FR-007과 다르다",
+          "scenario": "결제 시작 때 금액을 기록해 비교하는 구현과 확정 시점의 주문 금액과 비교하는 구현이, 주문 금액이 바뀌면 갈린다",
+          "recommendation": "용어집에 네 금액을 정의하고 비교 기준을 승인 결과를 확정하는 시점의 주문 금액으로 한 곳에 적는다. 결제 전 주문 금액 변경 여부는 F07이 정한다. SC-005는 '승인 요청이 실패로 끝나고 승인되지 않는다'로 고친다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL6",
+            "domain D2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M6",
+          "category": "측정 기준",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-SC-002",
+          "summary": "SC-002의 1시간 기준 시점이 없고 '결제사가 답하는 동안'이 모호하다",
+          "scenario": "승인 요청부터 재는 QA와 서버 재시작부터 재는 QA가 다르게 판정한다",
+          "recommendation": "승인 요청 시각부터 1시간으로 적고 '결제사가 결제 조회에 응답하는 동안'으로 풀어 쓴다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL8"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M7",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "glossary.md, domain/*.md, spec.md F01-FR-006·011·016·018",
+          "summary": "요청 키 규칙, 상태 뜻, 결제 번호 정의, 남의 시도 처리, 만료 규칙, 받아들이지 않는 조건이 spec·domain·glossary에 사본으로 있다",
+          "scenario": "F02가 domain에 상태를 더하고 glossary는 그대로 남아 범위가 문서마다 달라진다",
+          "recommendation": "식별·상태·조건은 domain 한 곳에 두고, glossary는 용어·코드 식별자·정본 참조만, FR은 domain을 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "rules R2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M8",
+          "category": "요청 키 묶임",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-006, domain/payment.md#식별",
+          "summary": "시도를 만들지 못하고 거부된 결제 시작의 요청 키를 다시 보냈을 때의 결과가 없다",
+          "scenario": "확인 중이라 거부된 요청을 같은 키로 다시 보내면 한 구현은 거부, 다른 구현은 새 시도를 만든다",
+          "recommendation": "거부된 결제 시작의 요청 키는 어느 시도에도 묶이지 않고 다시 보내면 새 요청처럼 판단한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "concurrency C5"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M9",
+          "category": "옛 표현",
+          "severity": "MEDIUM",
+          "location": "interview.md, spec.md 배경·범위",
+          "summary": "interview에 '이어받고', '주문·금액이 다르면 거부', '결과불명'이 남고 spec 배경·범위가 '결과를 모르는 결제'로 쓴다",
+          "scenario": "구현자가 interview대로 금액 비교를 요청 키 검증에 넣는다",
+          "recommendation": "interview와 spec 배경·범위를 지금 표현으로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL7"
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "괄호 설명",
+          "severity": "LOW",
+          "location": "glossary.md 쓰지 않는 말",
+          "summary": "'쓰지 않는 말' 칸의 이유 괄호는 지워도 뜻이 통한다",
+          "scenario": "표가 산문으로 늘어난다",
+          "recommendation": "이유 괄호를 지우고 범위를 좁히는 괄호만 남긴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "merged_from": [
+            "rules R3"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "round": 2
 }
