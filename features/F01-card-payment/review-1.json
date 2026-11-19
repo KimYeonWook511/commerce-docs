@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-19T20:29:29+09:00",
-  "closed_at": null,
+  "generated_at": "2026-11-19T20:44:26+09:00",
+  "closed_at": "2026-11-19T20:44:32.060482+09:00",
   "inspectors": [
     "traceability",
     "domain",
@@ -9,36 +9,137 @@
     "rules",
     "clarity"
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "M1",
+      "severity": "MEDIUM",
+      "category": "시나리오 누락(화면)",
+      "location": "spec.md F01-FR-016",
+      "summary": "받아들이지 않음의 구매자 안내를 화면에서 확인하는 시나리오가 없다",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        }
+      ],
+      "merged_from": [
+        "traceability T1"
+      ],
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M2",
+      "severity": "MEDIUM",
+      "category": "관찰 지점 불일치",
+      "location": "spec.md F01-FR-018·SC-007, scenarios.md F01-SCN-030·047·053",
+      "summary": "결제사 승인이 나가지 않는다는 요구의 일부 시나리오가 결제사 쪽을 관찰하지 않는다",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        }
+      ],
+      "merged_from": [
+        "traceability T2"
+      ],
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M3",
+      "severity": "MEDIUM",
+      "category": "옛 결정",
+      "location": "interview.md",
+      "summary": "interview에 '확인되면 지운다'는 옛 결정과 '회수'라는 축약이 남았다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "merged_from": [
+        "rules R1"
+      ],
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L1",
+      "severity": "LOW",
+      "category": "표현",
+      "location": "spec.md Clarifications Q2·Q3, F01-FR-009, scenarios.md F01-SCN-029",
+      "summary": "Q2의 옛 표현과 '확인 중이면 확정되면'의 겹친 조건절",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        },
+        {
+          "inspector": "rules",
+          "severity": "LOW"
+        }
+      ],
+      "merged_from": [
+        "clarity CL1",
+        "rules L1"
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L2",
+      "severity": "LOW",
+      "category": "덧붙임·반복",
+      "location": "domain/payment.md 식별·불변식",
+      "summary": "결제 번호 정의의 반복과 DB로만 확인되는 불변식 문장",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "LOW"
+        }
+      ],
+      "merged_from": [
+        "rules L2"
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    }
+  ],
   "not_applicable": {
-    "traceability": [
-      "모든 FR·SC에 시나리오가 있고 어느 요구에도 걸리지 않는 시나리오는 없다",
-      "결제수단 노출 설정, 웹의 결제 중 주문 기억: 구현 저장소 몫"
-    ],
-    "domain": [
-      "재확인 주기·타임아웃·환불 재시도 방식: 구현 저장소 몫",
-      "상태 값·오류 코드 이름: Contract 몫"
+    "access": [
+      "새 발견 없음(4·5·6회차 연속)"
     ],
     "concurrency": [
-      "결제 시작과 승인의 동시 도착, 주문 만료와 승인의 경합, 같은 키의 동시 결제 시작은 불변식과 FR로 결과가 하나로 정해진다",
-      "결제 시도와 주문 상태를 함께 기록하는 원자성: 구현 저장소 몫"
+      "새 발견 없음"
     ],
-    "access": [
-      "새 발견 없음. 1회차 S5·M1·M2 해소",
-      "FR-014 경로에서 남의 결제 키로 다른 시도가 확정되는 것: 결제 키는 인증한 본인의 성공 주소에만 실리고 호출자는 실패만 받는다"
-    ],
-    "rules": [
-      "서버 락·트랜잭션·캐시는 spec에 없다",
-      "웹 화면 전환·로컬 저장·다시 조회 간격, 서버의 결제사 응답 해석: 구현 저장소 몫(spec에 남길지는 사용자 판단)",
-      "웹 화면 전환·결제 중 주문 기억(Edge Cases 1·2번째)은 템플릿 작성 규칙 3과 문자 그대로 맞지 않아 남길지는 사용자 판단"
-    ],
-    "clarity": [
-      "미해소 마커 없음",
-      "결과 화면 다시 조회 간격, 결제사 응답 분류: 구현 저장소 몫"
+    "domain": [
+      "새 발견 없음. 전이·식별·순서 표가 서로 맞다"
     ]
   },
   "coverage": [],
-  "fingerprint": {},
+  "fingerprint": {
+    "spec.md": "cd0714025752",
+    "scenarios.md": "bf2b0709cead",
+    "/glossary.md": "726f1201505d",
+    "/domain/order.md": "ba3c7cc132f1",
+    "/domain/payment.md": "a8867c7fc396"
+  },
   "previous_rounds": [
     {
       "round": 1,
@@ -1397,6 +1498,15 @@
       ]
     }
   ],
-  "round": 5,
-  "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)"
+  "round": 6,
+  "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)",
+  "edited_after_review": {
+    "files": [
+      "/domain/payment.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "6회차 MEDIUM·LOW 6건 반영: 받아들이지 않음 화면 시나리오(SCN-055) 추가, SCN-030·047·053 결제사 상점관리자 관찰 추가, interview 옛 결정 정리, Clarifications·FR-009·SCN-029 문구 정리, domain/payment.md 결제 번호 반복·불변식 문장 정리. 새 규칙 없음. 사용자 확인 2026-11-19",
+    "at": "2026-11-19T20:44:32.060271+09:00"
+  }
 }
