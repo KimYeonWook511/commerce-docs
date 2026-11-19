@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-19T23:48:54+09:00",
-  "closed_at": null,
+  "closed_at": "2026-11-19T23:48:54.922444+09:00",
   "inspectors": [
     "traceability",
     "domain",
@@ -463,7 +463,15 @@
       "note": ""
     }
   ],
-  "fingerprint": {},
+  "fingerprint": {
+    "spec.md": "cd0714025752",
+    "scenarios.md": "bf2b0709cead",
+    "contract.md": "01d36ff4424a",
+    "/glossary.md": "486e2b7a00c3",
+    "/domain/order.md": "fc1f8e0713ba",
+    "/domain/payment.md": "3a125997f19e",
+    "/api/openapi.yaml": "ca2d8d7bf27a"
+  },
   "previous_rounds": [
     {
       "round": 1,
@@ -813,5 +821,16 @@
       ]
     }
   ],
-  "review_policy": "사용자 결정: 2회차는 CRITICAL·HIGH가 없어 MEDIUM·LOW를 모두 고치고 3회차 없이 --edited로 닫는다"
+  "review_policy": "사용자 결정: 2회차는 CRITICAL·HIGH가 없어 MEDIUM·LOW를 모두 고치고 3회차 없이 --edited로 닫는다",
+  "edited_after_review": {
+    "files": [
+      "/api/openapi.yaml",
+      "/domain/order.md",
+      "/domain/payment.md",
+      "/glossary.md",
+      "contract.md"
+    ],
+    "reason": "2회차 MEDIUM·LOW 9건을 고쳤다. 요청 키 규칙을 한 줄로 모으고, 승인 가능 시간 조건을 빼고, 주문 PAID 표시 불변식·결제 방식 조건·주문 번호 용어·domain 문구·관련 요구 기준을 맞췄다. CRITICAL·HIGH가 없어 사용자 확인 뒤 3회차 없이 닫는다",
+    "at": "2026-11-19T23:48:54.921377+09:00"
+  }
 }
