@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T20:14:24+09:00",
+  "generated_at": "2026-11-19T20:29:29+09:00",
   "closed_at": null,
   "inspectors": [
     "traceability",
@@ -1246,8 +1246,157 @@
           }
         }
       ]
+    },
+    {
+      "round": 5,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "완료 확정 조건·만료 경합",
+          "severity": "HIGH",
+          "location": "domain/payment.md#결제사 승인·전이",
+          "summary": "받아들일 수 있는 승인의 주문 조건이 상태(INIT)만 봐서, 만료 시점이 지난 주문의 결제 대기에 드러난 승인이 서버 만료 처리 시점에 따라 완료나 환불로 갈린다",
+          "scenario": "만료 시점이 지났지만 아직 만료 처리 전인 주문 A의 결제 대기 결제 키를 다른 주문 승인 요청에 바꿔 넣어 승인이 드러나면, 처리 전이면 A가 결제 완료, 처리 뒤면 환불이 된다",
+          "recommendation": "완료로 확정할 수 있는 시도를 확인 중인 시도로 좁히고 전이 표의 SUCCEEDED 출발 상태에서 READY를 뺀다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "domain D1",
+            "concurrency K1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "spec.md FR-004·005·007·010·011·012·015·017·018, domain/payment.md#요청을 받을 때",
+          "summary": "'요청을 받을 때' 표의 응답 칸과 FR 본문이 같은 조건·응답을 두 곳에 적는다",
+          "scenario": "F02·F07이 표에 줄을 더하면 동결된 F01 FR과 어느 쪽이 정본인지 갈린다",
+          "recommendation": "응답 문장은 한쪽에만 둔다. 표는 순서·조건과 FR ID만 두는 방식을 추천한다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "rules R1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "만료 시간 기준 맞춤",
+          "severity": "MEDIUM",
+          "location": "domain/payment.md#요청을 받을 때·불변식, domain/order.md, glossary.md, scenarios.md F01-SCN-031·035·053",
+          "summary": "결제할 수 없는 주문의 결제 대기가 같은 요청 키 재전송·조회에서 만료 처리 전후로 다르게 보이고, glossary 정의가 INIT을 빠뜨렸으며, 시나리오 전제가 서버 처리 시점·주문의 확인 중 같은 틀린 용어를 쓴다",
+          "scenario": "재전송에 결제 대기가 돌아와 웹이 결제창을 열고, 결제 완료 주문의 중단 시도에 glossary대로면 '다시 주문'이 나간다",
+          "recommendation": "결제할 수 없는 주문의 결제 대기 시도는 언제 보든 중단으로 본다는 불변식을 두고, glossary는 한 줄 뜻만, 시나리오 전제는 '결제할 수 없는 주문'과 '확인 중인 시도가 있는'으로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "domain D2",
+            "domain D3",
+            "clarity CL3",
+            "rules R4",
+            "rules R3",
+            "traceability T1"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "요구 충돌·측정 기준",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-011·SC-007",
+          "summary": "FR-011의 '다시 보낸 요청도 같다'가 결제 시작에도 걸려 FR-006과 부딪히고, SC-007 항목 중 둘은 요청이 없다",
+          "scenario": "묶인 요청 키 재전송에 '다시 주문'과 '그 시도'가 갈리고 QA 판정이 갈린다",
+          "recommendation": "FR-011의 재전송 문장은 승인 요청에만 걸고, SC-007은 항목마다 어떤 요청인지 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "merged_from": [
+            "clarity CL1",
+            "clarity CL2"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "웹 내부·옛 표현",
+          "severity": "MEDIUM",
+          "location": "spec.md FR-009·FR-014·Edge Cases·Clarifications Q1·Q3, scenarios.md F01-SCN-029",
+          "summary": "'잠시 다시 조회'라는 웹 내부 동작이 남았고, Clarifications Q1에 옛 표현 '실패로 보이고'가, FR-014·Edge Cases에 지원 기능처럼 읽히는 '보낼 수 있다'가 있다",
+          "scenario": "웹이 다시 조회 방식을 바꾸면 spec 버전을 올려야 하고, 웹이 받아들이지 않음을 실패 화면으로 처리한다",
+          "recommendation": "'잠시 다시 조회'를 지우고 화면에 보이는 결과만 남기며, Q1은 지금 용어로, FR-014·Edge Cases는 '실려 올 수 있다'로 고친다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "merged_from": [
+            "rules R2",
+            "rules R5",
+            "clarity CL4"
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
-  "round": 4,
+  "round": 5,
   "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)"
 }
