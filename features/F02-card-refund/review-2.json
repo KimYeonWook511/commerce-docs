@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-11-23T15:44:29+09:00",
-  "closed_at": null,
+  "closed_at": "2026-11-23T15:44:29.847792+09:00",
   "inspectors": [
     "traceability",
     "domain",
@@ -12,7 +12,16 @@
   "round": 2,
   "coverage": [],
   "not_applicable": {},
-  "fingerprint": {},
+  "fingerprint": {
+    "spec.md": "cf99a4ec2fde",
+    "scenarios.md": "e2baaa4b921f",
+    "contract.md": "d987bf107097",
+    "/glossary.md": "91cebed6827f",
+    "/domain/order.md": "485b4c9c7555",
+    "/domain/payment.md": "01de25d745f2",
+    "/domain/refund.md": "091dca80b28a",
+    "/api/openapi.yaml": "6396591de98b"
+  },
   "previous_rounds": [
     {
       "round": 1,
@@ -422,5 +431,14 @@
         "kind": "fixed"
       }
     }
-  ]
+  ],
+  "edited_after_review": {
+    "files": [
+      "/api/openapi.yaml",
+      "/domain/refund.md",
+      "contract.md"
+    ],
+    "reason": "2회차 HIGH 1·MEDIUM 5·LOW 1을 반영했다. 순서표 입력 제약 줄을 INVALID_REQUEST로 좁히고, openapi 설명과 계약이 뜻의 정본을 가리키게 하고, 같은 키 재사용 규칙을 계약 한 곳에 두고, 재고 5분 조건과 동시 취소 코드 연결, 주문 상태 이름을 고쳤다. CRITICAL이 없어 사용자 확인 뒤 3회차 없이 닫는다",
+    "at": "2026-11-23T15:44:29.847270+09:00"
+  }
 }
