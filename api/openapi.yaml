@@ -121,7 +121,7 @@ paths:
               $ref: '#/components/schemas/OrderCancelRequest'
       responses:
         '200':
-          description: 받아들인 취소의 결과. 뜻은 contract.md "엔드포인트"
+          description: 받아들인 취소의 결과. 값의 뜻은 domain/refund.md "금액"·"취소 요청을 받을 때"
           content:
             application/json:
               schema:
@@ -263,10 +263,12 @@ components:
 
     RefundStatus:
       type: string
+      description: 뜻은 F02 contract.md "상태값"
       enum: [PENDING, SUCCEEDED]
 
     OrderStatus:
       type: string
+      description: 뜻은 F02 contract.md "상태값"
       enum: [PAID, CANCELED]
 
     OrderCancelRequest:
@@ -274,7 +276,7 @@ components:
       properties:
         items:
           type: array
-          description: 없거나 비면 남은 수량 전부를 취소한다
+          description: 고르지 않았을 때의 뜻은 F02 contract.md "요청 규칙"
           items:
             type: object
             required: [orderItemId, quantity]
