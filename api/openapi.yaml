@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F02-v2
+  version: F08-v1
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
@@ -97,6 +97,43 @@ paths:
           $ref: '#/components/responses/Error'
 
   /orders:
+    get:
+      summary: 주문 내역 목록 조회
+      description: F08 contract.md "엔드포인트"
+      operationId: getOrderHistory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          description: 이어 볼 위치. 뜻은 F08 contract.md "요청 규칙"
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: size
+          in: query
+          required: false
+          description: 개수
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+      responses:
+        '200':
+          description: 주문 내역에 보이는 주문. 늦게 만든 것부터
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderHistoryEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
     post:
       summary: 주문 생성
       description: F07 contract.md "엔드포인트"
@@ -176,6 +213,38 @@ paths:
         '404':
           $ref: '#/components/responses/Error'
         '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /orders/{orderId}:
+    get:
+      summary: 주문 상세 조회
+      description: F08 contract.md "엔드포인트"
+      operationId: getOrderDetail
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: 주문 번호
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 주문 내역에 보이는 주문 하나
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderHistoryDetailEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
           $ref: '#/components/responses/Error'
         '500':
           $ref: '#/components/responses/Error'
@@ -545,6 +614,131 @@ components:
           type: string
         data:
           $ref: '#/components/schemas/OrderCancelResult'
+
+    OrderHistoryStatus:
+      type: string
+      description: 주문 내역 구분. 뜻은 F08 contract.md "상태값"
+      enum: [PENDING, PAID, CANCELED, REJECTED]
+
+    RefundSummary:
+      type: object
+      description: 환불 요약의 취소 환불이나 불성립 환불 하나. 합친 상태의 뜻은 F08 contract.md "상태값"
+      required: [amount, status]
+      properties:
+        amount:
+          type: integer
+          format: int64
+          description: 금액(원)
+        status:
+          $ref: '#/components/schemas/RefundStatus'
+
+    OrderHistoryEntry:
+      type: object
+      required: [orderId, orderedAt, totalPrice, productName, itemCount, historyStatus, cancelRefund, rejectedRefund]
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: 주문 번호
+        orderedAt:
+          type: string
+          format: date-time
+          description: 주문한 때
+        totalPrice:
+          type: integer
+          format: int64
+          description: 주문 금액(원)
+        productName:
+          type: string
+          description: 첫 품목의 상품 이름
+        itemCount:
+          type: integer
+          description: 품목 수
+        historyStatus:
+          $ref: '#/components/schemas/OrderHistoryStatus'
+        cancelRefund:
+          description: 취소 환불
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/RefundSummary'
+        rejectedRefund:
+          description: 불성립 환불
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/RefundSummary'
+
+    OrderHistoryPage:
+      type: object
+      required: [orders, nextCursor]
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderHistoryEntry'
+        nextCursor:
+          description: 다음 조회에 실을 이어 볼 위치. 더 없으면 null
+          oneOf:
+            - type: 'null'
+            - type: integer
+              format: int64
+
+    OrderHistoryDetail:
+      allOf:
+        - $ref: '#/components/schemas/OrderHistoryEntry'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                type: object
+                required: [orderItemId, productId, productName, unitPrice, quantity, cancelledQuantity]
+                properties:
+                  orderItemId:
+                    type: integer
+                    format: int64
+                    description: 주문 품목 번호
+                  productId:
+                    type: integer
+                    format: int64
+                    description: 상품 번호
+                  productName:
+                    type: string
+                    description: 상품 이름
+                  unitPrice:
+                    type: integer
+                    format: int64
+                    description: 단가(원)
+                  quantity:
+                    type: integer
+                    description: 주문 수량
+                  cancelledQuantity:
+                    type: integer
+                    description: 취소된 수량
+
+    OrderHistoryEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/OrderHistoryPage'
+
+    OrderHistoryDetailEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/OrderHistoryDetail'
 
     ErrorEnvelope:
       type: object
