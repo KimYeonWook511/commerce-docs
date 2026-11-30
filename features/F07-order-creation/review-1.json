@@ -1,0 +1,1429 @@
+{
+  "generated_at": "2026-11-30T19:48:22+09:00",
+  "closed_at": "2026-11-30T19:48:22.949678+09:00",
+  "inspectors": [
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
+  ],
+  "findings": [
+    {
+      "id": "H7",
+      "category": "요구 충돌",
+      "severity": "HIGH",
+      "location": "spec.md#F07-FR-017",
+      "summary": "같은 주문서 화면에서 그대로 다시 누른 것에도 이어서 할지 묻게 되어 F07-SCN-032와 부딪힌다",
+      "recommendation": "주문서를 열려 할 때와 주문 생성이 진행 중인 주문이 있다는 거부를 받았을 때로 좁힌다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "H8",
+      "category": "그만두기와 만료",
+      "severity": "HIGH",
+      "location": "spec.md#F07-FR-018",
+      "summary": "이미 만료로 취소된 주문의 그만두기 성공에도 재고가 돌아와 있다고 읽힌다",
+      "recommendation": "그만두기로 취소가 된 주문으로 좁힌다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "rules",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M27",
+      "category": "시나리오의 전제",
+      "severity": "MEDIUM",
+      "location": "scenarios.md",
+      "summary": "진행 중인 주문이 없다는 전제가 없다",
+      "recommendation": "머리말에 적는다",
+      "reported_by": [
+        {
+          "inspector": "access",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M28",
+      "category": "허용된 결과 누락",
+      "severity": "MEDIUM",
+      "location": "scenarios.md#F07-SCN-045",
+      "summary": "승인이 실패로 끝난 뒤 그만두는 결과가 없다",
+      "recommendation": "완료인 결제 시도가 없다로 바꾼다",
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M29",
+      "category": "완료 기준",
+      "severity": "MEDIUM",
+      "location": "spec.md#F07-SC-008",
+      "summary": "만료됐지만 재고가 돌아오지 않은 주문이 있으면 성립하지 않는다",
+      "recommendation": "진행 중인 주문이 있는 동안으로 좁힌다",
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "access",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M30",
+      "category": "시나리오 공백",
+      "severity": "MEDIUM",
+      "location": "scenarios.md#F07-SCN-028",
+      "summary": "만료 시점이 지난 확인 중 주문의 시나리오가 없다",
+      "recommendation": "F07-SCN-028·043에 더한다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M31",
+      "category": "용어 불일치",
+      "severity": "MEDIUM",
+      "location": "prd/purchase.md",
+      "summary": "그만두기를 취소라고 쓴 곳이 있다",
+      "recommendation": "그만둔다로 바꾼다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M32",
+      "category": "규칙 반복",
+      "severity": "MEDIUM",
+      "location": "spec.md#Edge Cases",
+      "summary": "정의와 동작이 여러 문서에 되풀이된다",
+      "recommendation": "한 곳만 남긴다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M33",
+      "category": "관찰 지점",
+      "severity": "MEDIUM",
+      "location": "scenarios.md#F07-SCN-039",
+      "summary": "만료 시점이 그대로인지 확인할 수 없다",
+      "recommendation": "F07-SCN-020으로 옮긴다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M34",
+      "category": "시나리오 없는 입력 제약",
+      "severity": "MEDIUM",
+      "location": "scenarios.md#F07-SCN-019",
+      "summary": "입력 제약 일부에 시나리오가 없다",
+      "recommendation": "F07-SCN-019를 넓힌다",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L6",
+      "category": "순서표 참조",
+      "severity": "LOW",
+      "location": "spec.md#범위",
+      "summary": "그만두기의 순서를 가리키지 않는다",
+      "recommendation": "가리킨다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L7",
+      "category": "결정 기록",
+      "severity": "LOW",
+      "location": "interview.md",
+      "summary": "버린 안의 이력이 있다",
+      "recommendation": "그대로 둔다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "rejected",
+        "reason": "왜 바꿨는지를 남기는 결정 기록이다. 저장소 규칙 검사관도 위반으로 보지 않았다"
+      }
+    },
+    {
+      "id": "L8",
+      "category": "표기",
+      "severity": "LOW",
+      "location": "scenarios.md",
+      "summary": "F07-SCN-035가 비어 있다",
+      "recommendation": "그대로 둔다",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "rejected",
+        "reason": "가리키는 곳이 없고 번호를 다시 매기면 이전 검사 기록과 어긋난다"
+      }
+    }
+  ],
+  "previous_rounds": [
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "동시성/지킬 수 없는 요구",
+          "severity": "HIGH",
+          "location": "spec.md#F07-FR-007",
+          "summary": "같은 키가 겹칠 때 먼저 거부가 나간 요청에는 '모두 같은 주문'을 지킬 수 없다",
+          "scenario": "재고 0에 같은 키 두 요청 → 첫 요청 거부 → 재고 1이 돌아옴 → 둘째 요청이 주문을 만듦",
+          "same_kind": [
+            "F07-SCN-016"
+          ],
+          "recommendation": "키가 주문에 묶인 뒤에 판정되는 요청으로 좁힌다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H2",
+          "category": "멱등성/웹의 키 경계",
+          "severity": "HIGH",
+          "location": "domain/order.md#식별",
+          "summary": "결과를 모르는 채 다시 눌렀을 때와 결제할 수 없는 주문이 돌아왔을 때 웹이 같은 키를 쓰는지 없다",
+          "scenario": "마지막 재고로 주문이 생겼으나 응답이 끊긴 뒤 새 키로 다시 눌러 자기 주문 때문에 품절",
+          "same_kind": [
+            "F07-SCN-015",
+            "F07-SCN-017"
+          ],
+          "recommendation": "결과를 받았고 새 키가 필요한 경우에만 새 키를 만든다(사용자 결정)",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H3",
+          "category": "부분 실패",
+          "severity": "HIGH",
+          "location": "spec.md#F07-FR-009",
+          "summary": "오류로 끝나 주문이 생기지 않았을 때의 재고가 없다",
+          "scenario": "재고가 준 뒤 서버가 죽어 주문이 생기지 않고 다시 보내지도 않는다",
+          "same_kind": [],
+          "recommendation": "F07-FR-009의 대상을 넓힌다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H4",
+          "category": "재고 복구",
+          "severity": "HIGH",
+          "location": "spec.md#F07-FR-012",
+          "summary": "삭제된 상품이 있는 주문이 만료될 때의 재고 복구와 확인이 정해지지 않았다",
+          "scenario": "A·B 주문 뒤 A가 삭제되고 만료됨",
+          "same_kind": [
+            "F07-SCN-022",
+            "F07-SC-005"
+          ],
+          "recommendation": "삭제된 상품의 재고도 돌아온다고 하고 확인은 조회되는 상품으로 한다. 서버는 상품을 지워도 재고를 남긴다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "요구-시나리오 부분 공백",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-012",
+          "summary": "'오류로 늦어져도 결국 돌아온다'에 시나리오와 상한이 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "그대로 둔다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "동결된 F02-FR-006과 같은 표현이다. 오류를 일으켜 확인하는 것은 구현 저장소의 몫이다(사용자 확인)"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "요구-시나리오 부분 공백",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-028",
+          "summary": "한 주문의 만료가 다른 주문에 영향을 주지 않는지 확인이 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "F07-SCN-028에 더한다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "플랫폼 내부 섞임",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-010",
+          "summary": "'웹은 값을 갖지 않는다'는 확인할 수 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "만료 시점이 지났는지는 서버 응답이 정한다로 바꾼다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "소유 격리 확인",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-031",
+          "summary": "키가 겹친 뒤 원래 주인의 주문 확인이 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "F07-SCN-031에 더한다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "권한 한도",
+          "severity": "MEDIUM",
+          "location": "spec.md#범위",
+          "summary": "회원당 결제 전 주문의 한도를 두는지 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "두지 않는다고 제외에 적는다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M6",
+          "category": "AC-spec 불일치",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-SC-003",
+          "summary": "가격이 바뀌어도 합계가 같으면 만들어지는 것과 어긋난다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "합계가 본 금액과 달라지면으로 좁힌다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M7",
+          "category": "용어 모호",
+          "severity": "MEDIUM",
+          "location": "scenarios.md",
+          "summary": "'돌아온다'를 두 뜻으로 쓴다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "상태에는 쓰지 않는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M8",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-011",
+          "summary": "주문 만료의 취소와 구매자의 취소가 같은 말이다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "주문 만료로 취소된다고 쓴다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M9",
+          "category": "모호한 기대 결과",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-027",
+          "summary": "기대 결과가 두 갈래로 읽힌다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "두 결과를 나눠 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M10",
+          "category": "동시성/시나리오",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-006",
+          "summary": "아무 주문도 만들어지지 않아도 통과한다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "수량이 1이면 정확히 N개라고 더한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M11",
+          "category": "실패/시간 상한",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-011",
+          "summary": "10분에 오류·중단 예외가 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "예외를 더한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M12",
+          "category": "invariant-scope",
+          "severity": "MEDIUM",
+          "location": "domain/order.md#불변식",
+          "summary": "재고 복구 불변식이 구매자 취소를 담지 않는다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "두 복구를 함께 적는다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M13",
+          "category": "identity",
+          "severity": "MEDIUM",
+          "location": "domain/order.md#식별",
+          "summary": "주문 품목과 단가가 정본에 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "식별에 더한다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M14",
+          "category": "risk-area-assumption",
+          "severity": "MEDIUM",
+          "location": "spec.md#가정",
+          "summary": "재고와 판매 상태의 관계가 가정에만 있다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "요구로 옮긴다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M15",
+          "category": "state-reachability",
+          "severity": "MEDIUM",
+          "location": "domain/order.md",
+          "summary": "0원 주문이 만들어질 수 있는지 없다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "상품 가격은 1원 이상이라고 적는다. 서버가 이미 막는다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M16",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-010",
+          "summary": "같은 규칙이 spec과 domain에 있다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "domain을 정본으로 둔다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "의존 표기",
+          "severity": "LOW",
+          "location": "spec.md",
+          "summary": "의존이 없음인데 F01을 읽는다",
+          "scenario": "",
+          "same_kind": [],
+          "recommendation": "F01-v1로 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": null,
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "H5",
+          "category": "주문 멱등 키의 범위",
+          "severity": "HIGH",
+          "location": "domain/order.md#식별",
+          "summary": "새로 연 주문서에서 같은 상품·수량을 주문할 때 새 주문 멱등 키인지가 없고 Edge Cases와 부딪힌다",
+          "recommendation": "주문서를 새로 여는 것은 새 의도다(사용자 결정)",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H6",
+          "category": "주문 멱등 키의 본 금액",
+          "severity": "HIGH",
+          "location": "domain/order.md#식별",
+          "summary": "주문을 받은 뒤 새로고침하고 가격이 바뀌었을 때 실을 본 금액이 없다",
+          "recommendation": "금액이 바뀌었다는 거부를 받기 전까지 처음 보낸 본 금액을 싣는다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M17",
+          "category": "요구-시나리오 부분 공백",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-021",
+          "summary": "다시 시작한 주문이 처음 만료 시점에 취소되는지 확인이 없다",
+          "recommendation": "F07-SCN-021에 더한다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M18",
+          "category": "요구-시나리오 부분 공백",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-003",
+          "summary": "재고가 줄어도 판매 상태가 그대로인지 확인이 없다",
+          "recommendation": "F07-SCN-036으로 간접 확인한다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "상품 조회 응답에 판매 상태가 없어 밖에서 볼 수 없다. 만료 뒤 새 주문이 되는지(F07-SCN-036)로 확인된다"
+          }
+        },
+        {
+          "id": "M19",
+          "category": "결정 없는 보장",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-012",
+          "summary": "한 상품의 재고 반영이 늦어도 나머지가 돌아온다는 것은 정한 적이 없고 밖에서 확인할 수 없다",
+          "recommendation": "뺀다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M20",
+          "category": "관찰 지점",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-035",
+          "summary": "전제를 밖에서 확인할 수 없다",
+          "recommendation": "뺀다. F07-FR-009는 남긴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M21",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-007",
+          "summary": "spec과 domain에 같은 규칙이 있다",
+          "recommendation": "한 곳만 남긴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M22",
+          "category": "충돌하는 요구",
+          "severity": "MEDIUM",
+          "location": "domain/order.md#식별",
+          "summary": "'거부 응답'이 두 경우에 함께 들어 있다",
+          "recommendation": "그 밖의 거부로 좁힌다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M23",
+          "category": "주문 멱등 키의 경계",
+          "severity": "MEDIUM",
+          "location": "domain/order.md#식별",
+          "summary": "'상품이나 수량을 바꿨다'의 기준이 없다",
+          "recommendation": "그 주문 멱등 키로 보낸 것과 다르다로 좁힌다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M24",
+          "category": "시나리오",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F07-SCN-034",
+          "summary": "만료 시점이 지났지만 취소되지 않은 주문이 빠졌다",
+          "recommendation": "결제할 수 없는 주문으로 바꾼다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L2",
+          "category": "관찰 지점",
+          "severity": "LOW",
+          "location": "scenarios.md#F07-SCN-031",
+          "summary": "재고를 말하는데 관찰 지점에 상품 조회가 없다",
+          "recommendation": "더한다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L3",
+          "category": "모호한 표기",
+          "severity": "LOW",
+          "location": "spec.md#관련 엔티티",
+          "summary": "'결제 전이 되는 것'이 다르게 읽힌다",
+          "recommendation": "풀어 쓴다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L4",
+          "category": "모호한 표기",
+          "severity": "LOW",
+          "location": "scenarios.md",
+          "summary": "만료 시점을 기한으로 잰다는 표현",
+          "recommendation": "만든 때에 기한을 더해 잰다로 바꾼다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L5",
+          "category": "기록 불일치",
+          "severity": "LOW",
+          "location": "spec.md#Clarifications",
+          "summary": "'결과를 받았고'와 정본이 어긋난다",
+          "recommendation": "의도 기준으로 바꾼다(사용자 결정)",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "findings": [
+        {
+          "id": "M25",
+          "category": "화면 용어와 경계",
+          "severity": "MEDIUM",
+          "location": "glossary.md",
+          "summary": "결제 결과 화면이 정의되지 않았고 결제 화면에서 결제할 수 없는 주문을 만난 뒤가 없다",
+          "recommendation": "용어집과 계약에 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M26",
+          "category": "측정 기준 없는 요구",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-011",
+          "summary": "오류 조건을 바깥에서 가릴 수 없다",
+          "recommendation": "그대로 둔다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "동결된 F02-FR-006과 같은 표현이다. 오류를 일으켜 확인하는 것은 구현 저장소의 몫이다(사용자 확인)"
+          }
+        }
+      ]
+    }
+  ],
+  "not_applicable": {
+    "traceability": [
+      "step·AC가 없어 뒤의 사슬은 범위 밖이다"
+    ],
+    "domain": [
+      "상태 전이 공백 없음. INIT·PAID·CANCELED에 들어오는 길이 있고 CANCELED는 끝 상태다",
+      "위험영역 시나리오의 유동 표시 없음"
+    ],
+    "access": [
+      "남의 주문이 보이는 경로 없음. 같은 회원 안에서만 같은 주문 멱등 키로 본다"
+    ],
+    "concurrency": [
+      "외부 호출이 없다. 결제사 호출은 F01이 맡는다"
+    ],
+    "rules": [
+      "락·캐시·트랜잭션이 섞인 곳 없음"
+    ],
+    "clarity": [
+      "남은 마커 없음"
+    ]
+  },
+  "coverage": [
+    {
+      "key": "F07-FR-001",
+      "scenarios": [
+        "F07-SCN-001"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-002",
+      "scenarios": [
+        "F07-SCN-002",
+        "F07-SCN-003"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-003",
+      "scenarios": [
+        "F07-SCN-004",
+        "F07-SCN-005",
+        "F07-SCN-006",
+        "F07-SCN-036"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-004",
+      "scenarios": [
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-009"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-005",
+      "scenarios": [
+        "F07-SCN-010",
+        "F07-SCN-011",
+        "F07-SCN-012"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-006",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-003",
+        "F07-SCN-013"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-007",
+      "scenarios": [
+        "F07-SCN-014",
+        "F07-SCN-015",
+        "F07-SCN-016",
+        "F07-SCN-017",
+        "F07-SCN-018",
+        "F07-SCN-031",
+        "F07-SCN-032",
+        "F07-SCN-034"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-008",
+      "scenarios": [
+        "F07-SCN-019"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-009",
+      "scenarios": [
+        "F07-SCN-005",
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-010",
+        "F07-SCN-017",
+        "F07-SCN-019",
+        "F07-SCN-028",
+        "F07-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-010",
+      "scenarios": [
+        "F07-SCN-020"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-011",
+      "scenarios": [
+        "F07-SCN-021",
+        "F07-SCN-023",
+        "F07-SCN-024",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-012",
+      "scenarios": [
+        "F07-SCN-022",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027",
+        "F07-SCN-036",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-013",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-037",
+        "F07-SCN-048"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-014",
+      "scenarios": [
+        "F07-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-015",
+      "scenarios": [
+        "F07-SCN-030",
+        "F07-SCN-031",
+        "F07-SCN-047"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-016",
+      "scenarios": [
+        "F07-SCN-038"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-017",
+      "scenarios": [
+        "F07-SCN-033",
+        "F07-SCN-039",
+        "F07-SCN-044"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-018",
+      "scenarios": [
+        "F07-SCN-040",
+        "F07-SCN-041",
+        "F07-SCN-042",
+        "F07-SCN-043",
+        "F07-SCN-045",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-001",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-002",
+        "F07-SCN-004"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-002",
+      "scenarios": [
+        "F07-SCN-006"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-003",
+      "scenarios": [
+        "F07-SCN-005",
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-010"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-004",
+      "scenarios": [
+        "F07-SCN-014",
+        "F07-SCN-016",
+        "F07-SCN-032"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-005",
+      "scenarios": [
+        "F07-SCN-020",
+        "F07-SCN-021",
+        "F07-SCN-022",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-006",
+      "scenarios": [
+        "F07-SCN-023",
+        "F07-SCN-024",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-007",
+      "scenarios": [
+        "F07-SCN-030",
+        "F07-SCN-031",
+        "F07-SCN-047"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-008",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-033",
+        "F07-SCN-037"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-009",
+      "scenarios": [
+        "F07-SCN-040",
+        "F07-SCN-041",
+        "F07-SCN-045"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-010",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-043",
+        "F07-SCN-044",
+        "F07-SCN-045"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "fingerprint": {
+    "spec.md": "a54751295b29",
+    "scenarios.md": "cc0a682f2952",
+    "/glossary.md": "037332cff9c5",
+    "/domain/order.md": "a8292dcea354",
+    "/domain/payment.md": "01de25d745f2",
+    "/domain/refund.md": "091dca80b28a"
+  },
+  "edited_after_review": {
+    "files": [
+      "/glossary.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "네 번째 검사의 발견대로 문장을 좁히거나 뺐다. 새 규칙은 없다. 사용자 확인",
+    "at": "2026-11-30T19:46:22.222834+09:00"
+  },
+  "note": "마지막 검사 뒤 문장을 좁히거나 뺐고(사용자 확인), '주문 그만두기'를 '기존 주문 포기'로 이름만 바꿨다(사용자 결정). 검사관은 그 전의 문서를 봤다."
+}
