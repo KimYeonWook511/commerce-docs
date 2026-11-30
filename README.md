@@ -30,8 +30,8 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 | 이름 | 어디에 | 정하는 것 | skill |
 | --- | --- | --- | --- |
 | 기능 spec | 이 저장소의 `features/` | 모든 플랫폼이 지킬 **무엇을, 왜** | `/spec-harness:feature` |
-| 구현 spec | 구현 저장소 | 동결된 기능 spec을 그 플랫폼에서 **어떻게** 만들지 | `/spec-harness:implement` |
-| 내부 spec | 구현 저장소 | 기능 spec이 바뀌지 않는 플랫폼 안의 작업(리팩터, 성능 등) | `/spec-harness:run` |
+| 구현 spec | 구현 저장소 | 동결된 기능 spec을 그 플랫폼에서 **어떻게** 만들지. 기능 spec대로 고치는 버그도 여기에 든다 | `/spec-harness:implement` |
+| 내부 spec | 구현 저장소 | 기능 spec과 무관한 플랫폼 안의 작업(리팩터, 성능 등) | `/spec-harness:run` |
 
 ---
 
