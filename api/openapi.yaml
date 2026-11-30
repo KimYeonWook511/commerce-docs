@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F07-v1
+  version: F07-v2
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
@@ -24,7 +24,7 @@ paths:
               $ref: '#/components/schemas/PaymentStartRequest'
       responses:
         '200':
-          description: 새 결제 시도, 또는 같은 요청 키에 묶인 결제 시도
+          description: 새 결제 시도, 또는 같은 결제 멱등 키에 묶인 결제 시도
           content:
             application/json:
               schema:
@@ -356,9 +356,14 @@ components:
       description: 뜻은 F02 contract.md "상태값"
       enum: [PAID, CANCELED]
 
+    OrderSource:
+      type: string
+      description: 주문 경로. 뜻은 F07 contract.md "상태값"
+      enum: [CART, DIRECT]
+
     OrderCreateRequest:
       type: object
-      required: [items, expectedAmount]
+      required: [items, expectedAmount, orderSource]
       properties:
         items:
           type: array
@@ -383,6 +388,8 @@ components:
           format: int64
           minimum: 1
           description: 본 금액(원)
+        orderSource:
+          $ref: '#/components/schemas/OrderSource'
 
     OrderCreateResult:
       type: object
@@ -415,7 +422,7 @@ components:
 
     InProgressOrder:
       type: object
-      required: [orderId, totalPrice, items]
+      required: [orderId, totalPrice, items, orderSource]
       properties:
         orderId:
           type: integer
@@ -425,6 +432,8 @@ components:
           type: integer
           format: int64
           description: 주문 금액(원)
+        orderSource:
+          $ref: '#/components/schemas/OrderSource'
         pendingPaymentNumber:
           $ref: '#/components/schemas/PaymentNumber'
           description: 결제를 확인 중일 때만 있다. 확인 중인 결제 시도의 결제 번호
