@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F07-v2
+  version: F02-v2
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
@@ -351,11 +351,6 @@ components:
       description: 뜻은 F02 contract.md "상태값"
       enum: [PENDING, SUCCEEDED]
 
-    OrderStatus:
-      type: string
-      description: 뜻은 F02 contract.md "상태값"
-      enum: [PAID, CANCELED]
-
     OrderSource:
       type: string
       description: 주문 경로. 뜻은 F07 contract.md "상태값"
@@ -525,7 +520,9 @@ components:
           format: int64
           description: 주문 번호
         status:
-          $ref: '#/components/schemas/OrderStatus'
+          type: string
+          description: 주문 상태. 뜻은 F02 contract.md "상태값"
+          enum: [PAID, CANCELED]
         refundStatus:
           $ref: '#/components/schemas/RefundStatus'
         refundedAmount:
