@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F02-v1
+  version: F07-v1
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
@@ -96,6 +96,90 @@ paths:
         '500':
           $ref: '#/components/responses/Error'
 
+  /orders:
+    post:
+      summary: 주문 생성
+      description: F07 contract.md "엔드포인트"
+      operationId: createOrder
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+      responses:
+        '201':
+          description: 만든 주문, 또는 같은 주문 멱등 키에 묶인 주문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderCreateEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /orders/in-progress:
+    get:
+      summary: 진행 중인 주문 조회
+      description: F07 contract.md "엔드포인트"
+      operationId: getInProgressOrder
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 진행 중인 주문. 없으면 order가 null이다
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InProgressOrderEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /orders/{orderId}/abandon:
+    post:
+      summary: 기존 주문 포기
+      description: F07 contract.md "엔드포인트"
+      operationId: abandonOrder
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: 주문 번호
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: 취소된 주문
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderAbandonEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
   /orders/{orderId}/cancel:
     post:
       summary: 취소
@@ -147,6 +231,7 @@ components:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
+      description: 멱등 키. 같은 값이어도 다른 엔드포인트의 멱등 키와 서로 영향이 없다. 뜻은 각 contract.md "요청 규칙"
       required: true
       schema:
         type: string
@@ -271,6 +356,138 @@ components:
       description: 뜻은 F02 contract.md "상태값"
       enum: [PAID, CANCELED]
 
+    OrderCreateRequest:
+      type: object
+      required: [items, expectedAmount]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          description: 주문할 상품 목록. 같은 상품이 두 줄일 때의 오류는 F07 contract.md "입력 제약"
+          items:
+            type: object
+            required: [productId, quantity]
+            properties:
+              productId:
+                type: integer
+                format: int64
+                minimum: 1
+                description: 상품 번호
+              quantity:
+                type: integer
+                minimum: 1
+                maximum: 99
+                description: 주문 수량
+        expectedAmount:
+          type: integer
+          format: int64
+          minimum: 1
+          description: 본 금액(원)
+
+    OrderCreateResult:
+      type: object
+      required: [orderId, totalPrice, status]
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: 주문 번호
+        totalPrice:
+          type: integer
+          format: int64
+          description: 주문 금액(원)
+        status:
+          type: string
+          description: 주문 상태. 뜻은 F07 contract.md "상태값"
+          enum: [INIT, PAID, CANCELED]
+
+    OrderCreateEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/OrderCreateResult'
+
+    InProgressOrder:
+      type: object
+      required: [orderId, totalPrice, items]
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: 주문 번호
+        totalPrice:
+          type: integer
+          format: int64
+          description: 주문 금액(원)
+        pendingPaymentNumber:
+          $ref: '#/components/schemas/PaymentNumber'
+          description: 결제를 확인 중일 때만 있다. 확인 중인 결제 시도의 결제 번호
+        items:
+          type: array
+          items:
+            type: object
+            required: [productId, productName, unitPrice, quantity]
+            properties:
+              productId:
+                type: integer
+                format: int64
+                description: 상품 번호
+              productName:
+                type: string
+                description: 상품 이름
+              unitPrice:
+                type: integer
+                format: int64
+                description: 단가(원)
+              quantity:
+                type: integer
+                description: 주문 수량
+
+    InProgressOrderEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          type: object
+          required: [order]
+          properties:
+            order:
+              oneOf:
+                - type: 'null'
+                - $ref: '#/components/schemas/InProgressOrder'
+
+    OrderAbandonEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          type: object
+          required: [orderId, status]
+          properties:
+            orderId:
+              type: integer
+              format: int64
+              description: 주문 번호
+            status:
+              type: string
+              const: CANCELED
+
     OrderCancelRequest:
       type: object
       properties:
@@ -341,6 +558,11 @@ components:
             - PAYMENT_RESULT_PENDING
             - ORDER_NOT_PAYABLE
             - PAYMENT_ATTEMPT_CLOSED
+            - ORDER_IDEMPOTENCY_KEY_CONFLICT
+            - ORDER_IN_PROGRESS
+            - ORDER_PRODUCT_NOT_ORDERABLE
+            - ORDER_OUT_OF_STOCK
+            - ORDER_AMOUNT_CHANGED
             - CANCEL_IDEMPOTENCY_KEY_CONFLICT
             - ORDER_NOT_CANCELLABLE
             - CANCEL_ITEMS_INVALID
