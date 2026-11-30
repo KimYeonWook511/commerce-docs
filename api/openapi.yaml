@@ -1,9 +1,11 @@
 openapi: 3.1.0
 info:
   title: commerce API
-  version: F08-v1
+  version: 0.0.0
   description: |
     기능 spec이 정한 API 형태다. 뜻은 각 기능의 contract.md가 정한다.
+    버전은 기능 태그로 가리키고 info.version은 쓰지 않는다.
+    여러 기능이 함께 쓰는 부분을 바꾸면 영향받는 기능의 버전도 올린다.
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
 
 paths:
