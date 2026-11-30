@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-01T01:25:27+09:00",
+  "inspectors": [
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
+  ],
+  "findings": [
+    {
+      "id": "H1",
+      "severity": "HIGH",
+      "category": "",
+      "location": "contract.md 오류",
+      "summary": "로그인한 회원이 바뀌어도 앞 회원의 이어 볼 위치로 조회하게 되어 있다",
+      "reported_by": [
+        {
+          "inspector": "access",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M1",
+      "severity": "MEDIUM",
+      "category": "",
+      "location": "contract.md 요청 규칙",
+      "summary": "응답을 받기 전에 보낸 조회까지 반영을 보장하는 것으로 읽힌다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M2",
+      "severity": "MEDIUM",
+      "category": "",
+      "location": "contract.md",
+      "summary": "이어 볼 위치·개수와 API 이름의 대응이 없다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M3",
+      "severity": "MEDIUM",
+      "category": "",
+      "location": "contract.md 요청 규칙",
+      "summary": "주문한 때를 어느 시각으로 보일지 웹이 정할 것을 정했다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M4",
+      "severity": "MEDIUM",
+      "category": "",
+      "location": "api/openapi.yaml RefundSummary",
+      "summary": "합친 상태의 뜻이 F02를 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "LOW"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    }
+  ],
+  "not_applicable": {
+    "traceability": [
+      "새 발견 없음"
+    ]
+  },
+  "coverage": [],
+  "round": 1,
+  "closed_at": "2026-12-01T01:25:27.675991+09:00",
+  "fingerprint": {
+    "spec.md": "6b4311951929",
+    "scenarios.md": "5dc9b676402d",
+    "contract.md": "34366fe127e5",
+    "/glossary.md": "f5a79aed4ed8",
+    "/domain/README.md": "c837055b6978",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "39345c9d9cc8",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/api/openapi.yaml": "e635f99fe765"
+  },
+  "edited_after_review": {
+    "files": [
+      "/api/openapi.yaml",
+      "contract.md"
+    ],
+    "reason": "1회차 지적 반영. 로그인한 뒤 목록은 처음부터 조회하고, 반영은 응답을 받은 뒤 보낸 조회부터이며, 이어 볼 위치·개수의 API 이름을 함께 적고 표시 시각을 뺐다. 사용자 확인 2026-12-01",
+    "at": "2026-12-01T01:25:27.675000+09:00"
+  }
+}
