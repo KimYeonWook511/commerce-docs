@@ -11,7 +11,7 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 | `prd/README.md` | 쇼핑몰 전체 PRD: 대상, 원칙, 목표, 영역 목록, 로드맵 |
 | `prd/<영역>.md` | 영역 PRD. 예: `prd/purchase.md` 구매 |
 | `features/index.md` | 기능 목록, 기능 사이의 경계, 기능별 최신 버전 |
-| `features/F01-<slug>/` | 기능 하나의 spec·시나리오·계약 |
+| `features/F01-<slug>/` | 기능 spec 하나: 요구·시나리오·계약 |
 | `domain/` | 엔티티별 식별·상태·전이·불변식. 여러 기능이 함께 따른다 |
 | `glossary.md` | 용어집 |
 | `api/openapi.yaml` | API 형태 |
@@ -20,6 +20,18 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 | `conventions/` | 브랜치·커밋·PR 규칙 |
 
 아직 없는 경로는 첫 문서가 생길 때 만든다.
+
+---
+
+## spec의 이름
+
+"spec"이라고만 쓰지 않고 아래 이름으로 가른다. 이 저장소에는 기능 spec만 있다.
+
+| 이름 | 어디에 | 정하는 것 | skill |
+| --- | --- | --- | --- |
+| 기능 spec | 이 저장소의 `features/` | 모든 플랫폼이 지킬 **무엇을, 왜** | `/spec-harness:feature` |
+| 구현 spec | 구현 저장소 | 동결된 기능 spec을 그 플랫폼에서 **어떻게** 만들지 | `/spec-harness:implement` |
+| 내부 spec | 구현 저장소 | 기능 spec이 바뀌지 않는 플랫폼 안의 작업(리팩터, 성능 등) | `/spec-harness:run` |
 
 ---
 
@@ -32,7 +44,7 @@ flowchart TD
     subgraph SPEC["3. 기능 spec 확정 · features/F01-slug/"]
         subgraph S1["명세"]
             direction LR
-            A["인터뷰"] --> B["명세 작성"] --> C["모호함 해소"] --> D["시나리오"] --> E["spec 검사"]
+            A["인터뷰"] --> B["명세 작성"] --> C["모호함 해소"] --> D["시나리오"] --> E["기능 spec 검사"]
         end
         subgraph S2["계약"]
             direction LR
