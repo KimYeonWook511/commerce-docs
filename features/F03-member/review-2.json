@@ -1,0 +1,356 @@
+{
+  "generated_at": "2026-12-01T23:13:19.710489+09:00",
+  "closed_at": "2026-12-01T23:13:19.767706+09:00",
+  "round": 1,
+  "inspectors": [
+    "traceability",
+    "domain",
+    "access",
+    "concurrency",
+    "rules",
+    "clarity"
+  ],
+  "findings": [
+    {
+      "id": "K1",
+      "severity": "HIGH",
+      "category": "openapi와 도메인",
+      "location": "openapi SignUpRequest.password",
+      "summary": "비밀번호 길이를 openapi는 코드 포인트로, 도메인은 UTF-16 코드 단위로 센다",
+      "scenario": "이모지 11개인 비밀번호를 openapi는 통과시키고 도메인은 거부한다",
+      "recommendation": "openapi의 길이를 빼고 계약을 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "domain",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K2",
+      "severity": "HIGH",
+      "category": "겹친 거부의 판정",
+      "location": "contract.md REFRESH_TOKEN_REJECTED·재발급 겹침",
+      "summary": "거부된 재발급을 언제 로그인이 끝난 것으로 보는지 세 곳이 다르다",
+      "scenario": "재발급 중 새로고침해 거부되면 쿠키가 유효한데도 끝난 것으로 본다",
+      "recommendation": "재발급이 겹친다의 뜻을 domain에 두고 F03-FR-009·F03-FR-011을 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "access",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K3",
+      "severity": "HIGH",
+      "category": "응답 유실",
+      "location": "contract.md INTERNAL_ERROR(로그인)",
+      "summary": "응답을 받지 못한 로그인을 로그인하지 못했다고 단정한다",
+      "scenario": "쿠키는 저장됐는데 로그인하지 못했다고 보여 떠나면 다음 사람이 그 회원으로 로그인된다",
+      "recommendation": "단정하지 않고 다시 로그인할 수 있게 한다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "HIGH"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K4",
+      "severity": "HIGH",
+      "category": "동결된 계약과의 관계",
+      "location": "F03-SCN-019, glossary.md",
+      "summary": "서버만 만료로 보는 틈에는 F03-SCN-019와 F07 계약을 함께 지킬 수 없다",
+      "scenario": "틈에 주문하려 하면 주문 생성을 다시 보내지 않아 한 번 더 눌러야 한다",
+      "recommendation": "화면으로 확인하는 것은 웹이 센 access token 유효 시간이라고 domain에 밝힌다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "HIGH"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K5",
+      "severity": "MEDIUM",
+      "category": "불변식",
+      "location": "contract.md 반영 지연",
+      "summary": "어느 로그인의 재발급인지 없다",
+      "scenario": "",
+      "recommendation": "domain 불변식을 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K6",
+      "severity": "MEDIUM",
+      "category": "충돌",
+      "location": "contract.md INVALID_CREDENTIALS",
+      "summary": "가입됐는지 몰라 로그인해 본 경우의 안내가 F03-FR-014와 다르다",
+      "scenario": "",
+      "recommendation": "F03-FR-014를 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K7",
+      "severity": "MEDIUM",
+      "category": "입력 제약",
+      "location": "contract.md 로그인의 이메일",
+      "summary": "공백뿐인 이메일의 오류가 두 가지로 읽힌다",
+      "scenario": "",
+      "recommendation": "다듬은 값이 비었으면 INVALID_REQUEST로 쓴다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K8",
+      "severity": "MEDIUM",
+      "category": "다른 origin",
+      "location": "contract.md 쿠키를 주고받는 요청",
+      "summary": "Authorization을 실은 요청이 빠졌고 웹의 origin만이라는 한정이 없다",
+      "scenario": "",
+      "recommendation": "모든 요청을 허용하고 쿠키는 웹의 origin에만 허용한다",
+      "reported_by": [
+        {
+          "inspector": "access",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K9",
+      "severity": "MEDIUM",
+      "category": "요구보다 넓은 계약",
+      "location": "contract.md 쿠키·먼저 재발급하기",
+      "summary": "요구에 없는 범위를 더했다",
+      "scenario": "",
+      "recommendation": "좁히고 요구를 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K10",
+      "severity": "MEDIUM",
+      "category": "반복",
+      "location": "contract.md",
+      "summary": "요구와 도메인의 규칙을 되풀이한다",
+      "scenario": "",
+      "recommendation": "가리키게 한다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K11",
+      "severity": "MEDIUM",
+      "category": "플랫폼 내부",
+      "location": "contract.md",
+      "summary": "웹 혼자 정해도 되는 동작이 있다",
+      "scenario": "",
+      "recommendation": "뺀다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K12",
+      "severity": "MEDIUM",
+      "category": "ADR 누락",
+      "location": "adr/",
+      "summary": "refresh token 쿠키와 같은 사이트 배포의 ADR이 없다",
+      "scenario": "",
+      "recommendation": "adr/20261201-F03-refresh-token-cookie.md를 쓴다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K13",
+      "severity": "MEDIUM",
+      "category": "정본의 위치",
+      "location": "glossary.md",
+      "summary": "access token 유효 시간을 세는 규칙이 용어집에 있다",
+      "scenario": "",
+      "recommendation": "domain으로 옮긴다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "K14",
+      "severity": "LOW",
+      "category": "응답 필드 나열",
+      "location": "glossary.md 회원 정보",
+      "summary": "필드 목록이 두 곳에 있다",
+      "scenario": "",
+      "recommendation": "한 줄 뜻만 둔다",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "LOW"
+        }
+      ],
+      "origin": null,
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    }
+  ],
+  "not_applicable": {
+    "traceability": [
+      "spec의 거절과 상태가 모두 계약의 코드와 상태값으로 있다",
+      "요구 없는 계약 요소가 없다"
+    ],
+    "domain": [
+      "상태값과 전이가 domain과 같다"
+    ],
+    "access": [
+      "남의 데이터가 보이는 응답이 없다",
+      "서버가 요구의 주체를 모두 가를 수 있다"
+    ],
+    "concurrency": [
+      "동시 가입, 동시 재발급, 재발급과 로그아웃의 겹침은 결과가 정해져 있다"
+    ],
+    "rules": [
+      "응답 껍데기와 code 이름이 ADR과 같다"
+    ],
+    "clarity": [
+      "모든 오류에 웹이 할 일이 있다"
+    ]
+  },
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "5444f0a537ba",
+    "scenarios.md": "0c4375eaf9bf",
+    "contract.md": "ae451ed36505",
+    "/glossary.md": "55e939eae0ea",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/member.md": "e24973a9976b",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "39345c9d9cc8",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/api/openapi.yaml": "11f93c219610"
+  },
+  "edited_after_review": {
+    "files": [
+      "/api/openapi.yaml",
+      "/domain/member.md",
+      "/glossary.md",
+      "contract.md"
+    ],
+    "reason": "계약 검사의 HIGH 4·MEDIUM 9·LOW 1을 고쳤다. CRITICAL이 없고 spec.md와 scenarios.md를 건드리지 않고 계약·도메인·용어집·openapi의 문장을 맞추고 ADR을 더한 것이라 사용자가 다시 검사하지 않고 닫기로 했다",
+    "at": "2026-12-01T23:13:19.767107+09:00"
+  }
+}

@@ -9,6 +9,119 @@ info:
     응답 껍데기는 adr/20261119-api-response-envelope.md를 따른다.
 
 paths:
+  /auth/signup:
+    post:
+      summary: 가입
+      description: F03 contract.md "엔드포인트"
+      operationId: signUp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequest'
+      responses:
+        '201':
+          description: 가입됐고 로그인됐다
+          headers:
+            Set-Cookie:
+              description: refresh token 쿠키. 뜻은 F03 contract.md "요청 규칙"
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /auth/login:
+    post:
+      summary: 로그인
+      description: F03 contract.md "엔드포인트"
+      operationId: logIn
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogInRequest'
+      responses:
+        '200':
+          description: 로그인됐다
+          headers:
+            Set-Cookie:
+              description: refresh token 쿠키. 뜻은 F03 contract.md "요청 규칙"
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /auth/reissue:
+    post:
+      summary: 재발급
+      description: F03 contract.md "엔드포인트"
+      operationId: reissue
+      security:
+        - refreshTokenCookie: []
+      responses:
+        '200':
+          description: 로그인이 이어졌다
+          headers:
+            Set-Cookie:
+              description: 새 refresh token 쿠키. 뜻은 F03 contract.md "요청 규칙"
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /auth/logout:
+    post:
+      summary: 로그아웃
+      description: F03 contract.md "엔드포인트"
+      operationId: logOut
+      security:
+        - refreshTokenCookie: []
+        - {}
+      responses:
+        '200':
+          description: 로그아웃됐거나 끝낼 로그인이 없다
+          headers:
+            Set-Cookie:
+              description: refresh token 쿠키를 지운다. 뜻은 F03 contract.md "요청 규칙"
+              required: true
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogOutEnvelope'
+        '500':
+          $ref: '#/components/responses/Error'
+
   /payments:
     post:
       summary: 결제 시작
@@ -297,6 +410,10 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
+    refreshTokenCookie:
+      type: apiKey
+      in: cookie
+      name: refreshToken
 
   parameters:
     IdempotencyKey:
@@ -324,6 +441,89 @@ components:
             $ref: '#/components/schemas/ErrorEnvelope'
 
   schemas:
+    MemberRole:
+      type: string
+      enum: [ROLE_USER, ROLE_ADMIN]
+      description: 역할. 뜻은 F03 contract.md "상태값"
+
+    MemberInfo:
+      type: object
+      required: [memberId, email, username, role]
+      properties:
+        memberId:
+          type: integer
+          format: int64
+          description: 회원 번호
+        email:
+          type: string
+          description: 이메일. 다듬은 값이다
+        username:
+          type: string
+          description: 이름. 다듬은 값이다
+        role:
+          $ref: '#/components/schemas/MemberRole'
+
+    SignUpRequest:
+      type: object
+      required: [email, password, username]
+      properties:
+        email:
+          type: string
+          description: 이메일. 제약은 F03 contract.md "입력 제약"
+        password:
+          type: string
+          description: 비밀번호. 제약은 F03 contract.md "입력 제약"
+        username:
+          type: string
+          description: 이름. 제약은 F03 contract.md "입력 제약"
+
+    LogInRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          description: 이메일. 제약은 F03 contract.md "입력 제약"
+        password:
+          type: string
+          description: 비밀번호. 제약은 F03 contract.md "입력 제약"
+
+    LoginEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          type: object
+          required: [accessToken, expiresIn, member]
+          properties:
+            accessToken:
+              type: string
+              description: access token
+            expiresIn:
+              type: integer
+              minimum: 1
+              maximum: 1800
+              description: access token 유효 시간(초)
+            member:
+              $ref: '#/components/schemas/MemberInfo'
+
+    LogOutEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          type: 'null'
+
     PaymentNumber:
       type: string
       description: 결제 번호. 형식과 형식이 다를 때의 오류는 contract.md "입력 제약"
@@ -751,7 +951,12 @@ components:
           enum:
             - INVALID_REQUEST
             - UNAUTHORIZED
+            - FORBIDDEN
             - INTERNAL_ERROR
+            - EMAIL_ALREADY_REGISTERED
+            - MEMBER_CREATED_WITHOUT_LOGIN
+            - INVALID_CREDENTIALS
+            - REFRESH_TOKEN_REJECTED
             - PAYMENT_PG_NOT_SUPPORTED
             - ORDER_NOT_FOUND
             - PAYMENT_NOT_FOUND
