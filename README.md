@@ -18,7 +18,7 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 | `api/openapi.yaml` | API 형태 |
 | `adr/` | 여러 플랫폼에 걸친 결정. [adr/README.md](adr/README.md) 참고 |
 | `CHANGELOG.md` | 기능 버전 기록 |
-| `conventions/` | 브랜치·커밋·PR 규칙 |
+| `conventions/` | 브랜치·커밋·PR 규칙, 예외를 구현 저장소의 공통 처리에 맡기는 기준 |
 
 아직 없는 경로는 첫 문서가 생길 때 만든다.
 
