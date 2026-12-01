@@ -21,6 +21,7 @@ commerce 쇼핑몰의 PRD와 기능 spec을 두는 docs 저장소다.
 | 작업을 시작할 때. `main`에서 직접 작업하지 않는다 | `conventions/branch.md` |
 | 커밋할 때 | `conventions/commit.md` |
 | PR을 만들고 머지할 때 | `conventions/pull-request.md` |
+| 기능 spec을 쓰며 예외 상황을 묻거나 정할 때 | `conventions/common-handling.md` |
 
 ---
 
