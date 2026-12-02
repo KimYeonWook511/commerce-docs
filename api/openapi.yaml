@@ -405,6 +405,181 @@ paths:
         '500':
           $ref: '#/components/responses/Error'
 
+  /products:
+    get:
+      summary: 상품 목록
+      description: F04 contract.md "엔드포인트"
+      operationId: getProducts
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ProductKeyword'
+        - $ref: '#/components/parameters/ProductSort'
+        - $ref: '#/components/parameters/ProductPageNumber'
+      responses:
+        '200':
+          description: 구매자에게 보이는 상품의 한 페이지
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductPageEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /products/{productId}:
+    get:
+      summary: 상품 상세
+      description: F04 contract.md "엔드포인트"
+      operationId: getProduct
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: 구매자에게 보이는 상품 하나
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetailEnvelope'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /admin/products:
+    get:
+      summary: 관리자 목록
+      description: F04 contract.md "엔드포인트"
+      operationId: getAdminProducts
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductKeyword'
+        - $ref: '#/components/parameters/ProductSort'
+        - $ref: '#/components/parameters/ProductPageNumber'
+      responses:
+        '200':
+          description: 삭제하지 않은 상품의 한 페이지
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProductPageEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+    post:
+      summary: 등록
+      description: F04 contract.md "엔드포인트"
+      operationId: createProduct
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+      responses:
+        '201':
+          description: 등록한 상품
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProductEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /admin/products/{productId}:
+    get:
+      summary: 관리자 상세
+      description: F04 contract.md "엔드포인트"
+      operationId: getAdminProduct
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: 삭제하지 않은 상품 하나
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProductEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+    put:
+      summary: 수정
+      description: F04 contract.md "엔드포인트". 모든 값을 싣는다
+      operationId: updateProduct
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductWriteRequest'
+      responses:
+        '200':
+          description: 수정한 상품
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProductEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+    delete:
+      summary: 삭제
+      description: F04 contract.md "엔드포인트"
+      operationId: deleteProduct
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: 삭제했다
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDeleteEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -431,6 +606,37 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/PaymentNumber'
+
+    ProductId:
+      name: productId
+      in: path
+      required: true
+      description: 상품 번호. 양의 정수가 아닌 값은 F04 contract.md "오류"를 따른다
+      schema:
+        type: string
+    ProductKeyword:
+      name: keyword
+      in: query
+      required: false
+      description: 검색어. 뜻은 F04 contract.md "요청 규칙", 제약은 "입력 제약"
+      schema:
+        type: string
+    ProductSort:
+      name: sort
+      in: query
+      required: false
+      description: 정렬. 뜻은 F04 contract.md "상태값"
+      schema:
+        $ref: '#/components/schemas/ProductSort'
+    ProductPageNumber:
+      name: page
+      in: query
+      required: false
+      description: 페이지 번호. 뜻은 F04 contract.md "요청 규칙"
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
 
   responses:
     Error:
@@ -942,6 +1148,193 @@ components:
         data:
           $ref: '#/components/schemas/OrderHistoryDetail'
 
+    ProductStatus:
+      type: string
+      enum: [ON_SALE, SOLD_OUT, STOPPED]
+      description: 판매 상태. 뜻은 F04 contract.md "상태값"
+
+    ProductSort:
+      type: string
+      enum: [LATEST, PRICE_ASC, PRICE_DESC]
+      default: LATEST
+      description: 정렬. 뜻은 F04 contract.md "상태값"
+
+    ProductSummary:
+      type: object
+      required: [productId, name, price, imageUrl, soldOut]
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: 상품 번호
+        name:
+          type: string
+          description: 상품 이름
+        price:
+          type: integer
+          format: int64
+          description: 가격(원)
+        imageUrl:
+          description: 대표 사진 주소. 없을 때는 F04 contract.md "요청 규칙"
+          oneOf:
+            - type: 'null'
+            - type: string
+        soldOut:
+          type: boolean
+          description: 품절로 보이는지. 뜻은 F04 contract.md "상태값"
+
+    ProductDetail:
+      allOf:
+        - $ref: '#/components/schemas/ProductSummary'
+        - type: object
+          required: [description, stockQuantity]
+          properties:
+            description:
+              description: 설명. 없으면 null
+              oneOf:
+                - type: 'null'
+                - type: string
+            stockQuantity:
+              type: integer
+              minimum: 0
+              description: 재고 수량. 뜻은 domain/product.md
+
+    AdminProduct:
+      allOf:
+        - $ref: '#/components/schemas/ProductSummary'
+        - type: object
+          required: [description, status]
+          properties:
+            description:
+              description: 설명. 없으면 null
+              oneOf:
+                - type: 'null'
+                - type: string
+            status:
+              $ref: '#/components/schemas/ProductStatus'
+
+    ProductWriteRequest:
+      type: object
+      required: [name, price, status]
+      properties:
+        name:
+          type: string
+          description: 상품 이름. 제약은 F04 contract.md "입력 제약"
+        price:
+          type: integer
+          format: int64
+          description: 가격(원). 제약은 F04 contract.md "입력 제약"
+        status:
+          $ref: '#/components/schemas/ProductStatus'
+        description:
+          description: 설명. 값이 없을 때와 비우는 것은 F04 contract.md "요청 규칙"
+          oneOf:
+            - type: 'null'
+            - type: string
+        imageUrl:
+          description: 대표 사진 주소. 값이 없을 때와 비우는 것은 F04 contract.md "요청 규칙"
+          oneOf:
+            - type: 'null'
+            - type: string
+
+    ProductPage:
+      type: object
+      required: [totalCount, totalPages, products]
+      properties:
+        totalCount:
+          type: integer
+          format: int64
+          minimum: 0
+          description: 전체 상품 수
+        totalPages:
+          type: integer
+          minimum: 0
+          description: 페이지 수
+        products:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/ProductSummary'
+
+    AdminProductPage:
+      type: object
+      required: [totalCount, totalPages, products]
+      properties:
+        totalCount:
+          type: integer
+          format: int64
+          minimum: 0
+          description: 전체 상품 수
+        totalPages:
+          type: integer
+          minimum: 0
+          description: 페이지 수
+        products:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/AdminProduct'
+
+    ProductPageEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/ProductPage'
+
+    ProductDetailEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/ProductDetail'
+
+    AdminProductPageEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/AdminProductPage'
+
+    AdminProductEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/AdminProduct'
+
+    ProductDeleteEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          type: 'null'
+
     ErrorEnvelope:
       type: object
       required: [code, message, data]
@@ -974,6 +1367,7 @@ components:
             - ORDER_NOT_CANCELLABLE
             - CANCEL_ITEMS_INVALID
             - CANCEL_QUANTITY_EXCEEDED
+            - PRODUCT_NOT_FOUND
         message:
           type: string
         data:
