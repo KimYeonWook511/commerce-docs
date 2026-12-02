@@ -1,0 +1,467 @@
+{
+  "inspectors": [
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "category": "지킬 수 없는 보장",
+      "severity": "MEDIUM",
+      "location": "scenarios.md#F06-SCN-021",
+      "summary": "응답 없는 담기를 많아야 한 번 더한다는 불변 시나리오를 서버도 웹도 지킬 수 없다",
+      "scenario": "웹 밖의 층이 같은 POST를 다시 보내면 서버는 새 담기로 처리해 4개가 된다",
+      "evidence": "SCN-021 '많아야 한 번 더한 값'. 계약에 한 번만 반영할 수단이 없다",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "SCN-021을 '웹이 다시 보내지 않고 장바구니를 다시 조회해 보인다'로 줄이고 다른 층의 재전송은 Edge Cases의 받아들인 결과에 넣는다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM",
+          "inspector_id": "Q1"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M2",
+      "category": "규칙 반복",
+      "severity": "MEDIUM",
+      "location": "contract.md#요청 규칙, spec.md#Edge Cases",
+      "summary": "겹치는 요청 규칙과 응답·삭제 문장이 spec과 계약·openapi에 되풀이됐다",
+      "scenario": "계약만 고치면 spec Edge Cases가 옛 규칙으로 남는다",
+      "evidence": "Edge Cases 첫 줄 / 계약 '겹치는 요청'",
+      "same_kind": [
+        "계약 '응답에는 장바구니 상품 수가 실린다'",
+        "openapi GET /cart 200 설명",
+        "openapi DELETE 설명"
+      ],
+      "recommendation_kind": "remove",
+      "recommendation": "계약·openapi는 spec을 가리키고 새로 더하는 뜻만 남긴다",
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM",
+          "inspector_id": "R1"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L1",
+      "category": "웹이 할 일 불명확",
+      "severity": "LOW",
+      "location": "contract.md#오류 UNAUTHORIZED",
+      "summary": "401 행의 '로그인하게 되는 담기'가 어떤 경우인지 풀려 있지 않다",
+      "scenario": "재발급이 거부된 담기를 구현마다 다르게 처리한다",
+      "evidence": "UNAUTHORIZED 행 / F03 계약",
+      "same_kind": [
+        "조회·수량 변경·삭제의 재발급 거부 뒤"
+      ],
+      "recommendation_kind": "weaken",
+      "recommendation": "'재발급이 거부돼 로그인이 끝난 담기'로 풀고 나머지는 F03 계약을 따른다고 가리킨다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW",
+          "inspector_id": "C1"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L2",
+      "category": "용어 불일치",
+      "severity": "LOW",
+      "location": "glossary.md 수량이 범위 밖",
+      "summary": "용어집의 수량이 범위 밖에 바꿀 수량이 빠졌다",
+      "scenario": "수량 변경의 범위 밖을 INVALID_REQUEST로 처리한다",
+      "evidence": "glossary vs contract 오류 행",
+      "same_kind": [],
+      "recommendation_kind": "add",
+      "recommendation": "세 경우로 맞춘다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW",
+          "inspector_id": "C2"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    }
+  ],
+  "not_applicable": {
+    "traceability": [
+      "삭제 목록 구분 방식과 URL 길이 한도는 구현 저장소 몫",
+      "같은 때 담은 정렬 방식은 구현 저장소 몫",
+      "장바구니 로드 실패는 공통 처리",
+      "웹 동작은 필요한 값이 응답에 실린다",
+      "F07 주문 생성 거부는 F07 몫",
+      "결제 완료 빼기는 F01-FR-019",
+      "관리자 기능 없음",
+      "다른 관점은 다른 검사관"
+    ],
+    "domain": [
+      "상태값 대응 일치",
+      "오류 순서 일치",
+      "수량 범위 정본 한 곳",
+      "가득 참 일치",
+      "삭제 개수 일치",
+      "상태마다 실리는 값 일치",
+      "상태 전이 닫힘",
+      "갇힌 상태 없음",
+      "식별·유일성",
+      "위험영역 유동 없음",
+      "삭제·수량 변경의 비정수 번호 결과 차이는 둘 다 명시",
+      "URL 길이·정수 초과는 구현 저장소 몫",
+      "탈퇴는 범위 밖",
+      "data-model 없음"
+    ],
+    "concurrency": [
+      "외부 호출 없음",
+      "step·AC 없음",
+      "결제 완료 겹침은 F01-FR-019",
+      "수량 변경·삭제 재전송 방식은 웹 몫",
+      "헤더 수 일시 오류는 웹 몫",
+      "조회 도중 삭제는 계약이 덮는다",
+      "동시 담은 순서는 SCN-023",
+      "재발급 겹침은 F03-FR-007",
+      "운영자 변경 겹침은 결과가 깨지지 않는다",
+      "타임아웃 값은 웹 몫"
+    ],
+    "access": [
+      "엔드포인트 호출자가 spec과 같다",
+      "관리자 기능 없음, 운영자도 같은 규칙에 걸린다",
+      "회원 판별은 access token 하나뿐",
+      "판매 중지·삭제 존재가 새지 않는다",
+      "바뀐 이름 노출은 사용자가 받아들였다",
+      "재고 부족의 재고 수량은 상품 상세로도 받는 값",
+      "삭제 상한 제거가 존재를 드러내지 않는다. 긴 query string은 구현 저장소 몫",
+      "공개 경로 없음",
+      "결제 완료 빼기는 F01-FR-019",
+      "돌아가는 주소는 웹 몫",
+      "token 처리는 F03"
+    ],
+    "rules": [
+      "플랫폼 내부 누출 없음",
+      "ADR 껍데기와 code 이름을 따른다",
+      "400·409 고르기는 위반 아님",
+      "공통 처리 맡김은 규칙을 따른다",
+      "웹 동작은 구현 저장소 몫",
+      "UNAUTHORIZED 재전송은 반복 아님",
+      "20·99는 경계 예시",
+      "용어집 한 줄 뜻은 허용 형식",
+      "범위 밖"
+    ],
+    "clarity": [
+      "정렬 방식은 구현 저장소 몫",
+      "로드 실패는 공통 처리",
+      "F07 거부는 F07 몫",
+      "수량 변경·삭제 재전송을 저절로 할지는 웹 몫",
+      "웹 동작은 필요한 값이 실린다",
+      "stockQuantity 조건은 domain으로 읽힌다",
+      "구현 설계는 범위 밖"
+    ]
+  },
+  "closed_at": "2026-12-02T21:47:04.372254+09:00",
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "29c7f29fde6d",
+    "scenarios.md": "638b317c3c29",
+    "contract.md": "1386f1c7d450",
+    "/glossary.md": "d5d98a0cb35b",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "e24973a9976b",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "39345c9d9cc8",
+    "/domain/product.md": "a4bcb315f046",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/api/openapi.yaml": "f91cf15ab047"
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "값 규칙 불일치",
+          "severity": "HIGH",
+          "location": "domain/cart.md#식별, contract.md#입력 제약, spec.md#F06-FR-007",
+          "summary": "이미 20개를 넘은 장바구니를 삭제 상한 20개로는 한 번에 비울 수 없고, 중복 번호를 세는 법도 없다",
+          "scenario": "25개 장바구니를 모두 지우려 하면 INVALID_REQUEST로 하나도 안 지워진다",
+          "evidence": "cart.md '이미 20을 넘은 장바구니도 그대로 둔다' / 입력 제약 1~20개",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "삭제 상한을 없애거나 장바구니가 가질 수 있는 수에 맞춘다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH",
+              "inspector_id": "D1"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "웹이 할 일 불명확",
+          "severity": "MEDIUM",
+          "location": "features/F06-cart/contract.md#오류, #요청 규칙",
+          "summary": "로그인 필요 응답 뒤 담기를 다시 보내는지가 F03 계약과 다르게 읽힌다",
+          "scenario": "만료된 token으로 담기를 누르면 구현마다 재발급 뒤 자동 재전송 여부가 갈린다",
+          "evidence": "F06 UNAUTHORIZED 행 / 요청 규칙 / F03 UNAUTHORIZED 행",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "담기의 401 뒤 순서를 한 줄로 정하고 '저절로 다시 보내지 않는다'의 적용 범위를 밝힌다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C1"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "LOW",
+              "inspector_id": "Q3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "응답 없는 요청 뒤 조회",
+          "severity": "MEDIUM",
+          "location": "contract.md#요청 규칙",
+          "summary": "응답 없는 담기 뒤 다시 조회한 결과가 처리 중인 담기를 반영하지 못했을 수 있다",
+          "scenario": "늦게 처리된 첫 담기까지 더해져 4개가 되고 헤더 수도 낡는다",
+          "evidence": "반영 지연 규칙이 받아들여진 응답 뒤만 정한다. Edge Cases '다시 조회해 보인다'",
+          "same_kind": [
+            "F06-FR-009 헤더 수"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "그 조회가 반영 여부를 판가름하지 않고 이후 조회에 보일 수 있다고 받아들인다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM",
+              "inspector_id": "Q1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "다시 보내기 근거",
+          "severity": "MEDIUM",
+          "location": "contract.md#요청 규칙",
+          "summary": "수량 변경·삭제를 다시 보내도 된다는 근거가 사이의 변경을 덮는 경우에 맞지 않는다",
+          "scenario": "반영됐지만 응답 못 받은 8개 변경을 결제 완료로 3개가 된 뒤 다시 보내면 8이 된다",
+          "evidence": "'같은 수량 변경은 결과가 같고'",
+          "same_kind": [
+            "삭제 다시 보내기",
+            "CART_ITEM_NOT_FOUND"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "다시 보낸 요청은 그 차례의 새 요청이고 사이의 변경을 덮을 수 있다로 줄인다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM",
+              "inspector_id": "Q2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "용어 혼동",
+          "severity": "MEDIUM",
+          "location": "glossary.md, contract.md#상태값",
+          "summary": "장바구니 SOLD_OUT과 판매 상태 SOLD_OUT이 용어집에서 갈라지지 않았다",
+          "scenario": "웹이 두 SOLD_OUT을 같은 값으로 구현한다",
+          "evidence": "glossary 품절 SOLD_OUT / 장바구니 SOLD_OUT·CART_PRODUCT_SOLD_OUT 항목 없음",
+          "same_kind": [
+            "CART_PRODUCT_SOLD_OUT 항목 없음",
+            "F07 '살 수 없는 상품' 용어집 항목 없음"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "용어집에 장바구니 SOLD_OUT과 CART_PRODUCT_SOLD_OUT을 올리고 F07 참조를 계약 표현으로 고친다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C2"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "상태마다 실리는 값",
+          "severity": "MEDIUM",
+          "location": "contract.md#상태값, openapi#CartItem.imageUrl",
+          "summary": "대표 사진이 없는 상품의 imageUrl null이 계약에서 빠졌다",
+          "scenario": "AVAILABLE이면 imageUrl이 있다고 만든 웹이 깨진다",
+          "evidence": "상태값 null 규칙 / product.md 대표 사진 주소는 없을 수 있다",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "imageUrl은 사진이 없으면 어느 상태에서도 null이라고 더한다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M6",
+          "category": "오류 판정 순서",
+          "severity": "MEDIUM",
+          "location": "features/F06-cart/contract.md#오류",
+          "summary": "수량 변경 경로의 상품 번호가 양의 정수가 아닐 때 오류 순서가 없다",
+          "scenario": "PATCH /cart/items/abc 에 quantity 0을 보내면 서버마다 다른 코드가 나간다",
+          "evidence": "오류 머리말 '요청의 형식' + CART_ITEM_NOT_FOUND 행 + 순서표는 수량 범위를 먼저 둔다",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "경로의 상품 번호가 양의 정수가 아니면 순서표의 '장바구니에 없는 상품'으로 따진다고 정한다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "K1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M7",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "contract.md#오류, spec.md#F06-FR-012",
+          "summary": "수량 상한·재전송 금지·거부 대응·고르기 규칙이 여러 곳에 되풀이됐다",
+          "scenario": "상한을 50으로 낮추며 domain만 고치면 웹은 51~99를 고르게 두고 서버는 거부하며 안내는 99로 남는다",
+          "evidence": "CART_QUANTITY_OUT_OF_RANGE 줄 '99개까지', F06-FR-012 '99 가운데 작은 값'",
+          "same_kind": [
+            "삭제 상품 번호 1~20개가 F06-FR-007과 계약 입력 제약 두 곳"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "상한은 한 곳에만 숫자로 두고 나머지는 가리킨다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R1"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "location": "glossary.md, contract.md#입력 제약",
+          "summary": "quantity가 더할 수량과 바꾼 뒤 수량 두 뜻으로 쓰인다",
+          "scenario": "수량 변경 quantity를 더하는 값으로 보낸다",
+          "evidence": "glossary quantity 두 항목 / contract '바꿀 수량'",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "용어집에 바꿀 수량을 올리고 두 quantity를 가른다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW",
+              "inspector_id": "C4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    }
+  ],
+  "edited_after_review": {
+    "files": [
+      "/api/openapi.yaml",
+      "/glossary.md",
+      "contract.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "동결 전 spec.md 의존 줄에 이미 가리키던 F01-v2·F07-v2를 더함. 내용 변경 없음",
+    "at": "2026-12-02T21:47:04.371745+09:00"
+  }
+}
