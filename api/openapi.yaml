@@ -582,6 +582,131 @@ paths:
         '500':
           $ref: '#/components/responses/Error'
 
+  /admin/products/{productId}/stock:
+    get:
+      summary: 재고 조회
+      description: F05 contract.md "엔드포인트"
+      operationId: getStock
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StockProductId'
+      responses:
+        '200':
+          description: 그 상품의 재고
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /admin/products/{productId}/stock/increase:
+    post:
+      summary: 늘리기
+      description: F05 contract.md "엔드포인트"
+      operationId: increaseStock
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StockProductId'
+        - $ref: '#/components/parameters/StockIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockIncreaseRequest'
+      responses:
+        '200':
+          description: 바뀐 뒤 재고 수량. 다시 온 요청은 F05 contract.md "요청 규칙"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockChangeEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /admin/products/{productId}/stock/decrease:
+    post:
+      summary: 줄이기
+      description: F05 contract.md "엔드포인트"
+      operationId: decreaseStock
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StockProductId'
+        - $ref: '#/components/parameters/StockIdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockDecreaseRequest'
+      responses:
+        '200':
+          description: 바뀐 뒤 재고 수량. 다시 온 요청은 F05 contract.md "요청 규칙"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockChangeEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /admin/products/{productId}/stock/histories:
+    get:
+      summary: 이력 조회
+      description: F05 contract.md "엔드포인트"
+      operationId: getStockHistories
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/StockProductId'
+        - $ref: '#/components/parameters/StockHistoryPageNumber'
+      responses:
+        '200':
+          description: 재고 변경 이력의 한 페이지. 최신순
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockHistoryPageEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
   /cart:
     get:
       summary: 장바구니 조회
@@ -717,6 +842,15 @@ components:
         type: string
         minLength: 1
         maxLength: 64
+    StockIdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      description: 재고 멱등 키. 뜻은 F05 contract.md "요청 규칙"
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
     PaymentNumber:
       name: paymentNumber
       in: path
@@ -729,6 +863,13 @@ components:
       in: path
       required: true
       description: 상품 번호. 양의 정수가 아닌 값은 F04 contract.md "오류"를 따른다
+      schema:
+        type: string
+    StockProductId:
+      name: productId
+      in: path
+      required: true
+      description: 상품 번호. 양의 정수가 아닌 값은 F05 contract.md "오류"를 따른다
       schema:
         type: string
     ProductKeyword:
@@ -750,6 +891,15 @@ components:
       in: query
       required: false
       description: 페이지 번호. 뜻은 F04 contract.md "요청 규칙"
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    StockHistoryPageNumber:
+      name: page
+      in: query
+      required: false
+      description: 페이지 번호. 뜻은 F05 contract.md "요청 규칙"
       schema:
         type: integer
         minimum: 1
@@ -1314,7 +1464,7 @@ components:
             stockQuantity:
               type: integer
               minimum: 0
-              description: 재고 수량. 뜻은 domain/product.md
+              description: 재고 수량. 뜻은 domain/stock.md
 
     AdminProduct:
       allOf:
@@ -1591,6 +1741,171 @@ components:
         data:
           $ref: '#/components/schemas/CartItemCount'
 
+    StockReason:
+      type: string
+      enum: [INBOUND, DISPOSAL, ADJUSTMENT, ORDER_CREATED, ORDER_EXPIRED, ORDER_ABANDONED, ORDER_CANCELED]
+      description: 사유. 뜻은 F05 contract.md "상태값"
+
+    StockIncreaseRequest:
+      type: object
+      required: [reason, quantity]
+      properties:
+        reason:
+          type: string
+          enum: [INBOUND, ADJUSTMENT]
+          description: 사유. 뜻은 F05 contract.md "상태값"
+        quantity:
+          type: integer
+          description: 변경 수량. 제약은 F05 contract.md "입력 제약"
+        memo:
+          description: 메모. 제약은 F05 contract.md "입력 제약"
+          oneOf:
+            - type: 'null'
+            - type: string
+
+    StockDecreaseRequest:
+      type: object
+      required: [reason, quantity]
+      properties:
+        reason:
+          type: string
+          enum: [DISPOSAL, ADJUSTMENT]
+          description: 사유. 뜻은 F05 contract.md "상태값"
+        quantity:
+          type: integer
+          description: 변경 수량. 제약은 F05 contract.md "입력 제약"
+        memo:
+          description: 메모. 제약은 F05 contract.md "입력 제약"
+          oneOf:
+            - type: 'null'
+            - type: string
+
+    Stock:
+      type: object
+      required: [productId, stockQuantity, soldOut]
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: 상품 번호
+        stockQuantity:
+          type: integer
+          minimum: 0
+          description: 재고 수량. 뜻은 domain/stock.md
+        soldOut:
+          type: boolean
+          description: 품절로 보이는지. 뜻은 F04 contract.md "상태값"
+
+    StockChange:
+      type: object
+      required: [stockQuantity]
+      properties:
+        stockQuantity:
+          type: integer
+          minimum: 0
+          description: 바뀐 뒤 재고 수량. 뜻은 glossary.md
+
+    StockOperator:
+      type: object
+      required: [memberId, username]
+      properties:
+        memberId:
+          type: integer
+          format: int64
+          description: 회원 번호
+        username:
+          type: string
+          description: 이름
+
+    StockHistory:
+      type: object
+      required: [changedAt, changeQuantity, stockQuantity, reason, memo, operator, orderId]
+      properties:
+        changedAt:
+          type: string
+          format: date-time
+          description: 바뀐 때. 뜻은 domain/stock.md
+        changeQuantity:
+          type: integer
+          description: 바뀐 수량. 뜻은 glossary.md
+        stockQuantity:
+          type: integer
+          minimum: 0
+          description: 바뀐 뒤 재고 수량
+        reason:
+          $ref: '#/components/schemas/StockReason'
+        memo:
+          description: 메모. 없으면 null
+          oneOf:
+            - type: 'null'
+            - type: string
+        operator:
+          description: 바꾼 운영자. 주문 사유면 null
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/StockOperator'
+        orderId:
+          description: 주문 번호. 운영자 사유면 null
+          oneOf:
+            - type: 'null'
+            - type: integer
+              format: int64
+
+    StockHistoryPage:
+      type: object
+      required: [totalCount, totalPages, histories]
+      properties:
+        totalCount:
+          type: integer
+          format: int64
+          minimum: 0
+          description: 전체 이력 수
+        totalPages:
+          type: integer
+          minimum: 0
+          description: 페이지 수
+        histories:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/StockHistory'
+
+    StockEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/Stock'
+
+    StockChangeEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/StockChange'
+
+    StockHistoryPageEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/StockHistoryPage'
+
     ErrorEnvelope:
       type: object
       required: [code, message, data]
@@ -1630,6 +1945,9 @@ components:
             - CART_PRODUCT_SOLD_OUT
             - CART_FULL
             - CART_ITEM_NOT_FOUND
+            - STOCK_NOT_ENOUGH
+            - STOCK_LIMIT_EXCEEDED
+            - STOCK_IDEMPOTENCY_KEY_CONFLICT
         message:
           type: string
         data:

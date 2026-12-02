@@ -1,0 +1,622 @@
+{
+  "inspectors": [
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
+  ],
+  "findings": [],
+  "not_applicable": {
+    "traceability": [
+      "step·AC 범위 밖",
+      "출시 후 완료 기준 없음",
+      "불러오기 실패는 공통 처리",
+      "삭제 상품 주문 복구는 F07·F02",
+      "제외 범위",
+      "운영자 한 명 가정과 A·B는 다른 검사관 영역"
+    ],
+    "domain": [
+      "재고 상태 없음",
+      "전이 닫힘",
+      "되돌릴 수 없는 전이 없음",
+      "위험영역 미확정 없음",
+      "유동 시나리오 없음",
+      "한 주문 여러 상품",
+      "저장 방식은 구현 몫",
+      "새로고침 뒤 키는 웹 몫",
+      "바뀐 때 방향은 서버 몫",
+      "다른 검사관 몫"
+    ],
+    "concurrency": [
+      "외부 호출 없음",
+      "한 번에 반영하는 방법은 구현 저장소 몫",
+      "새로고침 뒤 키 이어 쓰기는 웹 몫",
+      "같은 키 다른 내용 동시 도착의 진 쪽 응답은 서버 몫",
+      "응답 역순 도착 화면은 웹 몫",
+      "주문 경합은 F07·F02",
+      "삭제와 변경 동시 도착은 두 결과 중 하나",
+      "이력 나눠 보기 중 끼어듦은 읽기 전용",
+      "step·AC 없음"
+    ],
+    "access": [
+      "공개 요청 없음",
+      "신원 확인은 역할",
+      "키 섞임 없음",
+      "존재 여부 노출 없음",
+      "소유자 필터 해당 없음",
+      "응답 필드 과다 없음",
+      "비회원 흐름 없음",
+      "401 뒤 재전송은 웹 몫",
+      "조회 검사 순서는 구현 저장소 몫",
+      "역할 변경은 F03"
+    ],
+    "rules": [
+      "플랫폼 내부 혼입 없음",
+      "로그·DB뿐인 시나리오 없음",
+      "공통 처리 맡김 규칙 따름",
+      "받을 때 표 형식은 다른 domain과 같음",
+      "Clarifications는 기록",
+      "Edge Cases는 적용 예",
+      "재고 정보가 없는 표현",
+      "안내 문구는 구현 몫",
+      "맡김 선택지 확인 불가",
+      "ADR·태그 없음",
+      "구분선 요구 없음"
+    ],
+    "clarity": [
+      "마커 없음",
+      "계약 몫 이름",
+      "코드 식별자 —",
+      "재고 정보가 없는 상품 표현",
+      "키 형식",
+      "공통 처리",
+      "plan·step 없음",
+      "측정 기준 없는 형용사 없음",
+      "사슬·위험영역은 다른 검사관"
+    ]
+  },
+  "closed_at": "2026-12-03T00:09:36.640177+09:00",
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "509eeaf29822",
+    "scenarios.md": "a23ac21a7ffe",
+    "/glossary.md": "0c20cf1abb3c",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "e24973a9976b",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "abb4f510b64a",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/stock.md": "165f69a2f25b"
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "멱등 키 수명",
+          "severity": "HIGH",
+          "location": "domain/stock.md#식별, spec.md#F05-FR-011",
+          "summary": "재고 멱등 키의 웹 규칙·키 없음·비교 기준·판정 순서·운영자별 범위가 비었고 시나리오가 한 갈래씩만 확인한다",
+          "scenario": "연달아 누를 때 새 키면 재고가 두 번 들어가고, 받아들여진 뒤 같은 화면 키를 다시 쓰면 다음 입고가 안 들어간다",
+          "evidence": "stock.md '의도마다'만 있다. domain/order.md는 경우별로 정했다",
+          "same_kind": [
+            "거부 뒤 고쳐 보낼 때",
+            "재시도 포기 뒤 다시 누를 때"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "같은 의도와 새 의도를 경우별로 정한다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH",
+              "inspector_id": "Q1"
+            },
+            {
+              "inspector": "domain",
+              "severity": "HIGH",
+              "inspector_id": "D1"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM",
+              "inspector_id": "Q3"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "HIGH",
+              "inspector_id": "T2"
+            },
+            {
+              "inspector": "access",
+              "severity": "MEDIUM",
+              "inspector_id": "A1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H2",
+          "category": "차례 처리 범위",
+          "severity": "HIGH",
+          "location": "spec.md#F05-FR-009, SCN-012",
+          "summary": "차례 처리 규칙이 운영자와 주문이 겹칠 때만 있고 늘리기 상한 판정 시점이 없다",
+          "scenario": "두 탭의 입고 10 두 건이 겹치면 재고가 15로 덮인다",
+          "evidence": "FR-009 범위가 좁다",
+          "same_kind": [
+            "줄이기 두 건 동시",
+            "주문 복구 둘 겹침"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "누가 바꾸든 차례로, 부족·상한은 그 차례의 수량으로 정하고 동시 입고 시나리오를 더한다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH",
+              "inspector_id": "Q2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H3",
+          "category": "요구 문장 미확인",
+          "severity": "HIGH",
+          "location": "spec.md#F05-FR-008",
+          "summary": "삭제한 상품에 주문으로 돌아오는 재고를 F05에서 확인할 수단이 없다",
+          "scenario": "삭제한 상품의 복구를 건너뛰는 구현도 F05 시나리오를 통과해 재고가 돌아오지 않는다",
+          "evidence": "FR-008, SCN-011은 운영자 쪽만 확인",
+          "same_kind": [
+            "F05 API로 돌아온 재고를 볼 방법이 없다"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "확인 수단과 함께 시나리오를 더하거나 F02·F07 몫으로 넘긴다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "HIGH",
+              "inspector_id": "T1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "용어 정의 누락·뜻 갈림",
+          "severity": "MEDIUM",
+          "location": "glossary.md, domain/stock.md#식별, spec.md#범위",
+          "summary": "재고 용어·거부 이름·화면 이름이 glossary와 맞지 않거나 없다",
+          "scenario": "줄이기 이력의 바뀐 수량을 4나 -4로 내 SCN-010 검증이 갈린다",
+          "evidence": "stock.md '바뀐 수량은 0이 아니다'에 부호 규칙 없음",
+          "same_kind": [
+            "재고 정보가 없는 상품",
+            "주문 사유·운영자 사유"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "재고 용어를 glossary에 넣고 바뀐 수량은 부호 있는 값, 조정은 상대량이라고 적는다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C1"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C2"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C3"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C5"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D4"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "측정 기준 없는 표현",
+          "severity": "MEDIUM",
+          "location": "spec.md#SC-001, FR-004, FR-005",
+          "summary": "'바로 보인다'·'같은 내용'의 판정 기준이 없다",
+          "scenario": "메모 ' a'와 'a'를 같은 내용으로 볼지 구현마다 다르다",
+          "evidence": "SC-001, FR-004, FR-005",
+          "same_kind": [
+            "SCN-014"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "바로→응답 뒤 조회, 같은 내용은 다듬은 값으로 비교",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "식별·속성 정의",
+          "severity": "MEDIUM",
+          "location": "domain/stock.md#식별",
+          "summary": "이력의 '바뀐 때'와 돌아오는 수량의 정본이 없다",
+          "scenario": "취소 시각으로 적으면 최신순과 차례가 어긋난다",
+          "evidence": "FR-007, F02-FR-006",
+          "same_kind": [
+            "F07-FR-012 만료 복구"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "바뀐 때는 재고 변경이 처리된 때다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D2"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "요구 키 없는 규칙",
+          "severity": "MEDIUM",
+          "location": "spec.md#Edge Cases, SCN-017",
+          "summary": "이전 이력을 옮기지 않는 규칙이 요구 없이 Edge Cases에만 있다",
+          "scenario": "옛 이력을 옮겨도 FR을 어기지 않는다. 관찰 시점도 배포 한 번",
+          "evidence": "Edge Cases, SCN-017",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "FR-006에 더하거나 SCN-017을 유동으로 내린다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "요구 문장 미확인",
+          "severity": "MEDIUM",
+          "location": "spec.md#F05-FR-007, SCN-009",
+          "summary": "이력 나눠 보기 경계, 입력 거부 갈래, 변경 직후 이력 조회의 시나리오가 없다",
+          "scenario": "이력 0건·범위 밖 페이지·페이지 0의 결과가 확인되지 않는다",
+          "evidence": "SCN-009는 45줄 예뿐",
+          "same_kind": [
+            "없는 상품 번호의 이력 조회"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "경계를 더하거나 F04 시나리오와 같다고 적는다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T4"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T5"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M6",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "spec.md#요구",
+          "summary": "사유·이력·반영 시점·재고 정보 없음 규칙이 domain과 다른 기능 spec에 되풀이됐다",
+          "scenario": "사유를 domain에만 더하면 요구와 갈라진다",
+          "evidence": "FR-002·003 / 사유 표",
+          "same_kind": [
+            "FR-006·007의 주문 번호",
+            "FR-007 순서 두 번"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "정본은 domain, 요구는 가리킨다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R1"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R2"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "M1",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "spec.md#F05-FR-001~008",
+          "summary": "삭제했거나 없는 상품 규칙이 요구 다섯 곳에 흩어졌고, 없는 상품 번호의 늘리기·줄이기·이력 조회 응답을 정한 요구와 시나리오가 없다",
+          "scenario": "없는 번호의 늘리기 응답이 구현마다 갈린다",
+          "evidence": "FR-001·002·003·007·008, 받을 때 표 4번",
+          "same_kind": [
+            "SCN-011"
+          ],
+          "recommendation_kind": "remove",
+          "recommendation": "FR-008 한 곳에 두고 나머지는 가리킨다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R3"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D2"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "요구 문장 미확인",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F05-SCN-015, domain/stock.md",
+          "summary": "웹의 재고 멱등 키 규칙 중 서버 오류 뒤 재전송과 내용을 바꾼 변경이 시나리오로 확인되지 않고, 그 요구의 위험영역이 없음이다",
+          "scenario": "서버 오류 뒤 새 키면 두 번 늘고, 바꾼 내용에 옛 키면 거부된다",
+          "evidence": "stock.md 키 규칙, SCN-015",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "SCN-015에 두 경우를 더한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T2"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "멱등 키 수명",
+          "severity": "MEDIUM",
+          "location": "domain/stock.md#식별",
+          "summary": "묶인 재고 멱등 키가 언제까지 묶이는지 domain에 없다",
+          "scenario": "24시간 보관이면 다음 날 재전송이 두 번 반영된다",
+          "evidence": "Clarifications와 stock.md, order.md 만료 없음",
+          "same_kind": [
+            "SCN-007"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "만료되지 않는다고 적는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "이력 값 확인 불가",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F05-SCN-009",
+          "summary": "이름을 바꿀 기능이 없어 이력의 조회할 때의 이름을 확인할 수 없다",
+          "scenario": "DB를 고쳐야만 검증된다",
+          "evidence": "SCN-009, member.md",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "이름 변경 문장을 뺀다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "glossary 이름 줄여 씀",
+          "severity": "MEDIUM",
+          "location": "domain/stock.md#식별, spec.md, scenarios.md#F05-SCN-007",
+          "summary": "재고 멱등 키를 '키'로, 기능 spec을 'spec'으로 줄여 썼다",
+          "scenario": "어느 멱등 키인지 문맥으로 짐작해야 한다",
+          "evidence": "CLAUDE.md 키 이름 규칙, glossary 쓰지 않는 말",
+          "same_kind": [
+            "Clarifications"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "bare '키'를 '재고 멱등 키'로",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R1"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "용어 표기",
+          "severity": "LOW",
+          "location": "spec.md#F05-FR-007, scenarios.md, domain/stock.md",
+          "summary": "이력 순서와 주문 수량을 문서마다 다른 이름으로 부른다",
+          "scenario": "최신순을 바뀐 때 기준과 차례 기준으로 달리 읽는다",
+          "evidence": "FR-007, SCN-008, Clarifications",
+          "same_kind": [
+            "SCN-010"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "stock.md에 최신순의 뜻을 한 줄 적는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW",
+              "inspector_id": "C1"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW",
+              "inspector_id": "C2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L2",
+          "category": "호출 주체 범위 표기",
+          "severity": "LOW",
+          "location": "spec.md#F05-FR-012",
+          "summary": "F05-FR-012가 요청이 아닌 요구까지 관리자 기능이라고 부른다",
+          "scenario": "주문으로 생긴 이력을 관리자 기능으로 보고 빼는 해석이 나온다",
+          "evidence": "FR-012 범위 표기",
+          "same_kind": [
+            "FR-009",
+            "FR-010"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "요청과 화면을 이름으로 적는다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "LOW",
+              "inspector_id": "A1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    }
+  ],
+  "edited_after_review": {
+    "files": [
+      "/domain/stock.md",
+      "/glossary.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "Contract Review 3차 발견을 사용자 확인(결과를 모르는 변경의 재고 멱등 키를 기억) 뒤 고치며 SCN-006·SCN-012·SCN-015와 Clarifications를 바꿨다",
+    "at": "2026-12-03T00:09:36.640019+09:00"
+  }
+}
