@@ -8,106 +8,77 @@
     "rules",
     "clarity"
   ],
-  "findings": [
-    {
-      "id": "M1",
-      "severity": "MEDIUM",
-      "category": "문구",
-      "location": "domain/order.md 식별, F07-FR-019",
-      "summary": "다시 주문하려고 연 주문서의 주문 경로가 정의에 없다",
-      "reported_by": [
-        {
-          "inspector": "domain",
-          "severity": "MEDIUM"
-        },
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "M2",
-      "severity": "MEDIUM",
-      "category": "문구",
-      "location": "scenarios.md 머리말",
-      "summary": "결제 완료 뒤의 장바구니를 언제 확인하는지 없다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "M3",
-      "severity": "MEDIUM",
-      "category": "문구",
-      "location": "spec.md 의존",
-      "summary": "F01-v2의 요구를 가리키는데 의존이 F01-v1이다",
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "M4",
-      "severity": "MEDIUM",
-      "category": "문구",
-      "location": "domain/order.md, domain/refund.md",
-      "summary": "취소 멱등 키와 취소 요청 키 두 이름을 쓴다",
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "deferred"
-      }
-    }
-  ],
+  "findings": [],
   "not_applicable": {
     "traceability": [
-      "새 발견 없음"
+      "step·AC 범위 밖",
+      "완료 기준 모두 확인 가능",
+      "거부 이름 일치",
+      "재고 0 규칙 SCN-005",
+      "주문 경로 정합은 domain 몫",
+      "Clarification은 SCN-038로 확인",
+      "관리자 상세는 관찰 지점"
+    ],
+    "domain": [
+      "상태 전이 변경 없음",
+      "유동 없음",
+      "재고 문장 이동 맞음",
+      "Clarification과 23행 맞음",
+      "결제 결과 화면 경로는 구현 몫",
+      "F01-FR-005 줄임은 대상 아님",
+      "거부 7개 맞음",
+      "domain이 data-model 대신",
+      "계약·step 범위 밖"
     ],
     "concurrency": [
-      "새 발견 없음"
+      "Clarification은 이름만 정함",
+      "SCN-036은 관찰 문장",
+      "SCN-045 결과 닫힘",
+      "외부 호출 없음",
+      "구현 방식은 구현 몫"
     ],
     "access": [
-      "새 발견 없음"
+      "SCN-036 관리자 상세 확인은 운영자 화면",
+      "로그인·소유 확인 v2와 같음",
+      "이름 변경·재고 규칙 이동은 무관"
+    ],
+    "rules": [
+      "반복 없음",
+      "줄임말 없음",
+      "옛 이름 없음",
+      "없어진 동작 없음",
+      "로그·DB 시나리오 없음",
+      "공통 처리 맡김 없음",
+      "order.md 변경 없음",
+      "구조 규칙 없음",
+      "step·AC·계약 범위 밖",
+      "결제 결과 화면 주문 경로 범위는 domain·clarity 몫",
+      "F05 의존 표기 규칙 없음"
+    ],
+    "clarity": [
+      "품절 상태와 품절로 보인다 차이",
+      "코드 이름은 계약 단계",
+      "CART·DIRECT 일치",
+      "FR-018 문장 불변",
+      "H1은 추적성 몫",
+      "step·AC 범위 밖"
     ]
   },
   "coverage": [],
   "round": 1,
-  "closed_at": "2026-11-30T23:13:23.161062+09:00",
+  "closed_at": "2026-12-03T00:45:30.650976+09:00",
   "fingerprint": {
-    "spec.md": "72f542aa897a",
-    "scenarios.md": "530044d9dcb0",
-    "/glossary.md": "98022c8f67b2",
-    "/domain/README.md": "c837055b6978",
-    "/domain/order.md": "964ae39e177a",
-    "/domain/payment.md": "39345c9d9cc8",
-    "/domain/refund.md": "091dca80b28a"
+    "spec.md": "d01b68edbf98",
+    "scenarios.md": "5e9a07ae18e6",
+    "/glossary.md": "44b8cfbf4166",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "e24973a9976b",
+    "/domain/order.md": "d970b3d09a83",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "abb4f510b64a",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/stock.md": "165f69a2f25b"
   },
   "edited_after_review": {
     "files": [
@@ -116,7 +87,180 @@
       "scenarios.md",
       "spec.md"
     ],
-    "reason": "1회차 MEDIUM 문구 반영. 주문 경로 정의에 다시 주문하는 경우를 적고 의존을 F01-v2로, 장바구니를 확인하는 때를 머리말에 적었다. 새 규칙 없음. 사용자 확인 2026-11-30",
-    "at": "2026-11-30T23:13:23.160900+09:00"
-  }
+    "reason": "Contract Review 2차 발견을 사용자 확인 뒤 고치며 SCN-031 줄임말과 Clarifications 두 줄을 바꿨다",
+    "at": "2026-12-03T00:45:30.650789+09:00"
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "C1",
+          "category": "없어진 동작 잔존",
+          "severity": "CRITICAL",
+          "location": "domain/order.md#식별, scenarios.md#F07-SCN-051",
+          "summary": "새 Clarification이 결제 화면에서 결제할 수 없게 된 주문을 다시 주문할 때의 주문 경로를 domain/order.md·F07-SCN-051과 반대로 적었다",
+          "scenario": "결제 화면에서 결제할 수 없게 된 장바구니 주문을 다시 주문할 때 Clarification과 SCN-051이 다른 주문 경로를 요구한다",
+          "evidence": "spec.md 106행, domain/order.md 23행, SCN-051",
+          "same_kind": [
+            "contract 58행"
+          ],
+          "recommendation_kind": "remove",
+          "recommendation": "동작을 지우거나 Clarification을 고친다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "CRITICAL",
+              "inspector_id": "R1"
+            },
+            {
+              "inspector": "domain",
+              "severity": "HIGH",
+              "inspector_id": "D1"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "H1",
+          "category": "요구 문장 미확인",
+          "severity": "HIGH",
+          "location": "spec.md#F07-FR-003",
+          "summary": "F07-FR-003의 '재고가 줄거나 돌아와도 판매 상태는 바뀌지 않는다'를 확인하는 시나리오가 없다",
+          "scenario": "재고 0에 품절 상태로 바꾸는 구현이 잡히지 않는다",
+          "evidence": "FR-003, SCN-006·036",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "SCN-036에 판매 상태 확인을 더하거나 문장을 F04로 넘긴다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "HIGH",
+              "inspector_id": "T1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "glossary.md 146·171, spec.md F07-FR-004",
+          "summary": "거부 이름 정리가 덜 됐다: F06과의 연결, 두 재고 거부의 경계, SCN-045의 줄임말, F01과 부딪히는 쓰지 않는 말, 넓은 정의",
+          "scenario": "담기와 주문에서 다른 사유로 읽혀 웹 안내가 갈린다",
+          "evidence": "glossary 146·171, domain/product.md",
+          "same_kind": [
+            "살 수 있는지의 넓은 뜻"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "F06 이름에 맞추거나 양방향 연결",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C1"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "C2"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R2"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D2"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R3"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "M1",
+          "category": "규칙 분산·범위 흐림",
+          "severity": "MEDIUM",
+          "location": "spec.md#F07-FR-019, Clarifications, domain/order.md 주문 경로",
+          "summary": "주문 경로 규칙이 FR-019·Clarification·domain/order.md 세 곳에 나뉘고 '다시 주문하려고 연 주문서'의 범위(결제 결과 화면, 새로 하기)가 흐리다",
+          "scenario": "FR-019만 읽은 웹이 DIRECT를 싣거나, 새로 하기에서 앞 주문의 CART를 따를지 갈린다",
+          "evidence": "FR-019, Clarification, order.md 23행, SCN-051",
+          "same_kind": [
+            "SCN-049·050·051"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "order.md 한 곳에 모으고 범위를 결제 화면의 다시 주문으로 좁힌다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "식별 범위 문구",
+          "severity": "LOW",
+          "location": "glossary.md 진행 중인 주문이 있다는 거부",
+          "summary": "진행 중인 주문이 있다는 거부의 glossary 정의에 '이 회원의'가 빠졌다",
+          "scenario": "다른 회원 주문에 묶인 키를 기준으로 비교하는 구현",
+          "evidence": "glossary, order.md 3행·18행",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "'이 회원의 어느 주문에도 묶이지 않은'으로 고친다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "LOW",
+              "inspector_id": "D1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    }
+  ]
 }
