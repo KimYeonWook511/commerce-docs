@@ -582,6 +582,121 @@ paths:
         '500':
           $ref: '#/components/responses/Error'
 
+  /cart:
+    get:
+      summary: 장바구니 조회
+      description: F06 contract.md "엔드포인트"
+      operationId: getCart
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 자기 장바구니. 순서는 F06-FR-004
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartEnvelope'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /cart/items:
+    post:
+      summary: 담기
+      description: F06 contract.md "엔드포인트"
+      operationId: addCartItem
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItemAddRequest'
+      responses:
+        '201':
+          description: 담은 상품의 장바구니 수량과 장바구니 상품 수
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItemChangeEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+    delete:
+      summary: 삭제
+      description: F06 contract.md "엔드포인트"
+      operationId: removeCartItems
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: productIds
+          in: query
+          required: true
+          description: 지울 상품 번호. 제약은 F06 contract.md "입력 제약"
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: integer
+              format: int64
+      responses:
+        '200':
+          description: 지운 뒤의 장바구니 상품 수
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItemCountEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
+  /cart/items/{productId}:
+    patch:
+      summary: 수량 변경
+      description: F06 contract.md "엔드포인트"
+      operationId: changeCartItemQuantity
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          description: 상품 번호. 양의 정수가 아닌 값은 F06 contract.md "오류"를 따른다
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItemQuantityRequest'
+      responses:
+        '200':
+          description: 바꾼 상품의 장바구니 수량과 장바구니 상품 수
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CartItemChangeEnvelope'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '500':
+          $ref: '#/components/responses/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -1337,6 +1452,145 @@ components:
         data:
           type: 'null'
 
+    CartAvailability:
+      type: string
+      enum: [AVAILABLE, SOLD_OUT, INSUFFICIENT_STOCK, DISCONTINUED]
+      description: 살 수 있는지. 뜻은 F06 contract.md "상태값"
+
+    CartItemAddRequest:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: 상품 번호. 제약은 F06 contract.md "입력 제약"
+        quantity:
+          type: integer
+          description: 넣는 수량. 제약은 F06 contract.md "입력 제약"
+
+    CartItemQuantityRequest:
+      type: object
+      required: [quantity]
+      properties:
+        quantity:
+          type: integer
+          description: 바꿀 수량. 제약은 F06 contract.md "입력 제약"
+
+    CartItem:
+      type: object
+      required: [productId, name, imageUrl, price, quantity, lineAmount, availability, stockQuantity]
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: 상품 번호
+        name:
+          type: string
+          description: 지금 상품 이름
+        imageUrl:
+          description: 대표 사진 주소. null인 때는 F06 contract.md "상태값"
+          oneOf:
+            - type: 'null'
+            - type: string
+        price:
+          description: 지금 가격(원). 실리지 않을 때는 F06 contract.md "상태값"
+          oneOf:
+            - type: 'null'
+            - type: integer
+              format: int64
+        quantity:
+          type: integer
+          description: 장바구니 수량
+        lineAmount:
+          description: 줄 금액(원). 실리지 않을 때는 F06 contract.md "상태값"
+          oneOf:
+            - type: 'null'
+            - type: integer
+              format: int64
+        availability:
+          $ref: '#/components/schemas/CartAvailability'
+        stockQuantity:
+          description: 재고 수량. 실리지 않을 때는 F06 contract.md "상태값"
+          oneOf:
+            - type: 'null'
+            - type: integer
+              minimum: 0
+
+    Cart:
+      type: object
+      required: [items, itemCount]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        itemCount:
+          type: integer
+          minimum: 0
+          description: 장바구니 상품 수
+
+    CartItemChange:
+      type: object
+      required: [productId, quantity, itemCount]
+      properties:
+        productId:
+          type: integer
+          format: int64
+          description: 상품 번호
+        quantity:
+          type: integer
+          description: 그 상품의 장바구니 수량
+        itemCount:
+          type: integer
+          minimum: 0
+          description: 장바구니 상품 수
+
+    CartItemCount:
+      type: object
+      required: [itemCount]
+      properties:
+        itemCount:
+          type: integer
+          minimum: 0
+          description: 장바구니 상품 수
+
+    CartEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/Cart'
+
+    CartItemChangeEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/CartItemChange'
+
+    CartItemCountEnvelope:
+      type: object
+      required: [code, message, data]
+      properties:
+        code:
+          type: string
+          const: SUCCESS
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/CartItemCount'
+
     ErrorEnvelope:
       type: object
       required: [code, message, data]
@@ -1371,6 +1625,11 @@ components:
             - CANCEL_ITEMS_INVALID
             - CANCEL_QUANTITY_EXCEEDED
             - PRODUCT_NOT_FOUND
+            - CART_QUANTITY_OUT_OF_RANGE
+            - CART_PRODUCT_NOT_FOR_SALE
+            - CART_PRODUCT_SOLD_OUT
+            - CART_FULL
+            - CART_ITEM_NOT_FOUND
         message:
           type: string
         data:

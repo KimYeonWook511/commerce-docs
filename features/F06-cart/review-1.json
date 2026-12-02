@@ -1,0 +1,584 @@
+{
+  "inspectors": [
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "category": "응답 필드 노출",
+      "severity": "MEDIUM",
+      "location": "domain/product.md#상태",
+      "summary": "domain/product.md에 장바구니 예외가 없어 판매 종료 장바구니 상품과 어긋난다",
+      "scenario": "product.md를 따른 서버가 삭제 상품 줄을 빼면 헤더 수와 화면이 어긋나고 구매자가 그 줄을 지울 수 없으며 한도 한 칸이 계속 찬다",
+      "evidence": "product.md 상태 표 삭제·판매 중지 행 / cart.md 판매 종료 / SCN-009",
+      "same_kind": [
+        "F04-SC-004 '어디에도 보이지 않는다'(동결)",
+        "F04-FR-010의 주문 내역만 둔 예외"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "product.md 판매 중지·삭제 줄에 장바구니 예외(F06)를 적고 F04-SC-004는 F04 화면 범위로 읽을지 버전을 올릴지 사용자가 정한다",
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "access",
+          "severity": "MEDIUM",
+          "inspector_id": "A1"
+        },
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM",
+          "inspector_id": "D1"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M2",
+      "category": "순서표와 요구 불일치",
+      "severity": "MEDIUM",
+      "location": "domain/cart.md, spec.md#F06-FR-001·006",
+      "summary": "수량 범위 거부의 종류가 요구에 없다",
+      "scenario": "98개+2개 담기의 거부가 서버마다 다르다",
+      "evidence": "FR-001·006에 거부 종류 없음, SCN-022 '수량이 범위 밖이라는 거부'",
+      "same_kind": [
+        "SCN-003",
+        "SCN-011"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "FR-001에 수량이 범위 밖이라는 거부를 두고 FR-006은 가리킨다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM",
+          "inspector_id": "D2"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M3",
+      "category": "측정 기준 없는 요구",
+      "severity": "MEDIUM",
+      "location": "domain/cart.md#상태, scenarios.md#F06-SCN-009",
+      "summary": "판매 종료 장바구니 상품이 받는 값의 범위가 '만' 때문에 애매하다",
+      "scenario": "서버는 장바구니 수량·살 수 있는지까지 빼고 웹은 가격·사진·줄 금액만 빠진다고 읽는다",
+      "evidence": "cart.md 판매 종료 행, SCN-009 '만', FR-004",
+      "same_kind": [
+        "다른 행의 'F06-FR-004의 값' 표기"
+      ],
+      "recommendation_kind": "weaken",
+      "recommendation": "빠지는 값과 더해지는 값으로 적고 장바구니 수량과 살 수 있는지는 모든 상태가 받는다고 밝힌다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM",
+          "inspector_id": "CL8"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M4",
+      "category": "용어 불일치(기능 spec 사이)",
+      "severity": "MEDIUM",
+      "location": "spec.md#F06-FR-002, F07 spec#F07-FR-004, glossary.md",
+      "summary": "같은 상품 집합의 거부를 F06은 '판매하지 않는 상품', F07은 '살 수 없는 상품'이라 부른다",
+      "scenario": "웹이 담기와 주문 생성에서 같은 사정을 다른 문구로 보이고 계약의 오류 이름이 갈린다",
+      "evidence": "F06-FR-002 / F07-FR-004 '살 수 없는 상품이라는 거부'",
+      "same_kind": [
+        "SCN-004",
+        "SCN-010",
+        "cart.md 담기 표 2번"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "이름을 하나로 정하고 같은 거부인지 밝힌다",
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM",
+          "inspector_id": "CL9"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "M5",
+      "category": "규칙 반복",
+      "severity": "MEDIUM",
+      "location": "spec.md#Edge Cases, spec.md#F06-FR-009, domain/cart.md#담기를 받을 때",
+      "summary": "판매 종료 재담기와 '다음 조회 때 맞는다'가 두 곳에 적혔다",
+      "scenario": "F06-FR-011만 고치면 F06-FR-009가 옛 규칙을 말한다",
+      "evidence": "cart.md 담기 머리말 / Edge Cases 첫 줄. F06-FR-009 / F06-FR-011",
+      "same_kind": [],
+      "recommendation_kind": "remove",
+      "recommendation": "Edge Cases 판매 종료 줄을 지우고 F06-FR-011을 정본으로 결제 완료를 넣은 뒤 F06-FR-009는 가리킨다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "MEDIUM",
+          "inspector_id": "R1"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "L1",
+      "category": "용어 불일치",
+      "severity": "LOW",
+      "location": "scenarios.md#F06-SCN-007·013·015, spec.md#Clarifications",
+      "summary": "'금액'과 '줄 금액'이 섞여 쓰인다",
+      "scenario": "시나리오의 '금액'이 무엇인지 되묻는다",
+      "evidence": "SCN-007·015, Clarifications",
+      "same_kind": [
+        "SCN-008"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "모두 '줄 금액'으로 쓴다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW",
+          "inspector_id": "CL10"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    }
+  ],
+  "not_applicable": {
+    "traceability": [
+      "step·AC는 범위 밖이다",
+      "출시 후에야 알 수 있는 완료 기준은 없다",
+      "완료 기준 칸이 빈 시나리오는 규칙·경계·권한·동시성이라 정상이다",
+      "규칙 내용의 옳고 그름은 다른 검사관 몫이다"
+    ],
+    "domain": [
+      "M1 일부만 해소",
+      "상태 전이 닫힘",
+      "식별 분명",
+      "유동 시나리오 없음",
+      "순서표 4·5번은 겹치지 않는다",
+      "data-model 없음",
+      "탈퇴는 범위 밖",
+      "20개 넘은 장바구니를 한 번에 비우는 것은 웹 몫",
+      "삭제용 고르기 화면은 웹 몫이고 판매 종료 상품도 지울 수 있어야 한다"
+    ],
+    "concurrency": [
+      "외부 호출 없음",
+      "담기 응답 유실: 웹이 다시 보내지 않고 서버가 한 번 처리하면 지켜진다. 다시 담아 수량이 겹치는 것은 담기를 멱등으로 만들지 않기로 한 사용자 결정을 따른다",
+      "수량 변경·삭제는 다시 보내도 결과가 같아 다시 보낼지는 구현 저장소 몫",
+      "겹치는 담기·수량 변경·삭제는 차례로 처리로 정해지고 판정 순서도 그 시점의 장바구니로 따진다",
+      "결제 완료 빼기와의 겹침은 F01-FR-019",
+      "운영자 변경과 담기가 겹쳐도 불변식이 깨지지 않는다",
+      "첫 담기 둘이 동시에 와도 결과가 정해진다",
+      "헤더 수를 맞추는 일은 웹 몫",
+      "브라우저·프록시의 재전송 막기는 각 플랫폼 몫",
+      "step·AC 없음. SCN-020은 실제 동시 요청으로 확인"
+    ],
+    "access": [
+      "M1은 장바구니 쪽만 해소돼 A1로 남겼다",
+      "호출 주체와 소유 확인: F06-FR-010, SCN-017",
+      "조회 대상이 자기 장바구니 하나뿐",
+      "남의 장바구니를 가리키는 식별자 없음",
+      "숨긴 상품 존재 노출 없음",
+      "바뀐 이름이 보이는 것은 사용자가 받아들였다",
+      "재고 부족의 재고 수량은 F04-FR-005가 공개",
+      "관리자 기능 없음",
+      "공개 요청 없음",
+      "비회원 범위 밖",
+      "회원 교체는 F03-FR-011",
+      "돌아갈 화면 검증은 구현 저장소 몫",
+      "주문서 재확인은 F07",
+      "결제 완료 빼기는 F01-FR-019",
+      "삭제 상품 이름 보관은 도메인 검사관 몫",
+      "계약·step·AC 없음"
+    ],
+    "rules": [
+      "규칙 문서는 CLAUDE.md와 common-handling.md",
+      "로그·DB만 보는 시나리오 없음",
+      "플랫폼 내부 문장 없음",
+      "웹 화면 동작은 구현 저장소 몫",
+      "공통 처리 맡김은 규칙을 따른다",
+      "담기 응답 유실을 맡기지 않은 것이 맞다",
+      "glossary 한 줄 뜻은 반복이 아니다",
+      "재고 부족 Edge Case는 경계 예시",
+      "표기 규칙 위반 없음",
+      "질문 절차는 확인할 수 없다",
+      "다른 관점 발견은 판정하지 않았다",
+      "plan·step·AC·계약 없음"
+    ],
+    "clarity": [
+      "미해소 표시 없음",
+      "보안·성능 형용사 없음",
+      "오류 코드·필드 이름은 계약 단계",
+      "로드 실패 화면·재전송·응답 순서는 구현 저장소 몫",
+      "회원과 구매자는 로그인 전후 구분",
+      "'품절이라는 거부' 표기는 F07과 같다",
+      "plan·step·AC·계약 없음"
+    ]
+  },
+  "closed_at": "2026-12-02T21:51:28.789757+09:00",
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "b90a63055cd3",
+    "scenarios.md": "638b317c3c29",
+    "/glossary.md": "0b80ab1143a5",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "e24973a9976b",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "a4bcb315f046",
+    "/domain/refund.md": "4f013f7cf1a7"
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "H1",
+          "category": "상태 판정 순서",
+          "severity": "HIGH",
+          "location": "features/F06-cart/spec.md#F06-FR-002, domain/cart.md",
+          "summary": "담기·수량 변경에서 거부 조건이 겹칠 때의 순서가 없어 판매 중지·재고 0 상품이 품절 거부를 받아 숨긴 상품이 드러날 수 있다",
+          "scenario": "판매 중지·재고 0인 셔츠 담기에 품절 거부가 나가면 보이지 않는 상품이 있다는 것이 드러난다",
+          "evidence": "F06-FR-002에 순서가 없다. domain/order.md에는 '주문 생성을 받을 때' 순서표가 있으나 domain/cart.md에는 없다",
+          "same_kind": [
+            "재고 0인 삭제 상품",
+            "가득 찬 장바구니에 판매하지 않는·품절인 새 상품",
+            "98개 담긴 품절 상품에 2개 더",
+            "장바구니에 없는 상품을 0으로 수량 변경"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "domain/cart.md에 담기·수량 변경을 받을 때 순서표를 두고 없음·삭제·판매 중지를 품절보다 먼저 따진다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH",
+              "inspector_id": "D1"
+            },
+            {
+              "inspector": "access",
+              "severity": "MEDIUM",
+              "inspector_id": "A1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M1",
+          "category": "응답 필드 노출",
+          "severity": "MEDIUM",
+          "location": "features/F06-cart/spec.md#F06-FR-004·F06-FR-005, domain/product.md#상태",
+          "summary": "판매 종료인 장바구니 상품이 받는 값이 정해지지 않았고 운영자가 숨긴 상품을 고친 내용이 보이며 product.md 보임 규칙과 맞지 않는다",
+          "scenario": "운영자가 판매 중지한 셔츠의 이름·가격·사진을 다음 시즌 것으로 고치면 담아 둔 구매자에게 출시 전 값이 보인다",
+          "evidence": "F06-FR-004에 상태별 예외가 없다. domain/product.md는 판매 중지를 '운영자만', 삭제를 '아무에게도 보이지 않는다'로 둔다",
+          "same_kind": [
+            "삭제된 상품의 이름·사진·가격"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "판매 종료 장바구니 상품이 받는 값을 따로 정하고 domain/product.md에 장바구니 예외를 적는다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM",
+              "inspector_id": "A2"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D3"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL6"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "domain/cart.md#상태",
+          "summary": "장바구니 '품절'·'판매 종료'·'판매하지 않는 상품'의 이름이 glossary와 맞지 않고 장바구니 용어가 glossary에 없다",
+          "scenario": "판매 중·재고 0인 셔츠가 구현에 따라 '재고 부족'이나 '품절'로 보인다",
+          "evidence": "cart.md 품절 = '품절로 보인다' / glossary 품절 = SOLD_OUT",
+          "same_kind": [
+            "SCN-014",
+            "SC-002",
+            "SCN-005, 009"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "'품절로 보인다'로 통일하거나 glossary에 장바구니 상태를 따로 둔다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL1"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL2"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M3",
+          "category": "식별 규칙 누락",
+          "severity": "MEDIUM",
+          "location": "domain/cart.md#식별, scenarios.md#F06-SCN-003",
+          "summary": "담기에 넣는 수량의 범위를 정한 곳이 없고 SCN-003이 읽기에 따라 어긋난다",
+          "scenario": "5개 담긴 장바구니에 0개 담기를 받아들이는 서버가 생긴다. '1과 99는 받아들여진다'를 98개 담긴 장바구니로 읽으면 99 초과 거부와 부딪힌다",
+          "evidence": "F06-FR-001이 domain/cart.md를 가리키지만 넣는 수량 규칙이 없다",
+          "same_kind": [
+            "한 번에 지울 상품 번호 1~20개 규칙"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "domain/cart.md에 넣는 수량 1~99를 두고 SCN-003에 빈 장바구니라고 밝힌다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D2"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M4",
+          "category": "불변식과 기존 데이터",
+          "severity": "MEDIUM",
+          "location": "domain/cart.md#불변식, spec.md#F06-FR-003",
+          "summary": "이미 20개를 넘긴 장바구니를 어떻게 다룰지 정하지 않았다",
+          "scenario": "배포 전 25개를 담은 회원의 장바구니를 서버가 지울지 둘지 갈리고 '20인 장바구니'가 25개에 걸리지 않는다",
+          "evidence": "interview '상한이 없다', 불변식 '20 이하', F06-FR-003 '20인'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "'20 이상'으로 넓히고 넘긴 장바구니를 어떻게 할지 적는다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM",
+              "inspector_id": "D4"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M5",
+          "category": "측정 기준 없음",
+          "severity": "MEDIUM",
+          "location": "spec.md#F06-SC-004, F06-FR-009",
+          "summary": "헤더 장바구니 상품 수의 '바로'와 '처음 열 때'의 기준이 없다",
+          "scenario": "결제 완료로 빠진 뒤 헤더 수가 낡아도 되는지 모른다",
+          "evidence": "F06-FR-009, SC-004, F01-FR-019",
+          "same_kind": [
+            "SCN-016"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'바로'를 응답을 받은 화면에서로 바꾸고 처음 열 때를 한정하고 다른 계기는 다음 조회 때 맞는다고 적는다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL5"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M6",
+          "category": "플랫폼 내부 노출",
+          "severity": "MEDIUM",
+          "location": "domain/cart.md#상태",
+          "summary": "저장 방식이 도메인 문서와 요구에 섞였다",
+          "scenario": "미리 계산해 저장하는 서버는 API로는 요구를 지키지만 문장을 어겨 멈춘다",
+          "evidence": "cart.md '저장하지 않고 조회할 때 상품과 재고로 정한다'",
+          "same_kind": [
+            "F06-FR-008 '고른 상태는 서버에 저장하지 않는다'"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "관찰할 수 있는 결과로 바꾼다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M7",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "domain/cart.md, spec.md",
+          "summary": "한도·상태·품절 규칙이 여러 곳에 되풀이됐다",
+          "scenario": "한도를 30으로 올리며 한 곳만 고치면 문서끼리 어긋난다",
+          "evidence": "CLAUDE.md 반복 금지. cart.md 식별·불변식에 1~99와 20이 두 번씩, F06-FR-006이 1~99를 다시 적음",
+          "same_kind": [
+            "Edge Cases 20개 줄",
+            "Edge Cases 다음 조회 줄",
+            "F06-FR-005 판매 종료 남음",
+            "Edge Cases 결제 완료 줄",
+            "cart.md 재고 정보 없음 구절",
+            "범위 제외 고른 상태 저장과 F06-FR-008"
+          ],
+          "recommendation_kind": "remove",
+          "recommendation": "정본을 domain/cart.md 한 절로 두고 요구는 가리키며 Edge Cases의 옮겨 적은 줄은 지운다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R2"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM",
+              "inspector_id": "CL7"
+            },
+            {
+              "inspector": "domain",
+              "severity": "LOW",
+              "inspector_id": "D5"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M8",
+          "category": "관찰 지점",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F06-SCN-021",
+          "summary": "SCN-021이 화면으로 확인할 수 없는 것을 적었다",
+          "scenario": "웹이 몰래 다시 보내 수량이 4가 돼도 화면만으로는 모른다",
+          "evidence": "SCN-021 관찰 지점 '화면'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "조회한 장바구니 수량이 한 번만 반영된 값이라는 결과로 쓰고 관찰 지점을 API 응답·화면으로 한다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R3"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M9",
+          "category": "요구 문장 단위 시나리오 누락",
+          "severity": "MEDIUM",
+          "location": "features/F06-cart/spec.md#F06-FR-004, F06-FR-008, F06-FR-011",
+          "summary": "요구 문장 일부(같은 때 담은 순서, 고른 상태, 다른 탭 변경)에 시나리오가 없다",
+          "scenario": "같은 시각에 담긴 두 상품의 순서가 조회마다 바뀌는 서버도 SCN-007을 통과한다",
+          "evidence": "FR-004·008·011의 해당 문장. SCN-007은 담은 때가 다른 경우만, SCN-008·009는 상품·재고 변경만 다룬다",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "확인할 수 있는 문장은 시나리오를 더하고 '서버에 저장하지 않는다'는 관찰할 수 있는 문장으로 바꾸거나 뺀다",
+          "origin": null,
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM",
+              "inspector_id": "T1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    }
+  ],
+  "edited_after_review": {
+    "files": [
+      "/domain/cart.md",
+      "/domain/payment.md",
+      "/domain/product.md",
+      "/glossary.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "main에 머지된 F01-v3를 받아 의존 줄을 F01-v3로 바꿈. 참조하는 F01-FR-019·020은 v3에서 그대로라 내용 변경 없음",
+    "at": "2026-12-02T21:51:28.789578+09:00"
+  }
+}
