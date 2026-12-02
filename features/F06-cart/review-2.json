@@ -184,21 +184,21 @@
       "구현 설계는 범위 밖"
     ]
   },
-  "closed_at": "2026-12-02T21:47:04.372254+09:00",
+  "closed_at": "2026-12-02T21:51:28.845624+09:00",
   "coverage": [],
   "fingerprint": {
-    "spec.md": "29c7f29fde6d",
+    "spec.md": "b90a63055cd3",
     "scenarios.md": "638b317c3c29",
     "contract.md": "1386f1c7d450",
-    "/glossary.md": "d5d98a0cb35b",
+    "/glossary.md": "0b80ab1143a5",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
     "/domain/member.md": "e24973a9976b",
     "/domain/order.md": "9b108b35b9c9",
-    "/domain/payment.md": "39345c9d9cc8",
+    "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "a4bcb315f046",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/api/openapi.yaml": "f91cf15ab047"
+    "/api/openapi.yaml": "b33865d1cec7"
   },
   "previous_rounds": [
     {
@@ -456,12 +456,13 @@
   "edited_after_review": {
     "files": [
       "/api/openapi.yaml",
+      "/domain/payment.md",
       "/glossary.md",
       "contract.md",
       "scenarios.md",
       "spec.md"
     ],
-    "reason": "동결 전 spec.md 의존 줄에 이미 가리키던 F01-v2·F07-v2를 더함. 내용 변경 없음",
-    "at": "2026-12-02T21:47:04.371745+09:00"
+    "reason": "main에 머지된 F01-v3를 받아 의존 줄을 F01-v3로 바꿈. 참조하는 F01-FR-019·020은 v3에서 그대로라 내용 변경 없음",
+    "at": "2026-12-02T21:51:28.845055+09:00"
   }
 }
