@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-11-30T22:40:00+09:00",
+  "generated_at": "2026-12-02T00:00:00+09:00",
+  "version": "F01-v3",
   "inspectors": [
     "traceability",
     "domain",
@@ -8,13 +9,87 @@
     "rules",
     "clarity"
   ],
+  "round": 7,
+  "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)",
   "findings": [
     {
-      "id": "M1",
+      "id": "S74",
+      "category": "겹친 요청의 화면",
       "severity": "MEDIUM",
-      "category": "문구",
-      "location": "F01-SCN-060",
-      "summary": "완료가 없는 장바구니 시나리오의 5분을 세는 기준이 없다",
+      "summary": "결과를 모르는 앞선 승인 요청이 남았는데 다시 보낸 요청이 503·401을 받으면 화면이 확정된 것처럼 보인다",
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "S75",
+      "category": "시나리오-전이 불일치",
+      "severity": "MEDIUM",
+      "summary": "F01-SCN-077(과 F01-SCN-065)이 결제 대기라고 단정해 다른 탭의 새 결제 시작으로 인한 중단과 어긋난다",
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "S76",
+      "category": "두 가지로 읽히는 문장",
+      "severity": "MEDIUM",
+      "summary": "F01-SCN-073·023의 '확인 중이나 …'",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "S77",
+      "category": "완료 기준 연결",
+      "severity": "MEDIUM",
+      "summary": "화면만 보는 시나리오가 F01-SC-012를 가리킨다",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed",
+        "note": "F01-SCN-072만 '—'로 바꿨다. F01-SCN-073·075·076·077은 저절로 다시 보내지 않음을 결제 상태 조회로 확인하므로 F01-SC-012를 유지한다"
+      }
+    },
+    {
+      "id": "S78",
+      "category": "정본 아닌 곳의 규칙",
+      "severity": "MEDIUM",
+      "summary": "용어집 '다시 보내기'의 '결제 대기일 때만'",
       "reported_by": [
         {
           "inspector": "rules",
@@ -28,11 +103,45 @@
       }
     },
     {
-      "id": "L1",
+      "id": "S79",
+      "category": "같은 규칙 되풀이",
+      "severity": "MEDIUM",
+      "summary": "F01-SCN-073이 F01-SCN-075·076과 겹친다",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "rejected",
+        "reason": "입력이 다르다. F01-SCN-073은 503을 받았거나 요청이 서버에 닿지 않은 경우, F01-SCN-075는 503 응답이 웹에 닿지 않은 경우, F01-SCN-076은 결과를 모르는 경우의 화면이다"
+      }
+    },
+    {
+      "id": "S80",
+      "category": "다르게 읽히는 문장",
       "severity": "LOW",
-      "category": "문구",
-      "location": "interview.md",
-      "summary": "완료와 한 번에 묶지 않는다는 문장이 구현 방식으로 읽힌다",
+      "summary": "'곧'과 화면 조건의 범위",
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "changed",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "S81",
+      "category": "같은 규칙 되풀이",
+      "severity": "LOW",
+      "summary": "401 Q/A가 F01-FR-022를 옮겨 적었다",
       "reported_by": [
         {
           "inspector": "rules",
@@ -44,22 +153,68 @@
       "disposition": {
         "kind": "fixed"
       }
+    },
+    {
+      "id": "S82",
+      "category": "요구가 내용을 말하지 않음",
+      "severity": "LOW",
+      "summary": "F01-SCN-030의 만료 뒤 완료 주문 거부",
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "deferred"
+      }
+    },
+    {
+      "id": "S83",
+      "category": "결제사 응답 이름 인용",
+      "severity": "LOW",
+      "summary": "'이미 처리된 결제'",
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "LOW"
+        }
+      ],
+      "origin": "unchanged",
+      "carried_disposition": "rejected: 1회차 S14 근거",
+      "disposition": {
+        "kind": "rejected",
+        "reason": "1회차 S14와 같은 근거"
+      }
     }
   ],
   "not_applicable": {
     "traceability": [
-      "새 발견 없음"
-    ],
-    "concurrency": [
-      "새 발견 없음"
+      "contract·step·AC는 범위 밖"
     ],
     "access": [
-      "새 발견 없음"
+      "결제사 장애 판단이 소유 확인 뒤라 503으로 남의 시도가 드러나지 않는다",
+      "없는 결제 키로 주문 만료를 미루는 조작은 자기 주문에만 되고 한 번에 그친다"
+    ],
+    "concurrency": [
+      "장애 거부 뒤 다시 보낸 승인 요청과 새 결제 시작의 경합은 순서표와 불변식이 정한다",
+      "결제사 호출 재시도·시간 초과 정책은 구현 저장소 몫"
+    ],
+    "domain": [
+      "장애 판단 방식과 거절 분류 방식은 구현 저장소 몫",
+      "식별 규칙은 바뀌지 않았다"
+    ],
+    "rules": [
+      "common-handling.md 위반 없음",
+      "관찰 지점이 로그·DB뿐인 시나리오 없음"
+    ],
+    "clarity": [
+      "미해소 표시 없음"
     ]
   },
   "coverage": [],
-  "round": 3,
-  "review_policy": "고려 대상: 외부 장애, 정상 사용자의 재시도·동시 요청, 사용자의 의도적 조작. 우리 코드가 엉뚱하게 짜였을 때만 생기는 경우는 고려하지 않는다(사용자 결정, 3회차)",
   "previous_rounds": [
     {
       "round": 1,
@@ -390,7 +545,8 @@
             "kind": "fixed"
           }
         }
-      ]
+      ],
+      "version": "F01-v2"
     },
     {
       "round": 2,
@@ -508,26 +664,1520 @@
             "kind": "fixed"
           }
         }
+      ],
+      "version": "F01-v2"
+    },
+    {
+      "round": 3,
+      "version": "F01-v2",
+      "findings": [
+        {
+          "id": "M1",
+          "severity": "MEDIUM",
+          "category": "문구",
+          "location": "F01-SCN-060",
+          "summary": "완료가 없는 장바구니 시나리오의 5분을 세는 기준이 없다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "severity": "LOW",
+          "category": "문구",
+          "location": "interview.md",
+          "summary": "완료와 한 번에 묶지 않는다는 문장이 구현 방식으로 읽힌다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "남의 결제 정보 노출",
+          "severity": "CRITICAL",
+          "location": "glossary.md 거절 사유; spec.md F01-FR-013; domain/payment.md FAILED",
+          "summary": "다시 확인한 답의 거절 사유를 그 시도의 결제 번호가 아닌 결제의 답에서도 가져올 수 있어, 남의 결제 키를 넣으면 그 결제의 거절 사유가 보인다",
+          "recommendation": "거절 사유는 승인의 답이나 이 시도의 결제 번호에 대한 다시 확인한 답에서만 가져온다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "CRITICAL"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "scenario": "B가 A의 결제 키를 자기 시도의 승인 요청에 넣는다 → 이유 없는 거절 → 다시 확인한 답은 결제 번호가 다른 A의 미승인 결제 → B의 시도는 실패이고 A의 카드 거절 사유가 B에게 보인다"
+        },
+        {
+          "id": "S2",
+          "category": "위험영역 미기록 가정",
+          "severity": "CRITICAL",
+          "location": "domain/payment.md 10분 전이·불변식; scenarios.md F01-SCN-069; spec.md 가정",
+          "summary": "그런 결제가 없다는 답을 10분 뒤 실패로 끝내는 규칙이, 이미 난 승인이 10분 안에 다시 확인에 보인다는 적히지 않은 전제에 기댄다",
+          "recommendation": "전제와 근거를 가정에 적거나, 10분 규칙으로 끝낸 실패를 정한 기간 동안 다시 확인 대상에 남긴다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "CRITICAL"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "scenario": "결제사가 승인했지만 응답이 끊기고 조회가 10분 넘게 없다고 답함 → 실패로 끝나 다시 확인하지 않음 → 돈이 빠진 채 환불이 접수되지 않고 다시 결제하면 두 번 빠진다"
+        },
+        {
+          "id": "S3",
+          "category": "플랫폼 내부 혼입",
+          "severity": "CRITICAL",
+          "location": "spec.md Clarifications 2026-12-01(바로 승인한다), interview.md",
+          "summary": "승인 전에 결제사에 먼저 조회하지 않는다는 서버의 호출 순서가 기능 spec의 결정으로 들어갔다",
+          "recommendation": "서버가 결제사를 부르는 순서는 기능 spec에서 뺀다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "CRITICAL"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "scenario": "서버가 먼저 조회하는 구현을 고르면 동결본과 어긋나 다른 플랫폼에 영향 없는 선택 때문에 멈춘다"
+        },
+        {
+          "id": "S4",
+          "category": "외부 호출 경계",
+          "severity": "HIGH",
+          "location": "spec.md F01-FR-021·022, scenarios.md F01-SCN-065, domain/payment.md 순서 8",
+          "summary": "결제사 장애로 보내지 않은 것과 보낸 뒤 장애 응답·끊김을 가르는 문장이 없다",
+          "recommendation": "보낸 뒤의 장애 응답이나 끊김은 F01-FR-008을 따른다고 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          },
+          "scenario": "보낸 뒤 끊긴 것을 503으로 돌려주면 결제사가 승인했어도 결제 대기로 남고 화면은 돈이 빠지지 않았다고 안내한다"
+        },
+        {
+          "id": "S5",
+          "category": "동시 요청 응답",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-021·022, F01-SC-012, scenarios.md F01-SCN-065",
+          "summary": "같은 시도에 승인 요청이 겹치면 503의 '결제 대기로 남는다'가 거짓이 될 수 있다",
+          "recommendation": "이 요청은 시도를 바꾸지 않는다로 좁히고 시나리오는 다른 승인 요청이 없을 때로 한정한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S6",
+          "category": "기준 시각",
+          "severity": "MEDIUM",
+          "location": "domain/payment.md 10분 전이·불변식, scenarios.md F01-SCN-069·024, spec.md F01-SC-002",
+          "summary": "10분과 1시간을 세는 기준 시각이 곳마다 다르고 밖에서 잴 수 없는 때가 있다",
+          "recommendation": "결제사 승인 요청을 보낸 승인 요청의 시각으로 맞추고 10분은 그 뒤 보낸 다시 확인으로 정한다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S7",
+          "category": "시나리오-요구 내용 불일치",
+          "severity": "MEDIUM",
+          "location": "scenarios.md F01-SCN-067·051, spec.md F01-FR-008·014",
+          "summary": "이유 없는 거절 뒤 번호·금액이 다르면 실패라는 규칙이 요구문에 없고 F01-SCN-051의 '다시 확인한 뒤'가 바로 실패하는 거절과 어긋난다",
+          "recommendation": "F01-FR-008에 한 문장 더하고 F01-SCN-067·051의 연결과 문구를 고친다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S8",
+          "category": "시나리오-완료 기준 연결",
+          "severity": "MEDIUM",
+          "location": "scenarios.md F01-SCN-026·068, spec.md F01-SC-002",
+          "summary": "확인 중으로 남는 조건에 끝이 없어 1시간 기준과 이어지지 않는다",
+          "recommendation": "결제사가 더는 승인될 수 없다고 답하면 실패로 바뀐다는 것과 F01-SC-002를 잇는다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S9",
+          "category": "측정 기준 없는 요구",
+          "severity": "MEDIUM",
+          "location": "domain/payment.md 전이, spec.md F01-FR-007·008",
+          "summary": "'그 답만으로 승인되지 않았다는 것을 알 수 있다'의 예가 없다",
+          "recommendation": "알 수 있는 거절과 알 수 없는 거절의 예를 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S10",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "glossary.md, spec.md F01-SC-002, 가정",
+          "summary": "다시 확인한 답의 종류와 '결제 조회'가 용어집에 없고 가정이 쓰지 않는 말 '만료'를 쓴다",
+          "recommendation": "용어집에 다시 확인을 올리고 가정의 말을 고친다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S11",
+          "category": "다르게 읽히는 문장",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-021·022, scenarios.md F01-SCN-066·073",
+          "summary": "'처음 온 것과 같이 처리'와 '다시 시도'가 다르게 읽힌다",
+          "recommendation": "결제 대기인 시도에 처음 온 승인 요청과 똑같이, 다시 시도는 구매자가 고르는 다시 보내기로 풀어 쓴다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S12",
+          "category": "결과 없는 규칙",
+          "severity": "MEDIUM",
+          "location": "domain/payment.md 결제사 승인, spec.md 가정",
+          "summary": "입금 대기 응답의 결과가 정해져 있지 않다",
+          "recommendation": "가상계좌를 받지 않으므로 입금 대기 문장을 뺀다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S13",
+          "category": "정본 중복",
+          "severity": "MEDIUM",
+          "location": "spec.md Clarifications",
+          "summary": "실패 code 이름과 HTTP 상태를 spec.md에도 적었다",
+          "recommendation": "contract.md를 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S14",
+          "category": "결제사 응답 이름 인용",
+          "severity": "MEDIUM",
+          "location": "spec.md F01-FR-008, scenarios.md F01-SCN-012",
+          "summary": "'이미 처리된 결제'가 요구와 시나리오에 남았다",
+          "recommendation": "일반 분류로만 적는다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "'이미 처리된 결제'는 결제사 응답 코드 이름이 아니라 답의 뜻이다. 결제사 문서상 이미 성공일 수 있다는 뜻이라 다른 판단할 수 없는 응답과 나눠 적는 것이 F01-v2부터의 결정이다"
+          }
+        },
+        {
+          "id": "S15",
+          "category": "옛 동작 잔재",
+          "severity": "LOW",
+          "location": "spec.md Clarifications",
+          "summary": "이번 버전에 없는 결제사 취소 동작을 가리킨다",
+          "recommendation": "이번 결정만 남긴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S16",
+          "category": "외부 호출 경계",
+          "severity": "HIGH",
+          "summary": "결제사에 닿았는지 모르는 실패가 장애 거부(503)로 처리될 수 있다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S17",
+          "category": "남의 결제 정보 노출",
+          "severity": "HIGH",
+          "summary": "거절 사유를 가져올 다시 확인한 답이 '이 시도의 결제 번호로 다시 확인한 답'이라 두 가지로 읽힌다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S18",
+          "category": "정본 위치",
+          "severity": "MEDIUM",
+          "summary": "거절 사유 출처 규칙이 용어집에만 있고 요구·domain은 느슨한 문장을 따로 적는다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S19",
+          "category": "남의 결제 정보 노출",
+          "severity": "MEDIUM",
+          "summary": "승인의 답의 거절 사유를 보이는 것이 묶음 거부 가정에 기댄다는 것이 가정에 없다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S20",
+          "category": "기준 시각",
+          "severity": "MEDIUM",
+          "summary": "승인 요청 시각 정의가 깨졌고 10분 기준이 문서마다 다르다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S21",
+          "category": "앞뒤가 어긋나는 문장",
+          "severity": "MEDIUM",
+          "summary": "domain 불변식의 '결제사 답으로만'과 '없다는 답은 전이를 따른다'가 서로 지우는 것처럼 읽힌다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S22",
+          "category": "충돌하는 서술",
+          "severity": "MEDIUM",
+          "summary": "Clarifications의 이유를 밝힌 거절 답이 F01-FR-008과 어긋나게 읽힌다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S23",
+          "category": "같은 규칙 되풀이",
+          "severity": "MEDIUM",
+          "summary": "거절 분류 목록이 F01-FR-008과 domain 전이에 함께 있다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "요구마다 domain 전이를 잇는 것이 이 저장소의 기존 형식이다(rules 검사관도 반복으로 보지 않음). F01-FR-008은 어떤 응답이 확인 중이 되는지를, domain 전이는 그 결과를 정한다"
+          }
+        },
+        {
+          "id": "S24",
+          "category": "다르게 읽히는 문장",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-068·069·051의 조건이 다르게 읽힌다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S25",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "summary": "결제사에 묻는 일을 '조회'로 적은 곳이 남았다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S26",
+          "category": "적용 범위",
+          "severity": "LOW",
+          "summary": "F01-FR-013·F01-SC-006이 '승인이 거절되거나'만 적는다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S27",
+          "category": "시나리오-요구 내용 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-071이 F01-FR-021만 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S28",
+          "category": "동시 요청 응답",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-073에 '같은 시도에 다른 승인 요청이 없으면'이 빠졌다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S29",
+          "category": "시나리오-전이 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-012·023이 확인 중이 반드시 보인다고 적었다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S30",
+          "category": "용어 충돌·플랫폼 내부",
+          "severity": "MEDIUM",
+          "summary": "용어집의 '다시 확인'이 결제의 답만 담아 환불의 다시 확인과 충돌하고 API를 적었다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S31",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "summary": "가정이 domain 불변식을 예외 없이 다시 적었다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S32",
+          "category": "결제사 응답 이름 인용",
+          "severity": "LOW",
+          "summary": "'이미 처리된 결제'가 남아 있다(1회차 S14)",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 1회차 S14 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1회차 S14와 같은 근거"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S33",
+          "category": "응답 유실",
+          "severity": "HIGH",
+          "summary": "웹과 서버 사이에서 끊겨 결제사 장애 거부를 받지 못한 웹이 승인 요청을 저절로 다시 보낼 수 있다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S34",
+          "category": "시나리오-domain 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-067의 거절 사유 문장이 domain '거절 사유' 절과 어긋난다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S35",
+          "category": "시나리오 누락",
+          "severity": "MEDIUM",
+          "summary": "F01-FR-021의 보낸 뒤 장애 응답·닿았는지 모르는 경우를 확인하는 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S36",
+          "category": "시나리오 누락",
+          "severity": "MEDIUM",
+          "summary": "확인 중 화면 안내를 확인하는 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S37",
+          "category": "정본 아닌 곳의 규칙",
+          "severity": "MEDIUM",
+          "summary": "Clarifications가 거절 사유 출처를 정본보다 느슨하게 적었다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S38",
+          "category": "용어 충돌",
+          "severity": "MEDIUM",
+          "summary": "용어집 '결제사 답'과 넓어진 '다시 확인'·payment 불변식의 '결제사의 답'이 부딪힌다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S39",
+          "category": "용어집 정의",
+          "severity": "MEDIUM",
+          "summary": "용어집 '다시 확인'에 API 언급과 결제 키 규칙이 있다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "note": "결제 키 규칙은 뺐다. '조회 API'는 사용자가 무엇을 하는지 분명히 적으라고 한 것이고 ADR의 결정과 같아 남겼다"
+          }
+        },
+        {
+          "id": "S40",
+          "category": "다르게 읽히는 문장",
+          "severity": "MEDIUM",
+          "summary": "F01-FR-013의 \"'거절 사유' 절대로\"",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S41",
+          "category": "다르게 읽히는 문장",
+          "severity": "LOW",
+          "summary": "F01-SCN-025의 '승인 가능 시간과 1시간'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S42",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "summary": "가정의 '결제창형 연동 키'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S43",
+          "category": "문구",
+          "severity": "LOW",
+          "summary": "상태표 FAILED 칸의 '아래'",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S44",
+          "category": "결제사 응답 이름 인용",
+          "severity": "LOW",
+          "summary": "'이미 처리된 결제'(1회차 S14)",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 1회차 S14 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1회차 S14와 같은 근거"
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S45",
+          "category": "시나리오-전이 불일치",
+          "severity": "HIGH",
+          "summary": "F01-SCN-073이 응답을 받지 못한 경우까지 결제 완료가 되지 않는다고 단정한다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S46",
+          "category": "응답 유실·판단 시점",
+          "severity": "MEDIUM",
+          "summary": "응답을 잃고 다시 연 화면이 결제 대기를 보고 결제되지 않았다고 보였는데 서버가 그 뒤 승인을 보낼 수 있다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S47",
+          "category": "시나리오 누락",
+          "severity": "LOW",
+          "summary": "다시 연 화면이 결제 대기가 아닐 때 지금 상태를 보인다는 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S48",
+          "category": "지킬 수 없는 요구",
+          "severity": "MEDIUM",
+          "summary": "다시 연 결과 화면이 그 구매자로 로그인하지 않은 때를 정하지 않았다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S49",
+          "category": "남의 결제 정보 노출",
+          "severity": "MEDIUM",
+          "summary": "남의 결제 키로 실패한 시도에 승인의 답 문구가 거절 사유로 보여 그 결제의 상태가 드러난다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S50",
+          "category": "관찰 지점",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-075가 화면만으로 승인 요청이 나가지 않음을 단정한다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S51",
+          "category": "다르게 읽히는 문장",
+          "severity": "MEDIUM",
+          "summary": "가정의 '두 번 빠진다'와 '그 결제사의 것'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S52",
+          "category": "용어",
+          "severity": "MEDIUM",
+          "summary": "F01-FR-013 마지막 문장의 '승인 거절'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S53",
+          "category": "비유",
+          "severity": "LOW",
+          "summary": "Clarifications의 '거부를 잃은 웹'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S54",
+          "category": "용어 충돌",
+          "severity": "LOW",
+          "summary": "가정이 '결제사 답'을 결제 응답 뜻으로 쓴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "note": "F01 가정만 고쳤다. glossary의 '결제사 답'은 F02 용어라 이번 범위에서 고치지 않는다"
+          }
+        },
+        {
+          "id": "S55",
+          "category": "결제사 응답 이름 인용",
+          "severity": "LOW",
+          "summary": "'이미 처리된 결제'(1회차 S14)",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 1회차 S14 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1회차 S14와 같은 근거"
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S56",
+          "category": "시나리오-요구 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-076이 F01-FR-022의 '웹이 정한 짧은 시간'을 빼고 바뀌는 상태를 좁혔으며 화면만으로 서버 처리를 단정한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S57",
+          "category": "용어 충돌",
+          "severity": "MEDIUM",
+          "summary": "웹의 결제 상태 조회 반복을 용어집의 '다시 확인'으로 적었다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S58",
+          "category": "시나리오-domain 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-074가 다른 결제 번호가 드러난 경우에도 승인의 답 사유가 온다고 적는다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S59",
+          "category": "지킬 수 없는 요구",
+          "severity": "MEDIUM",
+          "summary": "다시 연 화면이 저절로 바뀐다는 요구가 화면을 여는 순간의 로그인만 조건으로 삼는다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S60",
+          "category": "시나리오-요구 내용 불일치",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-073·075의 '결제 완료가 되지 않는다'가 F01-FR-021인데 요구 칸에 없다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S61",
+          "category": "같은 규칙 되풀이",
+          "severity": "MEDIUM",
+          "summary": "가정 셋째·넷째 줄과 Clarifications 첫·끝 항목의 되풀이",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S62",
+          "category": "충돌하는 서술",
+          "severity": "MEDIUM",
+          "summary": "domain READY 화면 칸 '결제 대기'와 F01-FR-022의 '아직 확인하지 못했다'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S63",
+          "category": "다르게 읽히는 문장",
+          "severity": "LOW",
+          "summary": "F01-SCN-075의 '거부를 받았는데 응답이 웹에 닿지 않았으면'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S64",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "summary": "'끝난 결제' 거부와 '끝난 결제 시도'가 겹친다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          }
+        },
+        {
+          "id": "S65",
+          "category": "결제사 응답 이름 인용",
+          "severity": "LOW",
+          "summary": "'이미 처리된 결제'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 1회차 S14 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1회차 S14와 같은 근거"
+          }
+        },
+        {
+          "id": "S66",
+          "category": "같은 규칙 되풀이",
+          "severity": "MEDIUM",
+          "summary": "거절 분류 목록이 F01-FR-008과 domain 전이에 함께 있다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 2회차 S23 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "2회차 S23과 같은 근거"
+          }
+        },
+        {
+          "id": "S67",
+          "category": "측정 기준",
+          "severity": "LOW",
+          "summary": "F01-FR-019의 '결국 빠진다'에 시한이 없다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: F01-v2 M1 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "F01-v2 1회차 M1 근거: 오류로 늦어질 때의 시한은 두지 않는다(사용자 결정)"
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "version": "F01-v3",
+      "findings": [
+        {
+          "id": "S68",
+          "category": "요구-시나리오 대응",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-076이 결과를 모르는 경우의 열거와 결제 대기 안내·선택지를 F01-FR-022만큼 덮지 않는다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S69",
+          "category": "관찰 지점으로 확인할 수 없는 단정",
+          "severity": "MEDIUM",
+          "summary": "F01-SCN-073의 '다른 오류'와 '응답 못 받음'에서 승인 요청이 나가지 않음을 화면·API 응답으로 확인할 수 없다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S70",
+          "category": "정본과 다른 사본",
+          "severity": "MEDIUM",
+          "summary": "domain READY 화면 칸이 넓어진 F01-FR-022보다 좁다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S71",
+          "category": "같은 규칙 되풀이",
+          "severity": "MEDIUM",
+          "summary": "Clarifications 2026-12-01 끝 세 Q/A가 F01-FR-022를 되풀이한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S72",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "summary": "'결과 화면' 줄임과 용어집에 없는 '다시 보내기'",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S73",
+          "category": "결제사 응답 이름 인용",
+          "severity": "LOW",
+          "summary": "'이미 처리된 결제'",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": "rejected: 1회차 S14 근거",
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1회차 S14와 같은 근거"
+          }
+        }
       ]
     }
   ],
-  "closed_at": "2026-11-30T23:13:23.104606+09:00",
+  "closed_at": "2026-12-02T21:01:30.056695+09:00",
   "fingerprint": {
-    "spec.md": "5db6da7674f8",
-    "scenarios.md": "8749f3713b92",
-    "/glossary.md": "98022c8f67b2",
-    "/domain/README.md": "c837055b6978",
-    "/domain/order.md": "964ae39e177a",
-    "/domain/payment.md": "39345c9d9cc8",
-    "/domain/refund.md": "091dca80b28a"
+    "spec.md": "39fc0a7e17d4",
+    "scenarios.md": "c2e5911c32f1",
+    "/glossary.md": "d7a33757b4f7",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/order.md": "9b108b35b9c9",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/refund.md": "4f013f7cf1a7"
   },
+  "decisions": {
+    "S2": "사용자: 가정으로 적기(2026-12-02)",
+    "S3": "사용자: 기능 spec에서 빼고 서버가 정함(2026-12-02)",
+    "assumption": "사용자: 승인 전 결제도 결제 조회 API로 번호·금액이 보인다는 측정 근거를 남김(2026-12-02)",
+    "t1": "토스 동작은 문서 기준, 측정값은 근거로 넣지 않음(메인 세션 전달, 2026-12-02)",
+    "S33": "사용자: 같은 브라우저에서 한 번 보낸 승인 요청은 응답을 받았든 못 받았든 구매자가 고를 때만 다시 보낸다(2026-12-02)",
+    "S46": "사용자: 응답을 받지 못하고 다시 연 결과 화면이 결제 대기면 결과를 아직 확인하지 못했다고 알리고, 기존 결제 상태 조회를 웹이 정한 짧은 시간 더 불러 바뀌면 그 상태를 보인다(2026-12-02)",
+    "S74": "사용자: 앞서 보낸 승인 요청의 결과를 모르면 다시 보낸 요청이 503·401을 받아도 결과를 모를 때와 같이 보인다(2026-12-02)"
+  },
+  "resolved_round1": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S15",
+    "S6(일부, S20으로 이어짐)"
+  ],
   "edited_after_review": {
     "files": [
-      "/domain/order.md",
       "/glossary.md",
-      "scenarios.md"
+      "scenarios.md",
+      "spec.md"
     ],
-    "reason": "3회차 MEDIUM·LOW 문구 반영. 완료되지 않는 장바구니 시나리오의 5분 기준, 주문 경로 정의와 용어집 문구, interview의 구현 방식 문장 삭제. 새 규칙 없음. 사용자 확인 2026-11-30",
-    "at": "2026-11-30T23:13:23.104442+09:00"
+    "reason": "계약 검사 3회차에서 F01-SCN-077 이중 부정 문구만 고침. 새 규칙 없음. 사용자 확인 2026-12-02",
+    "at": "2026-12-02T21:01:30.056504+09:00"
   }
 }
