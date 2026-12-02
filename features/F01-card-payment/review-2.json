@@ -493,17 +493,19 @@
       ]
     }
   ],
-  "closed_at": "2026-12-02T21:01:30.120008+09:00",
+  "closed_at": "2026-12-02T21:24:21.265359+09:00",
   "fingerprint": {
     "spec.md": "39fc0a7e17d4",
     "scenarios.md": "c2e5911c32f1",
     "contract.md": "449131084888",
-    "/glossary.md": "d7a33757b4f7",
+    "/glossary.md": "e674460c953d",
     "/domain/README.md": "5c98a7767b39",
+    "/domain/member.md": "e24973a9976b",
     "/domain/order.md": "9b108b35b9c9",
     "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "748f7a1d4120",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/api/openapi.yaml": "f11818d8e79e"
+    "/api/openapi.yaml": "c9e75278aa32"
   },
   "decisions": {
     "K1": "사용자: 응답 끊김·500·계약에 없는 응답은 다시 열었든 열린 채든 결과를 모르는 경우로 묶어 결제 상태 조회로 지금 상태를 보인다(2026-12-02). F01-FR-022·SCN-073·076을 고쳐 Spec Review부터 다시 돈다",
@@ -511,10 +513,14 @@
   },
   "edited_after_review": {
     "files": [
+      "/api/openapi.yaml",
+      "/domain/member.md",
+      "/domain/product.md",
+      "/glossary.md",
       "contract.md",
       "scenarios.md"
     ],
-    "reason": "3회차 계약 문구 반영(401·500 줄, 요청 규칙 승인 요청, '계약에 없는 응답' 범위)과 F01-SCN-077 문구. 새 규칙 없음. 사용자 확인 2026-12-02",
-    "at": "2026-12-02T21:01:30.119221+09:00"
+    "reason": "main을 합쳐 F03-v1·F04-v1 동결본이 공유 문서(glossary.md·openapi.yaml·domain/member.md·domain/product.md)에 들어옴. F01 부분은 그대로. 사용자 확인 2026-12-02",
+    "at": "2026-12-02T21:24:21.264580+09:00"
   }
 }

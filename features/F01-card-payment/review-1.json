@@ -2136,14 +2136,16 @@
       ]
     }
   ],
-  "closed_at": "2026-12-02T21:01:30.056695+09:00",
+  "closed_at": "2026-12-02T21:24:21.203921+09:00",
   "fingerprint": {
     "spec.md": "39fc0a7e17d4",
     "scenarios.md": "c2e5911c32f1",
-    "/glossary.md": "d7a33757b4f7",
+    "/glossary.md": "e674460c953d",
     "/domain/README.md": "5c98a7767b39",
+    "/domain/member.md": "e24973a9976b",
     "/domain/order.md": "9b108b35b9c9",
     "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "748f7a1d4120",
     "/domain/refund.md": "4f013f7cf1a7"
   },
   "decisions": {
@@ -2173,11 +2175,13 @@
   ],
   "edited_after_review": {
     "files": [
+      "/domain/member.md",
+      "/domain/product.md",
       "/glossary.md",
       "scenarios.md",
       "spec.md"
     ],
-    "reason": "계약 검사 3회차에서 F01-SCN-077 이중 부정 문구만 고침. 새 규칙 없음. 사용자 확인 2026-12-02",
-    "at": "2026-12-02T21:01:30.056504+09:00"
+    "reason": "main을 합쳐 F03-v1·F04-v1 동결본이 공유 문서(glossary.md·openapi.yaml·domain/member.md·domain/product.md)에 들어옴. F01 부분은 그대로. 사용자 확인 2026-12-02",
+    "at": "2026-12-02T21:24:21.203703+09:00"
   }
 }
