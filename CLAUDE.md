@@ -22,6 +22,7 @@ commerce 쇼핑몰의 PRD와 기능 spec을 두는 docs 저장소다.
 | 커밋할 때 | `conventions/commit.md` |
 | PR을 만들고 머지할 때 | `conventions/pull-request.md` |
 | 기능 spec을 쓰며 예외 상황을 묻거나 정할 때 | `conventions/common-handling.md` |
+| 기능 spec·계약에서 서버와 웹이 맡을 것을 정할 때 | `conventions/platform-boundary.md` |
 
 ---
 
