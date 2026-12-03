@@ -144,8 +144,8 @@
 | 살 수 있음 | `AVAILABLE` | 장바구니에서 고를 수 있는 상품의 살 수 있는지 | |
 | 품절로 보인다(살 수 있는지) | `SOLD_OUT` | 품절로 보이는 장바구니 상품의 살 수 있는지. 판매 상태 `SOLD_OUT`과 다른 값이다 | |
 | 품절이라는 거부 | `CART_PRODUCT_SOLD_OUT` | 품절로 보이는 상품을 담을 때 받는 거부 | |
-| 판매하지 않는 상품 | `CART_PRODUCT_NOT_FOR_SALE` | 없거나 구매자에게 보이지 않는 상품을 담을 때 받는 거부. F07 계약의 `ORDER_PRODUCT_NOT_ORDERABLE`과 같은 상품을 가리킨다 | |
-| 수량이 범위 밖 | `CART_QUANTITY_OUT_OF_RANGE` | 넣는 수량, 바꿀 수량, 더한 장바구니 수량이 `domain/cart.md`의 범위 밖일 때 받는 거부 | |
+| 판매하지 않는 상품이라는 거부 | `CART_PRODUCT_NOT_FOR_SALE` | 없거나 구매자에게 보이지 않는 상품을 담을 때 받는 거부. F07 계약의 `ORDER_PRODUCT_NOT_ORDERABLE`과 같은 상품을 가리킨다 | |
+| 수량이 범위 밖이라는 거부 | `CART_QUANTITY_OUT_OF_RANGE` | 넣는 수량, 바꿀 수량, 더한 장바구니 수량이 `domain/cart.md`의 범위 밖일 때 받는 거부 | |
 | 재고 멱등 키 | `Idempotency-Key` | 운영자가 재고 변경 의도마다 만들어 늘리기·줄이기에 싣는 값 | 키, 요청 키, 멱등키, 중복 방지 키 |
 | 재고 변경 | — | 재고 수량이 바뀌는 것 하나 | |
 | 재고 변경 이력 | — | 재고 변경마다 하나씩 남는 기록 | |
