@@ -1,26 +1,25 @@
 {
-  "generated_at": "2026-12-03T22:04:06.949801+09:00",
+  "generated_at": "2026-12-04T03:59:10.339868+09:00",
   "inspectors": [
     "traceability"
   ],
   "findings": [],
   "not_applicable": {
     "traceability": [
-      "SCN-005의 '재고 정보가 없으면'은 domain/stock.md의 '재고 정보가 없는 상품은 재고 수량이 0'과 같은 대상이고 거부 이름도 그대로다",
-      "F07-FR-004의 품절 상태는 판매 상태 품절이라 F04의 '품절로 보인다' 정의 변경과 무관하다",
-      "F04-FR-007 반영 지연(다음 조회)은 F07 재고 확인이 성공 응답 뒤 조회이거나 시간 한도가 있어 영향이 없다",
-      "판매 중지·삭제 상품이 장바구니에서 보이는 것(F06 몫)에 기대는 F07 문장이 없다",
-      "모든 요구·완료 기준에 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
+      "glossary의 장바구니 거부 두 줄 변경은 F07 spec·scenarios가 쓰지 않는 이름이라 영향이 없다",
+      "F07이 쓰는 ORDER_*·PAYMENT_RESULT_PENDING 거부 이름은 glossary에 그대로 있다",
+      "F04-v3에서 v4로 바뀐 것은 의존 표기와 태그뿐이라 F07-FR-003·004가 기대는 상품·판매 상태·재고·품절 의미는 같다",
+      "F07-FR-001~019와 F07-SC-001~011 모두 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
       "보이지 않는 상품의 재고 확인 방법은 구현 저장소 몫"
     ]
   },
   "coverage": [],
   "round": 1,
-  "closed_at": "2026-12-03T22:04:07.002577+09:00",
+  "closed_at": "2026-12-04T03:59:10.401931+09:00",
   "fingerprint": {
-    "spec.md": "f74ded25d639",
+    "spec.md": "6704861edd2c",
     "scenarios.md": "5e9a07ae18e6",
-    "/glossary.md": "c7b797ac8197",
+    "/glossary.md": "eb688a98443e",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
     "/domain/member.md": "c2e090b36cbe",
@@ -202,6 +201,10 @@
           }
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": []
     },
     {
       "round": 1,
