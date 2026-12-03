@@ -1,59 +1,30 @@
 {
   "inspectors": [
-    "traceability",
-    "domain",
-    "concurrency",
     "access",
+    "clarity",
+    "concurrency",
+    "domain",
     "rules",
-    "clarity"
+    "traceability"
   ],
   "findings": [
     {
-      "id": "M1",
-      "category": "지킬 수 없는 보장",
-      "severity": "MEDIUM",
-      "location": "scenarios.md#F06-SCN-021",
-      "summary": "응답 없는 담기를 많아야 한 번 더한다는 불변 시나리오를 서버도 웹도 지킬 수 없다",
-      "scenario": "웹 밖의 층이 같은 POST를 다시 보내면 서버는 새 담기로 처리해 4개가 된다",
-      "evidence": "SCN-021 '많아야 한 번 더한 값'. 계약에 한 번만 반영할 수단이 없다",
+      "id": "K1",
+      "category": "용어 불일치",
+      "severity": "LOW",
+      "location": "features/F06-cart/contract.md#오류 UNAUTHORIZED",
+      "summary": "UNAUTHORIZED 줄의 '언제' 칸이 glossary 이름 '로그인하지 않은 요청' 대신 '로그인하지 않은 호출'이라고 쓴다",
+      "scenario": "웹 개발자가 계약의 '호출'과 glossary·F03의 '요청'을 다른 것으로 읽을 여지가 있다. 뜻이 갈려 동작이 달라지는 경우는 만들 수 없는 표기 문제다",
+      "evidence": "contract.md 오류 표 UNAUTHORIZED 줄 '로그인하지 않은 호출' / glossary.md 103~104줄 '로그인하지 않은 요청', '로그인 필요 응답' / F03 contract.md UNAUTHORIZED 줄 '로그인이 필요한 요청이 로그인하지 않은 요청이다'",
       "same_kind": [],
       "recommendation_kind": "weaken",
-      "recommendation": "SCN-021을 '웹이 다시 보내지 않고 장바구니를 다시 조회해 보인다'로 줄이고 다른 층의 재전송은 Edge Cases의 받아들인 결과에 넣는다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "concurrency",
-          "severity": "MEDIUM",
-          "inspector_id": "Q1"
-        }
-      ],
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "M2",
-      "category": "규칙 반복",
-      "severity": "MEDIUM",
-      "location": "contract.md#요청 규칙, spec.md#Edge Cases",
-      "summary": "겹치는 요청 규칙과 응답·삭제 문장이 spec과 계약·openapi에 되풀이됐다",
-      "scenario": "계약만 고치면 spec Edge Cases가 옛 규칙으로 남는다",
-      "evidence": "Edge Cases 첫 줄 / 계약 '겹치는 요청'",
-      "same_kind": [
-        "계약 '응답에는 장바구니 상품 수가 실린다'",
-        "openapi GET /cart 200 설명",
-        "openapi DELETE 설명"
-      ],
-      "recommendation_kind": "remove",
-      "recommendation": "계약·openapi는 spec을 가리키고 새로 더하는 뜻만 남긴다",
+      "recommendation": "계약 오류 표의 '언제' 칸은 glossary 이름을 그대로 써 '로그인하지 않은 요청'으로 적는다",
       "origin": "unchanged",
       "carried_disposition": null,
       "reported_by": [
         {
-          "inspector": "rules",
-          "severity": "MEDIUM",
-          "inspector_id": "R1"
+          "inspector": "clarity",
+          "severity": "LOW"
         }
       ],
       "disposition": {
@@ -61,49 +32,24 @@
       }
     },
     {
-      "id": "L1",
-      "category": "웹이 할 일 불명확",
-      "severity": "LOW",
-      "location": "contract.md#오류 UNAUTHORIZED",
-      "summary": "401 행의 '로그인하게 되는 담기'가 어떤 경우인지 풀려 있지 않다",
-      "scenario": "재발급이 거부된 담기를 구현마다 다르게 처리한다",
-      "evidence": "UNAUTHORIZED 행 / F03 계약",
+      "id": "CT1",
+      "category": "반영 지연 불일치",
+      "severity": "MEDIUM",
+      "location": "features/F06-cart/contract.md#요청 규칙 반영 지연",
+      "summary": "반영 지연 '없다'와 '받아들여진 응답 뒤 조회'가 F01 계약의 결제 완료 뒤 장바구니 반영 지연(최대 5분)과 어긋나고 F06-FR-011의 결제 완료 경우를 정하지 못한다",
+      "scenario": "장바구니 주문을 결제해 완료 화면을 받은 직후 웹이 헤더 숫자나 장바구니를 조회하면 F01-FR-019대로 셔츠가 아직 남아 보일 수 있는데, F06 계약만 본 웹·확인 담당자는 이를 결함으로 보고 서버는 F01대로 늦게 빼서 플랫폼마다 판단이 갈린다",
+      "evidence": "contract.md 반영 지연 '없다. F06-FR-011의 다음 조회는 받아들여진 응답을 받은 뒤 보낸 조회다' / spec.md F06-FR-011 '결제 완료로 장바구니에서 빠지면 다음 조회부터' / F01 contract.md 58줄 '장바구니는 F01-FR-019를 따라 늦게 바뀔 수 있다' / F01 contract.md 17줄 빼기는 서버가 진행하고 엔드포인트가 없다",
       "same_kind": [
-        "조회·수량 변경·삭제의 재발급 거부 뒤"
+        "같은 줄의 '받아들여진 응답': 이번 변경이 UNAUTHORIZED 줄에서 '성공 응답'으로 나눈 표현이 이 줄에는 옛 그대로 남았다"
       ],
       "recommendation_kind": "weaken",
-      "recommendation": "'재발급이 거부돼 로그인이 끝난 담기'로 풀고 나머지는 F03 계약을 따른다고 가리킨다",
-      "origin": "changed",
+      "recommendation": "반영 지연 줄을 '장바구니 요청은 성공 응답을 받은 뒤 보낸 조회부터 반영되고, 결제 완료로 빠지는 때는 F01 계약의 장바구니 반영 지연을 따른다'로 줄인다. 서버가 지금대로 지키고 F06-SCN-008·024와 F01-SC-011이 확인한다",
+      "origin": "unchanged",
       "carried_disposition": null,
       "reported_by": [
         {
-          "inspector": "clarity",
-          "severity": "LOW",
-          "inspector_id": "C1"
-        }
-      ],
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "L2",
-      "category": "용어 불일치",
-      "severity": "LOW",
-      "location": "glossary.md 수량이 범위 밖",
-      "summary": "용어집의 수량이 범위 밖에 바꿀 수량이 빠졌다",
-      "scenario": "수량 변경의 범위 밖을 INVALID_REQUEST로 처리한다",
-      "evidence": "glossary vs contract 오류 행",
-      "same_kind": [],
-      "recommendation_kind": "add",
-      "recommendation": "세 경우로 맞춘다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "LOW",
-          "inspector_id": "C2"
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
         }
       ],
       "disposition": {
@@ -111,94 +57,83 @@
       }
     }
   ],
-  "not_applicable": {
-    "traceability": [
-      "삭제 목록 구분 방식과 URL 길이 한도는 구현 저장소 몫",
-      "같은 때 담은 정렬 방식은 구현 저장소 몫",
-      "장바구니 로드 실패는 공통 처리",
-      "웹 동작은 필요한 값이 응답에 실린다",
-      "F07 주문 생성 거부는 F07 몫",
-      "결제 완료 빼기는 F01-FR-019",
-      "관리자 기능 없음",
-      "다른 관점은 다른 검사관"
-    ],
-    "domain": [
-      "상태값 대응 일치",
-      "오류 순서 일치",
-      "수량 범위 정본 한 곳",
-      "가득 참 일치",
-      "삭제 개수 일치",
-      "상태마다 실리는 값 일치",
-      "상태 전이 닫힘",
-      "갇힌 상태 없음",
-      "식별·유일성",
-      "위험영역 유동 없음",
-      "삭제·수량 변경의 비정수 번호 결과 차이는 둘 다 명시",
-      "URL 길이·정수 초과는 구현 저장소 몫",
-      "탈퇴는 범위 밖",
-      "data-model 없음"
-    ],
-    "concurrency": [
-      "외부 호출 없음",
-      "step·AC 없음",
-      "결제 완료 겹침은 F01-FR-019",
-      "수량 변경·삭제 재전송 방식은 웹 몫",
-      "헤더 수 일시 오류는 웹 몫",
-      "조회 도중 삭제는 계약이 덮는다",
-      "동시 담은 순서는 SCN-023",
-      "재발급 겹침은 F03-FR-007",
-      "운영자 변경 겹침은 결과가 깨지지 않는다",
-      "타임아웃 값은 웹 몫"
-    ],
-    "access": [
-      "엔드포인트 호출자가 spec과 같다",
-      "관리자 기능 없음, 운영자도 같은 규칙에 걸린다",
-      "회원 판별은 access token 하나뿐",
-      "판매 중지·삭제 존재가 새지 않는다",
-      "바뀐 이름 노출은 사용자가 받아들였다",
-      "재고 부족의 재고 수량은 상품 상세로도 받는 값",
-      "삭제 상한 제거가 존재를 드러내지 않는다. 긴 query string은 구현 저장소 몫",
-      "공개 경로 없음",
-      "결제 완료 빼기는 F01-FR-019",
-      "돌아가는 주소는 웹 몫",
-      "token 처리는 F03"
-    ],
-    "rules": [
-      "플랫폼 내부 누출 없음",
-      "ADR 껍데기와 code 이름을 따른다",
-      "400·409 고르기는 위반 아님",
-      "공통 처리 맡김은 규칙을 따른다",
-      "웹 동작은 구현 저장소 몫",
-      "UNAUTHORIZED 재전송은 반복 아님",
-      "20·99는 경계 예시",
-      "용어집 한 줄 뜻은 허용 형식",
-      "범위 밖"
-    ],
-    "clarity": [
-      "정렬 방식은 구현 저장소 몫",
-      "로드 실패는 공통 처리",
-      "F07 거부는 F07 몫",
-      "수량 변경·삭제 재전송을 저절로 할지는 웹 몫",
-      "웹 동작은 필요한 값이 실린다",
-      "stockQuantity 조건은 domain으로 읽힌다",
-      "구현 설계는 범위 밖"
-    ]
-  },
-  "closed_at": "2026-12-02T21:51:28.845624+09:00",
+  "not_applicable": [
+    "rules: 플랫폼 내부 누출 없음: 바뀐 UNAUTHORIZED 줄의 '재발급이 성공 응답을 받으면 그 요청을 한 번 다시 보낸다'는 웹이 받은 응답 종류로 가르는 관찰 가능한 동작이고, token 저장이나 재시도 방식 같은 웹 내부를 들여오지 않았다. F03-v2 계약 29줄과 말이 같다",
+    "rules: UNAUTHORIZED 재전송은 반복이 아님(이전 처리 승계, 근거 유효): F03-v2 spec 28줄이 로그인 필요 응답 뒤 다시 보낼지를 그 요청을 맡은 기능에 맡긴다",
+    "rules: 재발급이 로그인 일시 불가 응답(503)을 받는 경우: 첫 문장 'F03 계약을 따른다'가 F03-FR-018을 정본으로 가리켜 반복 금지 규칙에 맞다. 장바구니 경로는 503을 답하지 않고 F03-FR-018은 로그인·재발급·로그아웃에만 걸린다",
+    "rules: F06-SCN-011·020 변경: 용어집 '수량이 범위 밖'과 이름이 같고, 계약 CART_QUANTITY_OUT_OF_RANGE 줄이 두 시나리오를 이미 가리킨다. 관찰 지점은 API 응답이다",
+    "rules: spec 머리말 태그 F06-v2: 문서에 버전을 적은 것이라 태그는 Freeze에서만 만든다는 규칙과 부딪히지 않는다",
+    "rules: ADR 응답 껍데기와 code 이름 규칙을 따른다: 장바구니 openapi 응답이 code·message·data 껍데기이고 실패 code는 뜻이 드러나는 이름이다",
+    "rules: openapi의 bearerAuth·style form·explode false는 플랫폼 사이의 전송 형식이라 내부가 아니다",
+    "rules: 공통 처리 맡김은 common-handling.md를 따른다: '장바구니를 불러오지 못했을 때 보이는 화면과 다시 시도'만 맡겼고 웹 화면에만 걸려 다른 플랫폼의 동작이 이 결정에 달려 있지 않다. 구현 저장소 몫",
+    "rules: 계약 요청 규칙 '반영 지연'의 '받아들여진 응답'이 F03-v2의 '받아들여졌다(서버가 처리함)'/'성공 응답(웹이 받음)' 구분과 말이 다르다: 플랫폼 내부 누출이 아니라 용어 문제라 이 관점 밖이다",
+    "rules: 구현 설계는 이번 검사 범위 밖이다",
+    "domain: 계약의 살 수 있는지 4값(AVAILABLE·SOLD_OUT·INSUFFICIENT_STOCK·DISCONTINUED)이 domain/cart.md 상태 4개, openapi CartAvailability enum, glossary 142~145줄과 이름·뜻·순서가 같다",
+    "domain: 상태별로 실리는 값: cart.md에서 판매 종료는 가격·대표 사진 주소·줄 금액이 빠지고 재고 부족은 재고 수량이 더해진다. 계약은 실리지 않는 값을 null로 하고 cart.md에 맡기며, openapi는 네 필드 모두 null을 허용한다",
+    "domain: domain/product.md의 '품절로 보인다'가 stock.md의 재고 수량을 가리키게 바뀌었지만, stock.md가 재고 정보 없음을 0으로 정해 뜻이 같다. 장바구니에서 품절로 보인다와 재고 부족의 경계는 바뀌지 않았다",
+    "domain: cart.md의 회원 전이(담기·수량 변경·삭제)가 계약의 엔드포인트 3개와 맞는다. 서버 전이(결제 완료, F01-FR-019)는 F01 계약 몫이고 F06에는 F06-FR-011의 '다음 조회'로만 드러난다",
+    "domain: 바뀐 UNAUTHORIZED 줄의 '재발급이 성공 응답을 받으면'은 domain/member.md 30줄('받아들여졌다'는 서버가 처리한 것)과 F03 계약 29줄에 맞다. 401을 받은 담기는 처리되지 않았으므로 한 번 다시 보내도 장바구니 전이가 두 번 일어나지 않는다",
+    "domain: 재발급이 로그인 일시 불가 응답(LOGIN_UNAVAILABLE, 503)이나 서버 오류를 받은 장바구니 요청: 사용자가 F03-FR-015·F03-FR-018에 맡기기로 정했고, 장바구니 상태와 전이는 바뀌지 않으므로 이 관점의 발견이 아니다",
+    "domain: 구현 설계(상태를 계산하는 시점·방법, 조회 쿼리, 캐시): 구현 저장소 몫이다. 반영 지연이 없다는 것은 계약 '요청 규칙'에 이미 정해져 있다",
+    "access: 엔드포인트 호출자: 담기·조회·수량 변경·삭제 모두 contract.md '회원', spec F06-FR-001·004·006·007 '회원은', F06-FR-010 '모든 요청은 로그인이 필요한 요청', openapi 네 동작 모두 bearerAuth와 401. 장바구니 경로·스키마는 F06-v1 이후 바뀌지 않음",
+    "access: 남의 데이터 노출: 조회·변경 응답은 요청한 회원의 장바구니 값만 싣는다. CART_ITEM_NOT_FOUND는 자기 장바구니로만 따져 다른 회원이 담았는지 드러나지 않는다. 로그인을 먼저 따져 비로그인으로 상품 상태를 떠볼 수 없다. 판매하지 않는 상품의 거부와 판매 종료 값은 v1 그대로",
+    "access: 주체 판별: '자기 장바구니'는 access token의 회원으로 서버가 정한다(domain/member.md 식별, glossary access token). F03-v2에서도 같다",
+    "access: UNAUTHORIZED 줄 '재발급이 성공 응답을 받으면': F03-v2 contract.md 상태값 절의 '재발급이 성공 응답을 받으면 유효'와 같은 말이고 domain/member.md 전이의 '받아들여졌다'(서버가 처리)와 구분된다. 어긋남 없음",
+    "access: 재발급 성공 응답이 다른 회원의 것인 경우(다른 탭에서 회원이 바뀜): 다시 보낸 장바구니 요청이 다른 회원 것으로 처리되지 않게 하는 것은 F03-FR-011과 F03 contract.md '같은 회원인지'(응답의 회원 번호로 가른다)가 정한다. F06은 'F03 계약을 따른다'로 가리켜 고칠 곳이 없다. review-1.json access 해당 없음과 근거 같음",
+    "access: 재발급이 로그인 일시 불가 응답(503)을 받는 경우: F03-FR-018대로 로그인된 채 하려던 것이 처리되지 않아 F06-FR-010의 '로그인하지 않은 구매자' 갈래에 걸리지 않는다. 장바구니에 따로 적지 않기로 한 사용자 결정과 맞음",
+    "access: 재발급이 겹쳐 거부됐지만 로그인이 이어지는 경우 그 장바구니 요청을 다시 보낼지: 첫 요청은 로그인 필요 응답으로 처리되지 않아(F03-FR-009) 서버 결과가 이 결정에 달려 있지 않다. 구현 저장소 몫",
+    "access: 다른 기기가 먼저 재발급을 받는 경우와 장애 뒤 로그인이 되살아나는 경우(F03-v2 Edge Cases): F03이 받아들인 예외이고, 서버는 유효한 access token의 회원으로 장바구니를 정하므로 F06에 고칠 곳이 없다",
+    "access: F06-SCN-011·020의 '수량이 범위 밖이라는 거부': 요구·계약 CART_QUANTITY_OUT_OF_RANGE 줄과 맞고 접근 관점에서 달라지는 것 없음",
+    "access: 관리자 기능·공개 경로: 장바구니에 없음",
+    "access: 구현 설계: 이번 검사 범위 밖",
+    "traceability: UNAUTHORIZED 줄의 '성공 응답을 받으면' 변경: F03 contract.md 상태값 절과 F03-SCN-020의 표현과 같다. 재발급이 503을 받은 뒤 다시 보낸 재발급이 성공하면 담기를 한 번 다시 보내는 것은 F03-SCN-051과 같고, 다 실패하면 F03-FR-018대로 처리되지 않는다. 이 경우는 첫 문장 'F03 계약을 따른다'가 맡는다(사용자 결정)",
+    "traceability: 재발급 성공 뒤 장바구니 요청을 한 번 다시 보내는 것에 F06 요구가 없는 것: 구현 저장소 몫. 로그인 필요 응답을 받은 요청은 서버가 처리하지 않아(F03-FR-009) 서버 동작이 웹의 재전송 여부에 달려 있지 않다. features/index.md 기능 경계가 이 결정을 그 요청을 맡은 기능, 곧 F06에 두고 있다",
+    "traceability: 재발급이 겹쳐 거부됐거나 응답을 받지 못했거나 INTERNAL_ERROR를 받아, 성공도 '로그인이 끝남'도 아닌 경우의 담기 화면: 구현 저장소 몫. 로그인 상태는 F03-FR-009·015가 정하고, 담기는 처리되지 않아 서버 동작이 웹의 표시에 달려 있지 않다. 이 경로는 F06-v1부터 있었고 이번 변경으로 바뀌지 않았다",
+    "traceability: openapi.yaml 장바구니 경로와 스키마: F06-v1 이후 바뀌지 않았고 contract.md의 엔드포인트, 상태값, 오류, 입력 제약과 모두 맞는다",
+    "traceability: 장바구니 경로에 LOGIN_UNAVAILABLE이 없는 것: 그 코드는 F03의 로그인·재발급·로그아웃 경로에서만 온다(F03-FR-018)",
+    "traceability: glossary.md의 F06-v1 이후 변경: 다른 기능의 머지에서 왔고 장바구니 용어(133~148줄)는 바뀌지 않았다",
+    "traceability: features/index.md 기능 표가 F06-v1로 남은 것: Freeze 단계에서 바꿀 기록이라 계약 검사 관점 밖이다",
+    "traceability: 구현 설계: 검사 범위 밖이다",
+    "clarity: UNAUTHORIZED 줄 변경('재발급이 성공 응답을 받으면'): F03 contract.md 29줄과 같은 표현이고, 웹이 가를 수 있는 조건이라 어긋남이 없다",
+    "clarity: 재발급이 로그인 일시 불가 응답(503)을 받는 경우: 사용자 결정대로 'F03 계약을 따른다'가 F03 계약 LOGIN_UNAVAILABLE 줄과 F03-FR-018로 넘긴다. 끝내 성공하면 F06 줄대로 한 번 다시 보내고, 다 실패하면 처리되지 않은 채 로그인이 이어지며, 다시 보낸 재발급이 거부되면 F06 줄의 거부 갈래로 이어진다. 어느 갈래도 F06 줄과 부딪히지 않는다",
+    "clarity: 재발급이 다른 탭과 겹쳐 거부됐거나(F03-FR-009가 '로그인이 끝남'에서 뺌) 서버 오류·응답 없음(F03-FR-015)인데 로그인이 이어질 때 처음 장바구니 요청을 다시 보낼지와 무엇을 보일지: 구현 저장소 몫. 로그인 필요 응답을 받은 요청은 서버가 처리하지 않아(F03-FR-009) 서버 동작이 웹의 결정에 달려 있지 않고, 겹친 재발급을 다루는 방법은 F03-FR-007·Clarifications가 웹에 맡겼다",
+    "clarity: F06-SCN-011·020 변경: 계약 CART_QUANTITY_OUT_OF_RANGE 줄의 관련 시나리오에 있고, domain/cart.md 순서표(수량 변경 1번, 담기 5번)와 glossary '수량이 범위 밖'의 뜻과 같다",
+    "clarity: 의존 F03-v1→F03-v2: 장바구니 기능 spec·시나리오·계약이 F03 요구 번호를 직접 인용하지 않아 낡은 인용이 없다",
+    "clarity: 오류마다 웹이 할 일: 계약 오류 표 8줄 모두 채워져 있고, openapi 장바구니 경로의 상태 코드(조회 401·500, 담기 400·401·409·500, 수량 변경 400·401·404·500, 삭제 400·401·500)가 계약과 맞는다. FORBIDDEN은 역할 제한이 없어 오지 않고, LOGIN_UNAVAILABLE은 F03-FR-018상 로그인·재발급·로그아웃에만 온다",
+    "clarity: openapi 장바구니 경로와 스키마는 F06-v1 이후 바뀌지 않았고, 필드 설명의 이름(넣는 수량, 바꿀 수량, 장바구니 수량, 장바구니 상품 수, 줄 금액, 대표 사진 주소, 재고 수량, 살 수 있는지)이 glossary와 같다",
+    "clarity: CART_ITEM_NOT_FOUND('찾을 수 없다는 응답')가 glossary에 없는 것: glossary는 다른 기능의 *_NOT_FOUND와 REFRESH_TOKEN_REJECTED도 올리지 않으며, 이름이 비슷한 다른 코드가 없어 헷갈릴 곳이 없다",
+    "clarity: '한 번 다시 보낸다' 뒤 다시 로그인 필요 응답을 받는 경우: 지난 검사에서 '반복 아님'으로 처리했고 이번 변경으로 근거가 바뀌지 않았다",
+    "clarity: features/index.md의 F06 버전 칸이 F06-v1인 것: Freeze 단계가 고칠 곳이라 계약 검사 대상이 아니다",
+    "clarity: Spec Review에서 반려된 '주문할 수 있는지' 용어 발견(C1): 계약 관점 밖이고 근거가 바뀌지 않았다",
+    "clarity: 구현 설계: 검사 범위 밖이다",
+    "concurrency: SCN-011·020의 '수량이 범위 밖이라는 거부': domain/cart.md 수량 변경 1번·담기 5번과 계약 '겹치는 요청'의 '그 차례의 장바구니로 따진다'로 정해지고, 오류표 CART_QUANTITY_OUT_OF_RANGE 줄이 두 시나리오를 걸며 웹이 할 일(다시 조회해 지금 수량)도 정해져 있다",
+    "concurrency: UNAUTHORIZED 줄의 '재발급이 성공 응답을 받으면': F03 계약 상태값 줄과 같은 표현이고, 로그인 필요 응답을 받은 요청은 처리되지 않아(F03-FR-009) 한 번 다시 보내도 두 번 반영되지 않는다. 다시 보낸 요청의 무응답·겹침은 결과로 정한 '처리됐는지 모르는 담기·수량 변경·삭제'와 '겹치는 요청' 줄이 덮는다",
+    "concurrency: 재발급이 서버에서는 처리됐는데 응답을 못 받은 경우: 장바구니 요청을 다시 보내지 않고, 뒤에 거부되어 로그인이 끝나면 F06-FR-010대로 다시 담으므로 두 번 더해질 길이 없다",
+    "concurrency: 재발급이 로그인 일시 불가 응답(503)을 받는 경우: 사용자 결정대로 F03-FR-018에 맡긴다. '다 실패하면 하려던 것은 처리되지 않는다', '다시 하면 재발급부터 보낸다'로 처음 담기와 다시 누른 담기가 둘 다 처리될 길이 없고, 다시 올릴 근거가 바뀌지 않았다",
+    "concurrency: 여러 탭이 겹쳐 재발급하다 이 탭의 재발급이 겹쳐서 거부됐을 때 장바구니 요청을 다시 보낼지: 구현 저장소 몫. 앞 요청이 처리되지 않아 서버 결과가 웹의 선택에 달려 있지 않다(review-1 동시성 처리와 같음)",
+    "concurrency: 재발급 성공 응답이 다른 회원의 것인 경우: UNAUTHORIZED 줄 첫 문장이 F03 계약 '같은 회원인지'와 F03-FR-011을 끌어온다(review-1 접근권한 처리 유지)",
+    "concurrency: 한 탭에서 담기·삭제를 잇달아 보내 응답 순서가 뒤바뀌고 헤더 숫자가 낡는 것: 구현 저장소 몫. 웹이 자기 요청을 차례로 보내거나 다음 조회로 맞추면 되고 서버 동작이 달려 있지 않다",
+    "concurrency: 멱등: 담기는 멱등이 아니고 두 번 더해지는 것을 Edge Cases가 받아들였다(사용자 결정). 수량 변경은 값을 정하고 삭제는 없는 번호도 지운 것과 같게 봐서 '처리됐는지 모르는 수량 변경·삭제' 줄이 덮는다. SCN-020·021은 멱등 키에 기대지 않는다",
+    "concurrency: INTERNAL_ERROR를 받은 수량 변경·삭제 뒤 웹 화면: 구현 저장소 몫. 서버 결과가 이 결정에 달려 있지 않다",
+    "concurrency: openapi 장바구니 경로·스키마는 F06-v1 뒤로 바뀌지 않았다. 401은 모든 장바구니 경로에 있고, LOGIN_UNAVAILABLE(503)은 로그인·재발급·로그아웃에만 오므로 장바구니 경로에 없는 것이 맞다",
+    "concurrency: 구현 설계: 검사 범위 밖"
+  ],
+  "closed_at": "2026-12-03T16:13:59.681257+09:00",
   "coverage": [],
   "fingerprint": {
-    "spec.md": "b90a63055cd3",
-    "scenarios.md": "638b317c3c29",
-    "contract.md": "1386f1c7d450",
-    "/glossary.md": "0b80ab1143a5",
+    "spec.md": "2ea5a69e7501",
+    "scenarios.md": "90238d248f01",
+    "contract.md": "fae41d04d4df",
+    "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "e24973a9976b",
-    "/domain/order.md": "9b108b35b9c9",
+    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
-    "/domain/product.md": "a4bcb315f046",
+    "/domain/product.md": "abb4f510b64a",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/api/openapi.yaml": "b33865d1cec7"
+    "/domain/stock.md": "165f69a2f25b",
+    "/api/openapi.yaml": "f1409d22aff3"
   },
   "previous_rounds": [
     {
@@ -451,18 +386,130 @@
           }
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "M1",
+          "category": "지킬 수 없는 보장",
+          "severity": "MEDIUM",
+          "location": "scenarios.md#F06-SCN-021",
+          "summary": "응답 없는 담기를 많아야 한 번 더한다는 불변 시나리오를 서버도 웹도 지킬 수 없다",
+          "scenario": "웹 밖의 층이 같은 POST를 다시 보내면 서버는 새 담기로 처리해 4개가 된다",
+          "evidence": "SCN-021 '많아야 한 번 더한 값'. 계약에 한 번만 반영할 수단이 없다",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "SCN-021을 '웹이 다시 보내지 않고 장바구니를 다시 조회해 보인다'로 줄이고 다른 층의 재전송은 Edge Cases의 받아들인 결과에 넣는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM",
+              "inspector_id": "Q1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "규칙 반복",
+          "severity": "MEDIUM",
+          "location": "contract.md#요청 규칙, spec.md#Edge Cases",
+          "summary": "겹치는 요청 규칙과 응답·삭제 문장이 spec과 계약·openapi에 되풀이됐다",
+          "scenario": "계약만 고치면 spec Edge Cases가 옛 규칙으로 남는다",
+          "evidence": "Edge Cases 첫 줄 / 계약 '겹치는 요청'",
+          "same_kind": [
+            "계약 '응답에는 장바구니 상품 수가 실린다'",
+            "openapi GET /cart 200 설명",
+            "openapi DELETE 설명"
+          ],
+          "recommendation_kind": "remove",
+          "recommendation": "계약·openapi는 spec을 가리키고 새로 더하는 뜻만 남긴다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM",
+              "inspector_id": "R1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L1",
+          "category": "웹이 할 일 불명확",
+          "severity": "LOW",
+          "location": "contract.md#오류 UNAUTHORIZED",
+          "summary": "401 행의 '로그인하게 되는 담기'가 어떤 경우인지 풀려 있지 않다",
+          "scenario": "재발급이 거부된 담기를 구현마다 다르게 처리한다",
+          "evidence": "UNAUTHORIZED 행 / F03 계약",
+          "same_kind": [
+            "조회·수량 변경·삭제의 재발급 거부 뒤"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'재발급이 거부돼 로그인이 끝난 담기'로 풀고 나머지는 F03 계약을 따른다고 가리킨다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW",
+              "inspector_id": "C1"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L2",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "location": "glossary.md 수량이 범위 밖",
+          "summary": "용어집의 수량이 범위 밖에 바꿀 수량이 빠졌다",
+          "scenario": "수량 변경의 범위 밖을 INVALID_REQUEST로 처리한다",
+          "evidence": "glossary vs contract 오류 행",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "세 경우로 맞춘다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW",
+              "inspector_id": "C2"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
   "edited_after_review": {
     "files": [
-      "/api/openapi.yaml",
-      "/domain/payment.md",
-      "/glossary.md",
-      "contract.md",
-      "scenarios.md",
-      "spec.md"
+      "contract.md"
     ],
-    "reason": "main에 머지된 F01-v3를 받아 의존 줄을 F01-v3로 바꿈. 참조하는 F01-FR-019·020은 v3에서 그대로라 내용 변경 없음",
-    "at": "2026-12-02T21:51:28.845055+09:00"
-  }
+    "reason": "검사관 권고를 그대로 반영: 반영 지연 줄이 결제 완료로 빠지는 때를 F01 계약의 장바구니 반영 지연으로 가리키고 '받아들여진 응답'을 '성공 응답'으로 바꿈(CT1), UNAUTHORIZED 줄 '호출'을 용어집 이름 '요청'으로(K1). 새로 정한 내용 없음",
+    "at": "2026-12-03T16:13:59.680738+09:00"
+  },
+  "round": 2,
+  "resolved": [
+    "M1",
+    "M2",
+    "L1",
+    "L2",
+    "R1",
+    "C2"
+  ],
+  "generated_at": "2026-12-03T16:13:32.908867+09:00"
 }
