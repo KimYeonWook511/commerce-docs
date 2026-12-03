@@ -1,20 +1,50 @@
 {
-  "generated_at": "2026-12-04T03:53:37.121653+09:00",
-  "closed_at": "2026-12-04T03:53:37.180062+09:00",
-  "round": 3,
+  "generated_at": "2026-12-04T05:00:45.124595+09:00",
+  "closed_at": "2026-12-04T05:07:35.529738+09:00",
+  "round": 4,
   "inspectors": [
-    "clarity"
+    "clarity",
+    "domain"
   ],
   "findings": [
     {
-      "id": "N6",
-      "category": "모호한 표현",
+      "id": "N11",
+      "category": "결정 반영",
       "severity": "LOW",
-      "location": "features/F03-member/spec.md#Edge Cases",
-      "summary": "'정해 확인한다'는 누가 무엇을 확인하는지 없고 Clarifications의 '정한다'와 말이 다르다",
-      "scenario": "서버 담당이 오차의 폭을 정하기만 하면 되는지 시험 결과를 어디 남겨야 하는지 몰라 저장소마다 다르게 처리한다",
+      "location": "features/F03-member/spec.md#Clarifications Session 2026-12-04",
+      "summary": "서버가 로그인마다 두는 것에서 사용자 결정의 '바꾼 시각'이 빠졌고, '만 둔다'가 domain 전이의 10초 갈래와 글자대로는 부딪힌다",
+      "scenario": "서버 구현자가 Clarifications를 근거로 로그인마다 지금 refresh token과 바로 직전 refresh token 두 값만 저장하도록 구현 spec을 쓴다 → 바로 직전 refresh token이 4초 만에 닿았는지 12초 만에 닿았는지 가를 시각이 없어, F03-SCN-012(10초 안이면 거부만 한다)나 F03-SCN-058(10초가 지나면 로그인이 끝난다) 가운데 하나가 깨진다",
+      "evidence": "spec.md Clarifications 2026-12-04 'A: 10초 안이어도 그 로그인을 끝낸다. 서버는 로그인마다 지금 refresh token과 바로 직전 refresh token만 둔다'. domain/member.md 전이 웹 줄은 '바로 직전 refresh token을 바꾼 재발급이 받아들여진 때부터 … 10초가 지났다'를 판정한다",
+      "same_kind": [],
+      "recommendation_kind": "add",
+      "recommendation": "Clarifications 2026-12-04 첫 답의 서버가 두는 것에 '바꾼 시각'을 더해 사용자 결정과 맞춘다. 지킬 문장은 domain 전이이므로 다른 곳에는 더하지 않는다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "domain",
+          "severity": "LOW"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "N12",
+      "category": "용어 불일치",
+      "severity": "LOW",
+      "location": "domain/member.md#불변식",
+      "summary": "새로 둔 식별 '지금 refresh token'의 정의를 불변식이 이름 없이 다시 풀어 써, 같은 개념이 두 문장으로 있다",
+      "scenario": "다음 버전에서 '지금 refresh token' 정의를 고친다. 예를 들어 F03-FR-014처럼 로그인이 생기지 않은 가입을 빼려고 식별만 고친다. 불변식의 '로그인이 생길 때 만든 것'은 그대로 남는다. 서버 구현자가 둘 중 어느 쪽을 재발급 가능 토큰의 정본으로 삼을지 갈린다",
+      "evidence": "domain/member.md 식별 '지금 refresh token: 그 로그인에서 마지막으로 받아들여진 가입·로그인·재발급이 만든 refresh token이다'. 불변식 '재발급을 받을 수 있는 refresh token은 한 로그인에 많아야 하나이고, 마지막으로 받아들여진 재발급이 만든 것이다. 재발급이 없었으면 로그인이 생길 때 만든 것이다'",
+      "same_kind": [],
       "recommendation_kind": "weaken",
-      "recommendation": "'정해 확인한다'를 Clarifications와 같은 '정한다'로 줄인다",
+      "recommendation": "식별에 이름을 둔 개념을 domain의 다른 줄에서 가리킬 때는 정의를 다시 풀지 않고 그 이름('지금 refresh token')으로 쓴다",
       "origin": "changed",
       "carried_disposition": null,
       "reported_by": [
@@ -30,10 +60,34 @@
   ],
   "not_applicable": {
     "clarity": [
-      "오차의 폭, 시각을 재는 곳, 서버 시계 보정은 구현 저장소 몫이다. 응답이 같은 거부라 웹 동작이 달라지지 않는다",
-      "F03-SCN-058의 대기 시간이 문서에 없는 것은 Clarifications의 결정으로 이전에 반려됐고 근거가 유효하다",
-      "남은 마커 없음",
-      "F03-SCN-058의 '응답을 받고 10초가 지난 뒤'는 '실제로 10초가 지나'보다 안전한 쪽이라 어긋나지 않는다"
+      "남은 마커: spec.md·scenarios.md·domain/member.md·glossary.md에 [NEEDS CLARIFICATION]·TODO·TBD 없음(spec.md 13행 작성 규칙의 서식 설명만)",
+      "측정 기준 없는 요구: 바뀐 F03-FR-007('domain 전이에 맞으면'), F03-SCN-059('바뀐 지 10초 안이어도'), domain 전이 웹 줄은 전이·10초·만료(7일)·같은 거부 응답으로 판정된다. Edge Cases의 '드물어'·'1초 안팎'은 받아들인 근거이지 요구가 아니다",
+      "'바로 직전보다 앞의 것'(Edge Cases 첫 줄, Clarifications 2026-12-04)은 domain 식별 '바로 직전 refresh token'과 전이의 '재발급으로 바뀌기 전의 … 바로 직전 refresh token이 아니다'를 합친 말로 뜻이 하나다",
+      "Edge Cases 근거의 'refresh token은 서버가 발급한 때부터 7일'과 domain 식별 '만든 가입·로그인·재발급이 받아들여진 때부터 7일'은 모두 서버가 처리한 때를 가리켜 어긋나지 않는다",
+      "Edge Cases 첫 줄 넷째 문장('같은 refresh token으로 보낸 재발급이 늦게 닿아 전이대로 끝났다')은 새 갈래까지 덮는다. 그래도 여섯째 문장은 사용자가 Edge Cases에 적기로 정한 것이라 다시 묻지 않는다",
+      "F03-SCN-012·013·058과 새 전이: F03-SCN-012는 재발급이 한 번뿐이라 '앞의 refresh token'이 바로 직전 refresh token이다. F03-SCN-013은 같은 refresh token의 동시 재발급이다. F03-SCN-058은 바로 직전 여부와 상관없이 10초가 지나 끝난다. 모두 그대로 맞는다",
+      "식별 '재발급이 겹친다'와 F03-FR-009: 바로 직전보다 앞의 refresh token으로 늦게 닿아 로그인을 끝낸 재발급도 겹친 재발급이라 웹은 거부를 끝남으로 보지 않는다. 다음 재발급의 거부로 끝남을 알게 되어 어긋남이 아니다",
+      "glossary의 refresh token·재발급 정의는 domain과 어긋나지 않는다. '지금'·'바로 직전'·만료는 F03 용어라 domain 식별에 둔다",
+      "머리말 태그 F03-v5는 이번 버전과 맞는다",
+      "쿠키 수명(Max-Age) 7일: 어느 요구도 정하지 않고 서버만 정하며, 길어져도 결과는 '다시 보내지 않은 때'와 같아 웹 동작이 달려 있지 않다. 구현 저장소 몫",
+      "서버가 바로 직전보다 앞의 refresh token이 어느 로그인의 것인지 가르는 방법: 응답이 같은 거부라 웹 동작이 이것에 달려 있지 않다. 구현 저장소 몫",
+      "웹이 재발급을 한 번에 하나만 보낼지와 그 방법: 사용자 결정으로 요구가 아니다. 구현 저장소 몫",
+      "N3(여러 탭 시나리오의 관찰 지점, 반려됨): 반려 근거('시험에서 저절로 생기지 않고 가르는 방법은 구현 저장소의 시험 몫')를 뒤집을 사실이 이번 변경에 없어 다시 올리지 않는다",
+      "계약, step·AC는 이번 범위 밖이다"
+    ],
+    "domain": [
+      "전이 닫힘: 바뀌기 전 refresh token은 만료됨 / 바로 직전보다 앞의 것 / 바로 직전 것(10초 안, 10초 지남)으로 빠짐없이 나뉘고 갈래마다 결과가 하나다. 재발급이 없던 로그인에는 바뀌기 전 refresh token이 없다",
+      "식별: '지금 refresh token'·'바로 직전 refresh token'이 domain 식별에 정의됐고, 전이 칸의 '바로 직전 refresh token을 바꾼 재발급'은 '지금 refresh token을 만든 재발급'과 같은 것을 가리킨다. scenarios.md 머리말의 '지금 refresh token'도 이제 정의된 이름이다",
+      "refresh token 만료(만든 때부터 7일)와 '유효 → 끝남 시간'(마지막 재발급부터 7일)은 지금 refresh token에서 같은 시각이라 어긋나지 않는다. 만료 조건은 재발급에만 걸리고 로그아웃(F03-FR-010)은 바뀌기 전 refresh token이면 그대로 끝낸다",
+      "F03-SCN-012·013·014·057·058·059는 새 전이와 맞다. F03-SCN-013에서 성공 응답을 받은 뒤 다음 재발급을 보내는 사이 늦은 요청이 닿아 로그인이 끝나는 것은 Edge Cases 첫 줄로 빠진다",
+      "식별 '재발급이 겹친다': 바로 직전보다 앞의 것이 되어 로그인을 끝낸 겹친 재발급도 F03-FR-009의 '겹쳐 거부된 것'으로 빠지고, 다음 재발급의 거부로 웹이 끝남을 알게 된다. Edge Cases 첫 줄이 '끝난 것으로 보이지 않는다' 요구에서 이 경우를 뺀다",
+      "Edge Cases 첫 줄의 새 문장(재발급이 두 번 받아들여진 사이)은 넷째 문장('같은 refresh token으로 보낸 재발급이 늦게 닿아 domain 전이대로')에 이미 들어 있는 경우를 따로 적은 것이라 세 번 이상 받아들여진 경우도 빠진다. 서로 어긋나지 않는다. 중복 정리는 이 관점 밖이다",
+      "N3(여러 탭 시나리오의 관찰 지점, 반려됨): 반려 근거('시험에서 저절로 생기지 않고 가르는 방법은 구현 저장소의 시험 몫, F03-SCN-014의 기대 결과는 하나로 읽힌다')를 뒤집을 사실이 없어 다시 올리지 않는다",
+      "쿠키 Max-Age: 어느 요구도 7일로 정하지 않지만 refresh token은 스크립트가 읽을 수 없는 쿠키라 웹 동작이 이것에 달려 있지 않다. 구현 저장소 몫. 길게 정해져도 만료된 refresh token의 재발급은 Edge Cases가 F03-SCN-058·059에서 조건으로 빼므로 시나리오 판정은 갈리지 않는다",
+      "서버가 지금·바로 직전 refresh token만 두면서 더 앞의 refresh token이 어느 로그인의 것이고 만료됐는지 가르는 방법: 응답이 같은 거부라 웹 동작이 이것에 달려 있지 않다. 구현 저장소 몫",
+      "웹이 재발급을 한 번에 하나만 보낼지와 그 방법: 사용자 결정으로 요구가 아니다. 구현 저장소 몫",
+      "Clarifications 2026-12-03의 '10초 안이면 거부만 한다'는 날짜가 박힌 기록이고 2026-12-04가 바뀐 것을 남긴다(AC7 반려 근거 유효)",
+      "계약, step·AC는 이번 범위 밖이다"
     ]
   },
   "coverage": [
@@ -312,16 +366,16 @@
     }
   ],
   "fingerprint": {
-    "spec.md": "51e761c5fc05",
-    "scenarios.md": "5d65fa0d6700",
-    "/glossary.md": "eb688a98443e",
+    "spec.md": "e8369d710b65",
+    "scenarios.md": "b46120c4eb8d",
+    "/glossary.md": "e43231bae34b",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/refund.md": "088ef877ec64",
     "/domain/stock.md": "d781c7a257f7"
   },
   "previous_rounds": [
@@ -2281,17 +2335,1677 @@
           }
         }
       ]
+    },
+    {
+      "generated_at": "2026-12-04T03:53:37.121653+09:00",
+      "closed_at": "2026-12-04T03:53:37.180062+09:00",
+      "round": 3,
+      "inspectors": [
+        "clarity"
+      ],
+      "findings": [
+        {
+          "id": "N6",
+          "category": "모호한 표현",
+          "severity": "LOW",
+          "location": "features/F03-member/spec.md#Edge Cases",
+          "summary": "'정해 확인한다'는 누가 무엇을 확인하는지 없고 Clarifications의 '정한다'와 말이 다르다",
+          "scenario": "서버 담당이 오차의 폭을 정하기만 하면 되는지 시험 결과를 어디 남겨야 하는지 몰라 저장소마다 다르게 처리한다",
+          "recommendation_kind": "weaken",
+          "recommendation": "'정해 확인한다'를 Clarifications와 같은 '정한다'로 줄인다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ],
+      "not_applicable": {
+        "clarity": [
+          "오차의 폭, 시각을 재는 곳, 서버 시계 보정은 구현 저장소 몫이다. 응답이 같은 거부라 웹 동작이 달라지지 않는다",
+          "F03-SCN-058의 대기 시간이 문서에 없는 것은 Clarifications의 결정으로 이전에 반려됐고 근거가 유효하다",
+          "남은 마커 없음",
+          "F03-SCN-058의 '응답을 받고 10초가 지난 뒤'는 '실제로 10초가 지나'보다 안전한 쪽이라 어긋나지 않는다"
+        ]
+      },
+      "coverage": [
+        {
+          "key": "F03-FR-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-002",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004",
+            "F03-SCN-006"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-003",
+          "scenarios": [
+            "F03-SCN-005",
+            "F03-SCN-048"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-004",
+          "scenarios": [
+            "F03-SCN-006",
+            "F03-SCN-007",
+            "F03-SCN-048",
+            "F03-SCN-056"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-005",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-008",
+            "F03-SCN-009",
+            "F03-SCN-042"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-007",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-041",
+            "F03-SCN-044",
+            "F03-SCN-053",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-008",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-016",
+            "F03-SCN-017"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-009",
+          "scenarios": [
+            "F03-SCN-014",
+            "F03-SCN-017",
+            "F03-SCN-018",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-021",
+            "F03-SCN-044",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-010",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-025",
+            "F03-SCN-027",
+            "F03-SCN-041",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-011",
+          "scenarios": [
+            "F03-SCN-028",
+            "F03-SCN-029",
+            "F03-SCN-030",
+            "F03-SCN-031",
+            "F03-SCN-046",
+            "F03-SCN-047"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-012",
+          "scenarios": [
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-013",
+          "scenarios": [
+            "F03-SCN-035",
+            "F03-SCN-036",
+            "F03-SCN-046"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-014",
+          "scenarios": [
+            "F03-SCN-037",
+            "F03-SCN-038",
+            "F03-SCN-043",
+            "F03-SCN-049"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-015",
+          "scenarios": [
+            "F03-SCN-039",
+            "F03-SCN-044",
+            "F03-SCN-051",
+            "F03-SCN-054"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-016",
+          "scenarios": [
+            "F03-SCN-009",
+            "F03-SCN-040",
+            "F03-SCN-041"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-017",
+          "scenarios": [
+            "F03-SCN-045"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-018",
+          "scenarios": [
+            "F03-SCN-044",
+            "F03-SCN-049",
+            "F03-SCN-050",
+            "F03-SCN-051",
+            "F03-SCN-052",
+            "F03-SCN-053"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-022"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-002",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011",
+            "F03-SCN-025"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-003",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-016",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-039",
+            "F03-SCN-051",
+            "F03-SCN-053",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-004",
+          "scenarios": [
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-005",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002",
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        }
+      ],
+      "fingerprint": {
+        "spec.md": "51e761c5fc05",
+        "scenarios.md": "5d65fa0d6700",
+        "/glossary.md": "eb688a98443e",
+        "/domain/README.md": "5c98a7767b39",
+        "/domain/cart.md": "5651c3e8f4cd",
+        "/domain/member.md": "c2e090b36cbe",
+        "/domain/order.md": "d970b3d09a83",
+        "/domain/payment.md": "b120a553b02e",
+        "/domain/product.md": "abb4f510b64a",
+        "/domain/refund.md": "4f013f7cf1a7",
+        "/domain/stock.md": "d781c7a257f7"
+      },
+      "edited_after_review": {
+        "files": [
+          "spec.md"
+        ],
+        "reason": "3회차 N6: '정해 확인한다'를 Clarifications와 같은 '정한다'로 줄였다. 말만 맞춘 것이라 다시 검사하지 않았다(사용자가 이번 작업은 추천대로 진행하라고 함)",
+        "at": "2026-12-04T03:53:37.179909+09:00"
+      },
+      "resolved": [
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "generated_at": "2026-12-04T04:50:24.680317+09:00",
+      "closed_at": null,
+      "round": 1,
+      "inspectors": [
+        "traceability",
+        "concurrency",
+        "rules",
+        "domain",
+        "clarity",
+        "access"
+      ],
+      "findings": [
+        {
+          "id": "N1",
+          "category": "전이 조건 누락",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#전이 (유효 → 끝남, 웹), domain/member.md#식별 refresh token",
+          "summary": "만료된 refresh token으로 온 재발급은 거부만 하고 로그인을 끝내지 않는다는 결정이 Edge Cases·Clarifications에만 있고, 정본 전이 줄은 이 경우에도 로그인이 끝난다고 읽히며 refresh token 자체의 만료가 domain에 정의돼 있지 않다",
+          "scenario": "공격자가 R0을 빼앗아 먼저 재발급해 R1을 받음 → 회원 쿠키 R0이 토큰 만료 뒤 1초 안의 틈에 남아 있을 때 회원이 사이트를 열어 R0으로 재발급 → domain 전이로 쓴 서버 AC는 '로그인이 끝난다'를 기대하고, Edge Cases대로 만든 서버는 끝내지 않아 같은 저장소 안에서 시험과 구현이 갈린다",
+          "evidence": "domain/member.md 전이 '그 로그인에서 재발급으로 바뀌기 전의 refresh token으로 재발급했고, 그 refresh token이 바로 직전 refresh token이 아니거나 … 10초가 지났다' — 만료 조건 없음. spec.md Edge Cases '그 refresh token이 만료된 뒤에 닿은 때', Clarifications 2026-12-04 '만료로 거부만 하고 로그인을 끝내지 않는다'. domain 식별 refresh token에 발급 기준 만료 없음",
+          "same_kind": [
+            "만료된 바뀌기 전 refresh token으로 온 로그아웃: F03-FR-010은 끝낸다고 하나 재발급과 같이 만료를 먼저 거르는 구현은 끝내지 않고 성공을 준다. 어느 쪽인지 정해지지 않았다"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "domain 식별의 refresh token에 '발급한 때부터 7일이 지나면 만료된다'를 두고, 전이 줄 조건에 '만료되지 않은'을 넣고 '만료된 refresh token으로 보낸 재발급은 어느 로그인도 바꾸지 않는다'를 한 곳에 적어 Edge Cases가 그곳을 가리키게 한다. 서버가 지키고 시각을 조정한 API 시험으로 확인한다. 로그아웃도 같게 할지는 사용자에게 묻는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N2",
+          "category": "요구 칸 누락",
+          "severity": "LOW",
+          "location": "features/F03-member/scenarios.md#F03-SCN-059",
+          "summary": "F03-SCN-059는 다른 로그인이 그대로 재발급되는지 확인하는데 요구 칸에 F03-FR-005가 없다",
+          "scenario": "F03-FR-005를 고치며 걸린 시나리오를 요구 칸으로 찾으면 F03-SCN-059가 빠져, 다른 로그인에 영향이 없는지 다시 확인하지 않는다",
+          "evidence": "F03-SCN-059 '그 회원의 다른 로그인은 그대로 재발급된다', 요구 칸 'F03-FR-007'만. 같은 문장을 가진 F03-SCN-058은 'F03-FR-007, F03-FR-005'",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "다른 로그인이 그대로라는 것을 확인하는 시나리오는 요구 칸에 F03-FR-005를 함께 적는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N3",
+          "category": "관찰 지점",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/scenarios.md F03-SCN-014, F03-SCN-053",
+          "summary": "여러 탭의 로그인이 이어진다는 시나리오의 관찰 지점이 화면뿐이라, 이번에 받아들인 '재발급이 두 번 받아들여진 사이 늦게 닿아 끝난 경우'와 버그를 가를 수 없다",
+          "scenario": "웹이 재발급을 하나씩 묶지 않은 채 F03-SCN-053을 확인한다. 세 탭이 로그인 일시 불가 응답 뒤 다시 보내는데 탭 A의 R0가 성공해 R1이 되고, 탭 B가 R1로 다시 보내 성공해 R2가 되고, 탭 C가 앞서 보낸 R0가 늦게 닿아 로그인이 끝나 모든 탭이 로그아웃된다 → 화면만 보는 검사자는 Edge Cases가 받아들인 경우(버그 아님)를 웹 버그로 되돌리거나, 반대로 서버가 바로 직전 refresh token을 10초 안에 끝낸 진짜 버그를 받아들인 경우로 넘긴다",
+          "evidence": "spec.md 75행 '같은 기기에서 보낸 재발급이 늦게 닿는 사이 재발급이 두 번 받아들여져 … 그 로그인을 끝냈다 … 모든 요구·완료 기준·시나리오에서 이 경우는 뺀다'; scenarios.md F03-SCN-014·F03-SCN-053 관찰 지점 '화면'뿐(F03-SCN-057은 '화면, API 응답')",
+          "same_kind": [
+            "F03-SCN-053"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "같은 기기 여러 탭의 재발급 뒤 로그인이 이어진다고 확인하는 시나리오는 관찰 지점에 API 응답을 더한다. 검사자는 브라우저가 받은 재발급 응답의 순서와, 거부된 재발급에 실린 refresh token으로 Edge Cases의 경우인지 가른다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "rejected",
+            "reason": "이 경우는 요청 하나가 유난히 늦게 닿고 그 사이 재발급이 두 번 받아들여져야 생겨 시험에서 저절로 생기지 않는다. 생겼을 때 Edge Cases의 경우인지 가르는 방법은 구현 저장소의 시험 몫이고, 관찰 지점을 늘리지 않아도 F03-SCN-014의 기대 결과는 하나로 읽힌다"
+          }
+        },
+        {
+          "id": "N4",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "location": "features/F03-member/scenarios.md F03-SCN-059",
+          "summary": "'처음 refresh token'은 정의되지 않은 새 이름이고 로그인 때의 토큰, 첫 재발급에 실린 토큰, '처음 재발급하면'으로 갈려 읽힌다",
+          "scenario": "시험을 짜는 사람이 '두 번 받아들여진 뒤 처음 재발급하면'으로 읽어 지금 refresh token을 보내고 거부를 기대한다 → F03-SCN-012의 '새 refresh token으로는 그 뒤에도 재발급된다'와 부딪힌다",
+          "evidence": "scenarios.md F03-SCN-059 '재발급이 두 번 받아들여진 뒤 처음 refresh token으로 재발급하면' / 같은 토큰을 F03-FR-007·domain은 '재발급으로 바뀌기 전의 refresh token', spec.md 75행은 '바로 직전보다 앞의 것'으로 부름",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "domain의 '바로 직전 refresh token'을 기준으로 '두 재발급 가운데 앞의 재발급에 실렸던 refresh token'처럼 쓰고 새 이름은 만들지 않는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N5",
+          "category": "정본 재서술 불일치",
+          "severity": "LOW",
+          "location": "features/F03-member/spec.md#Edge Cases",
+          "summary": "'이렇게 이어지는 것은 이 기기의 재발급이 10초 안에만 닿았거나'가 바로 직전 refresh token 규칙을 빠뜨려 domain 전이·F03-SCN-059와 다른 답을 준다",
+          "scenario": "빼앗은 쪽이 R0→R1→R2로 두 번 재발급한 뒤 회원 기기가 10초 안에 R0으로 재발급하면 → domain 전이와 F03-SCN-059로는 로그인이 끝나는데 Edge Cases 문장으로는 빼앗은 쪽이 이어 간다고 읽힌다",
+          "evidence": "spec.md Edge Cases '다른 기기가 같은 refresh token으로 먼저 재발급을 받으면' 줄 '10초 안에만 닿았거나' ↔ domain/member.md 전이 '바로 직전 refresh token이 아니거나'",
+          "same_kind": [
+            "이전 AF1(정본 대신 끝나는 조건을 늘어놓다 domain과 다른 답, fixed)"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "이 줄은 이어지는 조건을 다시 늘어놓지 않고 'domain 전이로 끝나지 않는 경우'로 가리키며 받아들이는 근거만 남긴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ],
+      "not_applicable": {
+        "traceability": [
+          "모든 요구(F03-FR-001~018)와 완료 기준(F03-SC-001~006)에 시나리오가 있다. 어떤 요구에도 걸리지 않는 시나리오는 없다",
+          "재발급이 두 번 받아들여져 회원 자신의 로그인이 끝나는 틈은 Edge Cases가 F03-FR-007·F03-SC-003·F03-SCN-013·014·053 등에서 빼고, 웹이 막으라는 요구·시나리오가 없다. 막을지와 방법은 구현 저장소 몫이다",
+          "F03-SCN-012는 바로 직전 refresh token이 10초 안에 온 경우라 새 전이와 어긋나지 않는다",
+          "계약은 이번 범위 밖이다. REFRESH_TOKEN_REJECTED 줄의 시나리오 목록에 F03-SCN-059가 없는지는 계약 검사에서 본다",
+          "서버가 로그인마다 지금·바로 직전 refresh token과 바꾼 시각을 어떻게 두는지는 서버 구현 저장소 몫이다. 관찰되는 결과는 F03-SCN-059가 확인한다"
+        ],
+        "concurrency": [
+          "늦게 닿은 바로 직전 refresh token과 새 refresh token의 재발급이 10초 안에 함께 닿을 때 어느 것을 먼저 처리하느냐에 따라 거부만 되거나 로그인이 끝난다. 두 경우 모두 응답은 같은 거부이고 웹 동작은 이 순서에 달려 있지 않으며, 같은 기기면 Edge Cases가 덮는다. 구현 저장소 몫",
+          "서버가 지금 refresh token과 바로 직전 refresh token만 두면서 바로 직전보다 앞의 refresh token이 어느 로그인의 것인지 가려내는 방법(F03-FR-010의 로그아웃도 같다). 다른 플랫폼이 이 방법에 기대지 않는다. 구현 저장소 몫",
+          "웹이 재발급을 한 번에 하나만 보내 막을지와 그 방법. 사용자 결정으로 요구가 아니다. 구현 저장소 몫",
+          "Clarifications 2026-12-01 '겹치면 모든 탭의 로그인이 이어진다'가 새 예외와 부딪쳐 보이는 것. 이전 반려(AC7)의 근거가 그대로 유효하다: Clarifications는 질문과 답의 기록이고, 지킬 문장은 F03-FR-007이며 거기에 Edge Cases 예외가 걸린다",
+          "F03-SCN-012, F03-SCN-013, F03-SCN-014, F03-SCN-058, F03-SCN-059와 domain 불변식, `재발급이 겹친다` 정의를 새 전이와 맞춰 봤고 C1 밖의 어긋남은 없다"
+        ],
+        "rules": [
+          "Clarifications 2026-12-04 첫째 줄의 '서버는 로그인마다 지금 refresh token과 바로 직전 refresh token만 둔다'는 서버 저장 방식이지만, 사용자 결정을 적어 둔 질문·답 기록이다. 지킬 문장인 domain 전이는 '지금 refresh token을 만든 재발급에 실렸던 것'처럼 요청 내용으로 정의돼 있어 관찰할 수 있다. Clarifications는 기록이라는 이전 반려 근거(AC7)도 아직 유효하다",
+          "쿠키 수명을 Max-Age로 줄지 Expires로 줄지는 서버 구현 저장소 몫이다. 쿠키가 더 오래 남아도 만료된 refresh token은 거부만 되고, 이는 '다시 보내지 않은' 경우와 결과가 같다. 그래서 웹의 동작이 이 결정에 달려 있지 않다",
+          "웹이 재발급을 한 번에 하나만 보낼지와 그 방법은 구현 저장소 몫이다. 요구로 두지 않았고(Clarifications 128행) Edge Cases에서 빠져 있다",
+          "F03-SCN-059는 API 응답으로 확인한다. 바로 직전보다 앞의 refresh token은 10초와 상관없이 로그인을 끝내므로, 시각 측정 오차가 결과를 바꾸지 않는다",
+          "관찰 지점이 로그·DB뿐인 시나리오는 없다. F03-SCN-030·031·051의 조회는 API로 확인한다",
+          "spec.md·scenarios.md에 락·캐시·트랜잭션 같은 플랫폼 내부 표현은 없다. 머리말 태그 F03-v5에도 관찰 가능성 문제는 없다"
+        ],
+        "domain": [
+          "웹이 재발급을 한 번에 하나만 보낼지와 방법: 구현 저장소 몫(웹). 요구로 두지 않았고 Edge Cases가 그 결과를 모든 '로그인이 이어진다' 요구에서 빼므로 서버 동작이 이것에 달려 있지 않다",
+          "서버가 로그인마다 지금·바로 직전 refresh token·바꾼 시각을 어떻게 두고, 바로 직전보다 앞의 refresh token이 어느 로그인의 것인지 가르는 방법: 구현 저장소 몫(서버). 응답이 같은 거부라 웹 동작이 달라지지 않고 F03-SCN-059가 API로 결과를 확인한다",
+          "전이 닫힘: 재발급 전의 로그인에는 바로 직전 refresh token도 바뀌기 전 refresh token도 없어 새 조건이 빈 경우가 없다. '바로 직전이 아니거나 10초가 지났다'는 바뀌기 전 refresh token을 빠짐없이 나눈다",
+          "F03-SCN-012·013: 한 번 재발급한 뒤의 앞 refresh token은 바로 직전 것이라 10초 안이면 거부만 되어 새 규칙과 맞는다",
+          "F03-SCN-014·053·057: 두 번 받아들여진 사이 늦게 닿은 경우는 Edge Cases 첫 줄이 빼 F03-FR-007·F03-SC-003과 함께 어긋나지 않는다",
+          "F03-SCN-058: 그 사이 먼저 받은 기기가 다시 재발급했으면 앞 refresh token이 바로 직전보다 앞의 것이 되어 어차피 끝나므로 결과가 같다",
+          "식별 '재발급이 겹친다': 새 경우의 늦은 재발급도 정의상 겹친 것이라 웹은 끝난 것으로 보지 않고, 다음 재발급(지금 refresh token)이 거부되면 끝난 것으로 본다. 로그인이 남는 길도 끝나는 길도 열려 있다",
+          "Edge Cases '다른 기기가 … 먼저 재발급을 받으면'의 '10초 안에만 닿았거나'는 이어지기 위한 필요조건으로 읽혀 바로 직전보다 앞의 refresh token이면 끝나는 새 전이와 어긋나지 않는다",
+          "review-1.json의 N6(명확성 검사관의 지적)은 이 관점 밖이다"
+        ],
+        "clarity": [
+          "남은 마커 없음: [NEEDS CLARIFICATION]은 spec.md 13행 작성 규칙에만 있다",
+          "웹이 재발급을 한 번에 하나만 보내 막을지와 방법은 웹 구현 저장소 몫이다. 요구로 두지 않았고 Edge Cases 75행이 F03-FR-007·F03-SC-003·F03-SCN-014·F03-SCN-057에서 이 경우를 빼 웹이 막지 않아도 어긋나지 않는다",
+          "Clarifications 127행 '지금 refresh token과 바로 직전 refresh token만 둔다'에 바꾼 시각이 빠졌지만, 서버가 무엇을 저장하는지는 서버 구현 저장소 몫이고 domain 전이의 10초에서 시각을 두는 것이 따라 나온다",
+          "쿠키 Max-Age 7일은 서버가 쿠키를 내려 줄 때 정하고 웹이 따로 정하지 않아 서버 구현 저장소 몫이다",
+          "F03-SCN-012·013·057은 재발급이 한 번만 받아들여진 상태라 앞의 refresh token이 바로 직전 refresh token이어서 10초 안이면 거부만 된다. 새 전이와 어긋나지 않는다",
+          "spec.md 80행 '10초 안에만 닿았거나'는 이어지는 경우의 필요조건을 늘어놓은 것이라, 새 규칙으로 10초 안에도 끝날 수 있게 된 것과 어긋나지 않는다",
+          "spec.md 75행 새 문장은 앞 문장('domain 전이대로 그 로그인이 끝났다')과 겹치지만, 사용자가 Edge Cases에 따로 적기로 정한 것이다",
+          "머리말 태그 F03-v5는 이번 버전과 맞는다"
+        ],
+        "access": [
+          "웹이 재발급을 한 번에 하나만 보낼지와 그 방법: 사용자 결정대로 요구가 아니며, 이를 요구하는 문장이 없고 F03-FR-007·F03-SC-003·F03-SCN-014·053·057의 '이어진다'에서 Edge Cases 첫 줄로 빠졌다. 구현 저장소(웹) 몫",
+          "서버가 바로 직전보다 앞의 refresh token이 어느 로그인의 것인지, 서버가 준 것인지 아는 방법(F03-FR-010·F03-FR-016·domain 전이): token에 로그인과 서명을 담는 등 서버만 정하면 되고 웹 동작이 기대지 않는다. 구현 저장소 몫",
+          "두 번 받아들여진 사이 늦게 닿은 재발급: '재발급이 겹친다' 정의(같은 기기, 같은 refresh token, 다른 재발급의 성공 응답이 쿠키를 바꾸기 전에 보냄)에 들어 웹은 F03-FR-009대로 끝났다고 보지 않고, 다음 재발급의 거부로 끝남을 안다. Edge Cases 첫 줄이 '끝난 것으로 보이지 않는다'에서 이 경우를 빼므로 어긋나지 않는다",
+          "무엇이 보이나: F03-SCN-059의 거부는 F03-SCN-012와 같은 응답이라 회원도 빼앗은 쪽도 로그인이 끝났는지 응답으로 알 수 없다. F03-FR-007 '로그인이 끝나는 재발급도 다른 거부와 같은 응답'과 맞는다",
+          "F03-SCN-012·013·058과 새 규칙: 각 시나리오에서 늦은 token이 바로 직전 refresh token이라 결과가 그대로다. F03-SCN-058은 10초가 지난 경우라 새 조건과 함께 끝남이다",
+          "Clarifications 2026-12-03 '10초 안이면 … 거부만 하고'가 새 규칙보다 넓게 읽히는 것: 이전 AC7 반려 근거('Clarifications는 그때 정한 질문과 답의 기록이고, 지킬 문장은 요구와 domain이다')를 그대로 따른다",
+          "F03-SCN-059의 '그 회원의 다른 로그인은 그대로 재발급된다'와 요구 칸(F03-FR-005 누락): 추적성 관점이라 적지 않는다"
+        ]
+      },
+      "coverage": [
+        {
+          "key": "F03-FR-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-002",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004",
+            "F03-SCN-006"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-003",
+          "scenarios": [
+            "F03-SCN-005",
+            "F03-SCN-048"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-004",
+          "scenarios": [
+            "F03-SCN-006",
+            "F03-SCN-007",
+            "F03-SCN-048",
+            "F03-SCN-056"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-005",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-008",
+            "F03-SCN-009",
+            "F03-SCN-042"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-007",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-041",
+            "F03-SCN-044",
+            "F03-SCN-053",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-008",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-016",
+            "F03-SCN-017"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-009",
+          "scenarios": [
+            "F03-SCN-014",
+            "F03-SCN-017",
+            "F03-SCN-018",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-021",
+            "F03-SCN-044",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-010",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-025",
+            "F03-SCN-027",
+            "F03-SCN-041",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-011",
+          "scenarios": [
+            "F03-SCN-028",
+            "F03-SCN-029",
+            "F03-SCN-030",
+            "F03-SCN-031",
+            "F03-SCN-046",
+            "F03-SCN-047"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-012",
+          "scenarios": [
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-013",
+          "scenarios": [
+            "F03-SCN-035",
+            "F03-SCN-036",
+            "F03-SCN-046"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-014",
+          "scenarios": [
+            "F03-SCN-037",
+            "F03-SCN-038",
+            "F03-SCN-043",
+            "F03-SCN-049"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-015",
+          "scenarios": [
+            "F03-SCN-039",
+            "F03-SCN-044",
+            "F03-SCN-051",
+            "F03-SCN-054"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-016",
+          "scenarios": [
+            "F03-SCN-009",
+            "F03-SCN-040",
+            "F03-SCN-041"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-017",
+          "scenarios": [
+            "F03-SCN-045"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-018",
+          "scenarios": [
+            "F03-SCN-044",
+            "F03-SCN-049",
+            "F03-SCN-050",
+            "F03-SCN-051",
+            "F03-SCN-052",
+            "F03-SCN-053"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-022"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-002",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011",
+            "F03-SCN-025"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-003",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-016",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-039",
+            "F03-SCN-051",
+            "F03-SCN-053",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-004",
+          "scenarios": [
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-005",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002",
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        }
+      ],
+      "fingerprint": {
+        "spec.md": "51e761c5fc05",
+        "scenarios.md": "5d65fa0d6700",
+        "/glossary.md": "eb688a98443e",
+        "/domain/README.md": "5c98a7767b39",
+        "/domain/cart.md": "5651c3e8f4cd",
+        "/domain/member.md": "c2e090b36cbe",
+        "/domain/order.md": "d970b3d09a83",
+        "/domain/payment.md": "b120a553b02e",
+        "/domain/product.md": "abb4f510b64a",
+        "/domain/refund.md": "4f013f7cf1a7",
+        "/domain/stock.md": "d781c7a257f7"
+      },
+      "edited_after_review": null,
+      "resolved": [
+        "N6"
+      ]
+    },
+    {
+      "generated_at": "2026-12-04T04:54:44.442126+09:00",
+      "closed_at": null,
+      "round": 2,
+      "inspectors": [
+        "traceability",
+        "domain",
+        "rules",
+        "clarity"
+      ],
+      "findings": [
+        {
+          "id": "N6",
+          "category": "전이 조건과 시나리오 불일치",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/scenarios.md#F03-SCN-059, features/F03-member/spec.md#Edge Cases",
+          "summary": "만료된 refresh token은 로그인을 끝내지 않는다는 전이 조건을 F03-SCN-058에서만 빼고, 같은 성격의 F03-SCN-059에서는 빼지 않아 만료된 첫 refresh token에도 로그인이 끝난다고 읽힌다",
+          "scenario": "로그인(R0) 뒤 6일 23시간 59분에 재발급을 두 번 받고(R1, R2), 7일이 지나 R0로 재발급한다 → domain 전이로는 만료라 거부만 되고 R2로 계속 재발급되지만, F03-SCN-059는 그 뒤 어느 refresh token으로도 거부된다고 기대해 이 시나리오로 짠 서버 시험이 domain대로 만든 구현에서 실패한다",
+          "evidence": "domain/member.md 전이 '유효 → 끝남' 웹 줄 '만료되지 않은 refresh token으로'. spec.md Edge Cases '만료된 뒤에 닿는 것은 … F03-SCN-058에서 이 경우는 뺀다'. scenarios.md F03-SCN-059에는 만료 조건이나 빼는 문장이 없다",
+          "same_kind": [
+            "F03-SCN-058(이미 뺐다)"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "바뀌기 전 refresh token의 재발급으로 로그인이 끝난다고 확인하는 시나리오(F03-SCN-058, F03-SCN-059)에서는 만료된 refresh token을 함께 빼고, Edge Cases의 만료 문장이 두 시나리오를 함께 가리키게 한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N7",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#요구 F03-FR-007",
+          "summary": "F03-FR-007의 '늦게 닿으면'이 v4의 10초 기준으로 남아, 바로 직전보다 앞의 refresh token이 10초 안에 닿아도 로그인이 끝나는 v5 규칙과 갈린다",
+          "scenario": "R0→R1→R2로 재발급한 뒤 2초 만에 R0으로 재발급 → F03-FR-007의 '늦게 닿으면'을 '10초가 지나 닿으면'으로 읽은 시험은 '그 밖의 거부된 재발급은 어느 로그인도 바꾸지 않는다'를 기대하고, F03-SCN-059·domain 전이는 그 로그인이 끝난다고 해 시험과 구현이 갈린다",
+          "evidence": "spec.md F03-FR-007 '재발급으로 바뀌기 전의 refresh token으로 보낸 재발급이 늦게 닿으면 … 끝나고, 그 밖의 거부된 재발급은 어느 로그인도 바꾸지 않는다' ↔ scenarios.md F03-SCN-059 '10초 안이어도 … 거부된다', domain/member.md 전이 '바로 직전 refresh token이 아니거나'",
+          "same_kind": [
+            "spec.md Edge Cases '다른 기기가 같은 refresh token으로 먼저 재발급을 받으면' 줄의 근거 '10초 안에 닿는 것은' — 전이를 일으키지 못하는 것은 바로 직전 refresh token으로 10초 안에 닿은 때뿐이다"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "로그인이 끝나는 조건을 요구·Edge Cases에서 '늦게'·'10초 안에' 같은 시간 수식어로 다시 말하지 말고 domain 전이 하나를 가리키게 한다. 근거 문장에서 경우를 이를 때는 '바로 직전 refresh token으로 10초 안에 닿는 것'처럼 domain의 이름을 쓴다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N8",
+          "category": "모호한 조건 구조",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#전이 (유효 → 끝남, 웹)",
+          "summary": "전이 조건 'A했고, B거나, C'를 '(A이고 B) 또는 C'로 읽으면 '만료되지 않은'이 10초 조건에 걸리지 않아 N1에서 정한 만료 예외가 갈린다",
+          "scenario": "빼앗은 쪽이 R0→R1로 한 번 재발급한 뒤 R0이 만료되고 1초 안팎의 틈에 회원 쿠키의 R0이 10초 넘게 지나 재발급에 실려 온다 → '(바뀌기 전·만료 안 됨·바로 직전 아님) 또는 (10초 지남)'으로 읽은 서버 AC는 로그인을 끝낸다고 기대하고, Edge Cases·Clarifications 2026-12-04는 만료로 거부만 한다",
+          "evidence": "domain/member.md 전이 '재발급으로 바뀌기 전의 만료되지 않은 refresh token으로 재발급했고, 그 refresh token이 바로 직전 refresh token이 아니거나, … 10초가 지났다' ↔ spec.md Edge Cases '만료된 뒤에 닿는 것은 … F03-SCN-058에서 이 경우는 뺀다', Clarifications 2026-12-04 '만료로 거부만 하고 로그인을 끝내지 않는다'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "전이 조건은 공통 조건(바뀌기 전·만료되지 않음)을 먼저 쓰고 그 뒤 '다음 가운데 하나다'로 갈래를 나눠, 어느 갈래에도 공통 조건이 걸리는 것이 문장 구조로 드러나게 한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ],
+      "not_applicable": {
+        "traceability": [
+          "모든 요구(F03-FR-001~018)와 완료 기준(F03-SC-001~006)에 시나리오가 있다. 이번에 더한 F03-SCN-059는 F03-FR-007·F03-FR-005에 걸려 어떤 요구에도 걸리지 않는 시나리오는 없다",
+          "만료된 바뀌기 전 refresh token의 재발급이 로그인을 끝내지 않는다는 것을 확인하는 시나리오가 없는 것: 사용자가 받아들인 틈이고 응답은 어느 쪽이든 같은 거부라 웹 동작이 이것에 달려 있지 않다. F03-FR-007 '그 밖의 거부된 재발급은 어느 로그인도 바꾸지 않는다'에 걸린다. 서버 구현 저장소 몫",
+          "재발급이 두 번 받아들여져 회원 자신의 로그인이 끝나는 경우: Edge Cases 첫 줄이 F03-FR-007·F03-SC-003·F03-SCN-014·053·057의 '이어진다'에서 뺀다. 웹이 막으라는 요구·시나리오가 없어 사용자 결정과 맞는다. 막을지와 방법은 웹 구현 저장소 몫",
+          "F03-SCN-012·013은 바로 직전 refresh token이 10초 안에 온 경우라 거부만 되어 새 전이와 맞는다. F03-SCN-058은 만료된 경우가 Edge Cases로 빠져 새 전이와 맞는다",
+          "N3(여러 탭 시나리오의 관찰 지점)은 반려 근거('요청 하나가 유난히 늦고 그 사이 재발급이 두 번 받아들여져야 생겨 시험에서 저절로 생기지 않고, 가르는 방법은 구현 저장소의 시험 몫')가 이번 변경 뒤에도 유효해 다시 올리지 않는다",
+          "Clarifications 2026-12-04 첫 줄에 '바꾼 시각'이 빠진 것과 서버가 무엇을 저장하는지는 서버 구현 저장소 몫이며 추적성 관점 밖이다",
+          "로그아웃은 만료된 바뀌기 전 refresh token이어도 로그인을 끝낸다(F03-FR-010, domain 전이 회원 줄, F03-SCN-023). 재발급과 다르게 정해졌지만 문서끼리 어긋나지 않는다",
+          "계약, step·AC는 이번 범위 밖이다"
+        ],
+        "domain": [
+          "N3(같은 기기 여러 탭 시나리오의 관찰 지점에 API 응답을 더하자는 지적, 반려됨): 다시 올리지 않는다. 반려 근거('시험에서 저절로 생기지 않고, 생겼을 때 가르는 방법은 구현 저장소의 시험 몫')가 틀렸다고 볼 근거를 찾지 못했다",
+          "전이 닫힘: 바뀌기 전 refresh token은 만료됨 / 바로 직전보다 앞의 것 / 바로 직전 것(10초 안, 10초 지남)으로 빠짐없이 나뉜다. 재발급이 없던 로그인에는 바뀌기 전 refresh token이 없어 '바로 직전'이 비는 경우가 없다. 지금 refresh token이 만료되는 때와 시간 전이의 7일이 같다",
+          "F03-SCN-012·013: 앞의 refresh token이 바로 직전 것이라 10초 안이면 거부만 되어 새 규칙과 맞는다",
+          "F03-SCN-014·053·057의 '이어진다': 두 번 받아들여진 사이 늦게 닿은 경우를 Edge Cases 첫 줄이 '모든 요구·완료 기준·시나리오'에서 빼고, 웹이 막으라는 요구는 없다. 웹이 막을지와 방법은 구현 저장소 몫",
+          "F03-SCN-058: 먼저 받은 기기가 그사이 다시 재발급했으면 앞의 refresh token이 바로 직전보다 앞의 것이 되어 어차피 끝나므로 결과가 같다. 만료된 경우와 측정 오차는 Edge Cases가 뺀다",
+          "식별 '재발급이 겹친다': 새 경우의 늦은 재발급도 정의상 겹친 재발급이라, 웹은 다음 재발급이 거부될 때 끝났다고 본다. 로그인이 남는 길과 끝나는 길이 모두 열려 있다",
+          "만료된 바뀌기 전 refresh token으로 보낸 로그아웃(1회차 N1의 같은 종류): domain 식별은 만료된 refresh token을 '재발급에 쓸 수 없다'로만 막고 로그아웃 전이에는 만료 조건이 없다. F03-FR-010 '바뀌기 전의 refresh token이어도 같다', F03-SCN-023과 함께 '끝낸다'로 한 가지로 읽혀 어긋나지 않는다",
+          "서버가 지금·바로 직전 refresh token과 바꾼 시각만 두면서 바로 직전보다 앞의 refresh token이나 만료된 refresh token이 어느 로그인의 것인지 가르는 방법: 응답이 같은 거부라 웹 동작이 이 방법에 달려 있지 않다. 구현 저장소 몫",
+          "Clarifications 2026-12-04에 '바꾼 시각'이 빠진 것: 질문과 답의 기록이고, 시각을 두어야 한다는 것은 지킬 문장인 domain 전이의 10초에서 따라 나온다. 구현 저장소 몫",
+          "domain 전이 웹 줄의 'A했고, B가 아니거나, C가 지났다'를 어떻게 묶어 읽을지는 명확성 관점이라 적지 않는다",
+          "위험영역 시나리오: F03-SCN-059는 불변이다. 위험영역 요구(F03-FR-001~012, 014~018)에 걸린 유동 시나리오는 없다. F03-SCN-035·036은 위험영역이 없는 F03-FR-013에만 걸린다"
+        ],
+        "rules": [
+          "N3(반려)은 다시 올리지 않는다. 반려 근거가 유효하다: 그 경우는 재발급 하나가 유난히 늦게 닿고 그 사이 재발급이 두 번 받아들여져야 생기며, 버그와 가르는 방법은 구현 저장소의 시험 몫이다. F03-SCN-014의 기대 결과도 하나로 읽힌다",
+          "Clarifications 2026-12-04의 '서버는 로그인마다 지금 refresh token과 바로 직전 refresh token만 둔다'는 서버 저장 방식이지만 질문·답 기록이다. 지킬 문장인 domain 전이는 '지금 refresh token을 만든 재발급에 실렸던 것'처럼 요청 내용으로 정의돼 관찰할 수 있다. 이전 반려 근거(AC7)가 유효하다",
+          "쿠키 수명을 Max-Age로 줄지 Expires로 줄지와 몇 초 늦게 사라지는지는 서버 구현 저장소 몫이다. 쿠키가 더 오래 남아도 만료된 refresh token은 거부만 되어 '다시 보내지 않은' 경우와 결과가 같다. 그래서 웹의 동작이 이 결정에 달려 있지 않다",
+          "웹이 재발급을 한 번에 하나만 보낼지와 그 방법은 구현 저장소 몫이다. 요구로 두지 않았고(Clarifications 2026-12-04 둘째 줄) 공통 처리에 맡기는 항목도 아니다",
+          "관찰 지점이 로그·DB뿐인 시나리오는 없다. F03-SCN-059는 API 응답으로 확인하며, 바로 직전보다 앞의 refresh token은 10초와 상관없이 끝나 시각 측정 오차가 결과를 바꾸지 않는다. F03-SCN-030·031·051의 조회도 API로 확인한다",
+          "spec.md·scenarios.md·domain/member.md에 락·캐시·트랜잭션 같은 플랫폼 내부 표현은 없다. 머리말 태그 F03-v5는 F03-v4 다음 번호로 맞다",
+          "Edge Cases 첫 줄에 더한 '재발급이 두 번 받아들여져 … 10초 안이어도 끝냈다'는 바로 앞 문장('domain 전이대로 그 로그인이 끝났다')이 이미 덮는 경우다. 하지만 사용자가 그 자리에 적기로 정했고, 앞 문장의 '늦게'를 10초가 지난 경우로만 읽지 않게 해 반복 금지 규칙 위반으로 보지 않는다",
+          "공통 처리에 맡기는 항목은 바뀌지 않았고 conventions/common-handling.md의 조건과 어긋나지 않는다"
+        ],
+        "clarity": [
+          "남은 마커: spec.md·scenarios.md·domain/member.md에 [NEEDS CLARIFICATION]·TODO·TBD 없음(spec.md 13행은 작성 규칙의 설명)",
+          "N3(여러 탭 시나리오 관찰 지점, 반려): 이 검사관 관점(측정·마커·용어) 밖이고 반려 근거를 뒤집을 용어·측정 문제를 찾지 못함",
+          "'바로 직전 refresh token'·'지금 refresh token'이 glossary에 없음: domain/member.md 전이 줄에 정의돼 있고 spec·Clarifications가 같은 말로 써 불일치 아님",
+          "Edge Cases의 쿠키 Max-Age 7일과 '1초 안팎': 받아들인 근거를 설명하는 문장이지 요구가 아니고, 쿠키 수명은 서버가 혼자 정해도 되는 것이라 구현 저장소 몫",
+          "F03-SCN-059의 '10초 안이어도': 10초 안이든 밖이든 기대 결과가 같아 측정 기준이 결과를 가르지 않음",
+          "Clarifications 2026-12-03 '10초 안이면 거부만 하고': 기록이고 Session 2026-12-04가 뒤를 이어 덮어 고칠 대상 아님",
+          "Clarifications 2026-12-04에 '바꾼 시각'을 둔다는 말이 없고 서버 저장 방식을 적음: 서버 내부라 구현 저장소 몫이고, 10초 판정에 필요한 시각은 domain 전이 조건에 있음",
+          "features/index.md의 F03 버전 표기(F03-v4): 이 검사 범위의 읽을 문서가 아니고 Freeze 단계에서 바뀜"
+        ]
+      },
+      "coverage": [
+        {
+          "key": "F03-FR-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-002",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004",
+            "F03-SCN-006"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-003",
+          "scenarios": [
+            "F03-SCN-005",
+            "F03-SCN-048"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-004",
+          "scenarios": [
+            "F03-SCN-006",
+            "F03-SCN-007",
+            "F03-SCN-048",
+            "F03-SCN-056"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-005",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-008",
+            "F03-SCN-009",
+            "F03-SCN-042"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-007",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-041",
+            "F03-SCN-044",
+            "F03-SCN-053",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-008",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-016",
+            "F03-SCN-017"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-009",
+          "scenarios": [
+            "F03-SCN-014",
+            "F03-SCN-017",
+            "F03-SCN-018",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-021",
+            "F03-SCN-044",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-010",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-025",
+            "F03-SCN-027",
+            "F03-SCN-041",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-011",
+          "scenarios": [
+            "F03-SCN-028",
+            "F03-SCN-029",
+            "F03-SCN-030",
+            "F03-SCN-031",
+            "F03-SCN-046",
+            "F03-SCN-047"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-012",
+          "scenarios": [
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-013",
+          "scenarios": [
+            "F03-SCN-035",
+            "F03-SCN-036",
+            "F03-SCN-046"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-014",
+          "scenarios": [
+            "F03-SCN-037",
+            "F03-SCN-038",
+            "F03-SCN-043",
+            "F03-SCN-049"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-015",
+          "scenarios": [
+            "F03-SCN-039",
+            "F03-SCN-044",
+            "F03-SCN-051",
+            "F03-SCN-054"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-016",
+          "scenarios": [
+            "F03-SCN-009",
+            "F03-SCN-040",
+            "F03-SCN-041"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-017",
+          "scenarios": [
+            "F03-SCN-045"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-018",
+          "scenarios": [
+            "F03-SCN-044",
+            "F03-SCN-049",
+            "F03-SCN-050",
+            "F03-SCN-051",
+            "F03-SCN-052",
+            "F03-SCN-053"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-022"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-002",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011",
+            "F03-SCN-025"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-003",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-016",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-039",
+            "F03-SCN-051",
+            "F03-SCN-053",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-004",
+          "scenarios": [
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-005",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002",
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        }
+      ],
+      "fingerprint": {
+        "spec.md": "51e761c5fc05",
+        "scenarios.md": "5d65fa0d6700",
+        "/glossary.md": "eb688a98443e",
+        "/domain/README.md": "5c98a7767b39",
+        "/domain/cart.md": "5651c3e8f4cd",
+        "/domain/member.md": "c2e090b36cbe",
+        "/domain/order.md": "d970b3d09a83",
+        "/domain/payment.md": "b120a553b02e",
+        "/domain/product.md": "abb4f510b64a",
+        "/domain/refund.md": "4f013f7cf1a7",
+        "/domain/stock.md": "d781c7a257f7"
+      },
+      "edited_after_review": null,
+      "resolved": [
+        "N1",
+        "N2",
+        "N4",
+        "N5"
+      ]
+    },
+    {
+      "generated_at": "2026-12-04T04:57:57.428976+09:00",
+      "closed_at": null,
+      "round": 3,
+      "inspectors": [
+        "domain",
+        "clarity"
+      ],
+      "findings": [
+        {
+          "id": "N9",
+          "category": "식별",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#전이 (유효 → 끝남, 웹)",
+          "summary": "'바로 직전 refresh token'의 정의가 전이 칸의 '다음 가운데 하나다' 뒤 세 번째 문장으로 붙어 있어, 늘 참인 세 번째 갈래로 읽힐 수 있고 식별 절에는 이 이름이 없다",
+          "scenario": "서버 구현자가 '다음 가운데 하나다' 뒤 세 문장을 갈래 셋으로 센다 → 정의 문장은 늘 참이라 바뀌기 전 refresh token이 오면 10초 안이어도 무엇이든 로그인을 끝낸다 → 응답을 받자마자 앞의 refresh token을 보낸 F03-SCN-012와 F03-SCN-013·014가 깨진다",
+          "evidence": "domain/member.md 전이 웹 줄 '다음 가운데 하나다. …아니다. …10초가 지났다. 바로 직전 refresh token은 지금 refresh token을 만든 재발급에 실렸던 것이다'. 식별 절에는 '지금 refresh token'·'바로 직전 refresh token'이 없다",
+          "same_kind": [
+            "spec.md Edge Cases 첫 줄 '바로 직전보다 앞의 것'",
+            "spec.md Clarifications 2026-12-04 '바로 직전 refresh token'"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'지금 refresh token'과 '바로 직전 refresh token'의 정의를 domain 식별의 refresh token 항목으로 옮기고, 전이 칸에는 공통 조건과 두 갈래만 남긴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N10",
+          "category": "상태 전이",
+          "severity": "LOW",
+          "location": "features/F03-member/spec.md#Edge Cases (다른 기기가 같은 refresh token으로 먼저 재발급을 받으면)",
+          "summary": "로그인이 끝나지 않는 경우를 '10초 안에 닿는 것'으로 불러, 바로 직전보다 앞의 refresh token은 10초 안이어도 로그인을 끝낸다는 v5 전이보다 넓게 읽힌다",
+          "scenario": "빼앗은 쪽이 10초 안에 재발급을 두 번 받은 뒤 회원 기기가 앞의 refresh token으로 10초 안에 재발급한다 → 전이와 F03-SCN-059로는 로그인이 끝나지만, 이 문장만 읽으면 빼앗은 쪽이 이어 가는 경우로 읽힌다",
+          "evidence": "spec.md Edge Cases '10초 안에 닿는 것은 노리려면 refresh token을 빼앗은 뒤…'. 2회차 N7 권고는 '바로 직전 refresh token으로 10초 안에 닿는 것'처럼 domain의 이름을 쓰라고 했다",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "근거 문장에서 경우를 이를 때는 '바로 직전 refresh token으로 10초 안에 닿는 것'처럼 domain 전이의 이름으로 쓴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ],
+      "not_applicable": {
+        "domain": [
+          "N3(여러 탭 시나리오의 관찰 지점, 반려됨): 반려 근거('시험에서 저절로 생기지 않고 가르는 방법은 구현 저장소의 시험 몫')가 틀렸다고 볼 근거가 없어 다시 올리지 않는다",
+          "전이 닫힘: 바뀌기 전 refresh token은 만료됨 / 바로 직전보다 앞의 것 / 바로 직전 것(10초 안, 10초 지남)으로 빠짐없이 나뉘고, 재발급이 없던 로그인에는 바뀌기 전 refresh token이 없다",
+          "F03-SCN-012·013·058은 새 전이와 맞는다. F03-SCN-059는 불변이고 F03-FR-005·007에 걸린다",
+          "식별 '재발급이 겹친다': 늦게 닿아 로그인을 끝낸 재발급도 겹친 재발급이라 웹은 다음 재발급의 거부로 끝남을 알게 된다. 서버의 끝남과 화면이 나중에는 맞춰진다",
+          "서버가 지금·바로 직전 refresh token과 바꾼 시각만 두면서 더 앞의 refresh token이 어느 로그인의 것인지 가르는 방법: 응답이 같은 거부라 웹 동작이 이것에 달려 있지 않다. 구현 저장소 몫",
+          "웹이 재발급을 한 번에 하나만 보낼지와 그 방법: 사용자 결정으로 요구가 아니다. 구현 저장소 몫",
+          "Clarifications 2026-12-03의 '10초 안이면 거부만 한다' 기록: 그때의 질문·답 기록이고 2026-12-04가 바뀐 것을 남긴다. 이전 반려 근거(AC7: Clarifications는 기록이고 지킬 문장은 요구·전이다)가 유효하다",
+          "계약, step·AC는 이번 범위 밖이다"
+        ],
+        "clarity": [
+          "남은 마커: spec.md·scenarios.md·domain/member.md·glossary.md에 [NEEDS CLARIFICATION]·TODO·TBD 없음(spec.md 13행 작성 규칙의 서식 설명만)",
+          "측정 기준 없는 요구: 바뀐 F03-FR-007·F03-SCN-059·domain 전이는 domain 전이·10초·7일·응답으로 판정된다. '드물어'·'1초 안팎'은 받아들인 근거이지 요구가 아니다",
+          "쿠키 수명(Max-Age) 7일: 어느 요구도 정하지 않지만 서버만 정하고 웹 동작은 이것에 달려 있지 않다 — 구현 저장소 몫. 길게 정해져도 결과는 '다시 보내지 않은 때'와 같다",
+          "Edge Cases 첫 줄의 '늦게 닿아 전이대로'(넷째 문장)와 '늦게 닿는 사이'(새 여섯째 문장)는 모두 다른 재발급보다 뒤에 닿은 것을 뜻해 서로 어긋나지 않는다",
+          "Clarifications 2026-12-03 '10초 안이면 … 거부만'은 날짜가 박힌 기록이고 2026-12-04 첫 문답이 '10초 안이어도 끝낸다'로 이어 정했다",
+          "glossary의 refresh token·재발급 정의는 domain과 어긋나지 않는다. 만료·'바로 직전'은 F03 용어라 domain에 둔다(C1 권고)",
+          "반려된 N3(여러 탭 시나리오의 관찰 지점)은 반려 근거를 뒤집을 사실이 없어 다시 올리지 않는다"
+        ]
+      },
+      "coverage": [
+        {
+          "key": "F03-FR-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-002",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004",
+            "F03-SCN-006"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-003",
+          "scenarios": [
+            "F03-SCN-005",
+            "F03-SCN-048"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-004",
+          "scenarios": [
+            "F03-SCN-006",
+            "F03-SCN-007",
+            "F03-SCN-048",
+            "F03-SCN-056"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-005",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-008",
+            "F03-SCN-009",
+            "F03-SCN-042"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-007",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-041",
+            "F03-SCN-044",
+            "F03-SCN-053",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-008",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-016",
+            "F03-SCN-017"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-009",
+          "scenarios": [
+            "F03-SCN-014",
+            "F03-SCN-017",
+            "F03-SCN-018",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-021",
+            "F03-SCN-044",
+            "F03-SCN-055",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-010",
+          "scenarios": [
+            "F03-SCN-011",
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-025",
+            "F03-SCN-027",
+            "F03-SCN-041",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-011",
+          "scenarios": [
+            "F03-SCN-028",
+            "F03-SCN-029",
+            "F03-SCN-030",
+            "F03-SCN-031",
+            "F03-SCN-046",
+            "F03-SCN-047"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-012",
+          "scenarios": [
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-013",
+          "scenarios": [
+            "F03-SCN-035",
+            "F03-SCN-036",
+            "F03-SCN-046"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-014",
+          "scenarios": [
+            "F03-SCN-037",
+            "F03-SCN-038",
+            "F03-SCN-043",
+            "F03-SCN-049"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-015",
+          "scenarios": [
+            "F03-SCN-039",
+            "F03-SCN-044",
+            "F03-SCN-051",
+            "F03-SCN-054"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-016",
+          "scenarios": [
+            "F03-SCN-009",
+            "F03-SCN-040",
+            "F03-SCN-041"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-017",
+          "scenarios": [
+            "F03-SCN-045"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-FR-018",
+          "scenarios": [
+            "F03-SCN-044",
+            "F03-SCN-049",
+            "F03-SCN-050",
+            "F03-SCN-051",
+            "F03-SCN-052",
+            "F03-SCN-053"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-001",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-006",
+            "F03-SCN-022"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-002",
+          "scenarios": [
+            "F03-SCN-010",
+            "F03-SCN-011",
+            "F03-SCN-025"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-003",
+          "scenarios": [
+            "F03-SCN-012",
+            "F03-SCN-013",
+            "F03-SCN-014",
+            "F03-SCN-015",
+            "F03-SCN-016",
+            "F03-SCN-019",
+            "F03-SCN-020",
+            "F03-SCN-039",
+            "F03-SCN-051",
+            "F03-SCN-053",
+            "F03-SCN-057"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-004",
+          "scenarios": [
+            "F03-SCN-022",
+            "F03-SCN-023",
+            "F03-SCN-024",
+            "F03-SCN-042",
+            "F03-SCN-052"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-005",
+          "scenarios": [
+            "F03-SCN-003",
+            "F03-SCN-004"
+          ],
+          "steps": [],
+          "note": ""
+        },
+        {
+          "key": "F03-SC-006",
+          "scenarios": [
+            "F03-SCN-001",
+            "F03-SCN-002",
+            "F03-SCN-032",
+            "F03-SCN-033"
+          ],
+          "steps": [],
+          "note": ""
+        }
+      ],
+      "fingerprint": {
+        "spec.md": "51e761c5fc05",
+        "scenarios.md": "5d65fa0d6700",
+        "/glossary.md": "eb688a98443e",
+        "/domain/README.md": "5c98a7767b39",
+        "/domain/cart.md": "5651c3e8f4cd",
+        "/domain/member.md": "c2e090b36cbe",
+        "/domain/order.md": "d970b3d09a83",
+        "/domain/payment.md": "b120a553b02e",
+        "/domain/product.md": "abb4f510b64a",
+        "/domain/refund.md": "4f013f7cf1a7",
+        "/domain/stock.md": "d781c7a257f7"
+      },
+      "edited_after_review": null,
+      "resolved": [
+        "N6",
+        "N7",
+        "N8"
+      ]
     }
   ],
   "edited_after_review": {
     "files": [
+      "/domain/member.md",
+      "scenarios.md",
       "spec.md"
     ],
-    "reason": "3회차 N6: '정해 확인한다'를 Clarifications와 같은 '정한다'로 줄였다. 말만 맞춘 것이라 다시 검사하지 않았다(사용자가 이번 작업은 추천대로 진행하라고 함)",
-    "at": "2026-12-04T03:53:37.179909+09:00"
+    "reason": "계약 검사 1회차 N1·N2로 domain/member.md 식별의 '웹은 적은 값을 그대로 보낸다'를 지우고 spec.md Edge Cases의 만료 시작점이 domain 식별을 가리키게 했다. 계약 검사 2회차 검사관 4명이 이 두 곳을 함께 보고 발견 없음(사용자가 말만 고친 것은 기록하고 닫기로 함)",
+    "at": "2026-12-04T05:07:35.529564+09:00"
   },
   "resolved": [
-    "N4",
-    "N5"
+    "N10",
+    "N9"
   ]
 }
