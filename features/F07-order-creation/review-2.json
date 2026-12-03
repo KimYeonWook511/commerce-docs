@@ -1,14 +1,13 @@
 {
-  "generated_at": "2026-12-03T22:04:58.073621+09:00",
+  "generated_at": "2026-12-04T04:01:17.249971+09:00",
   "inspectors": [
     "traceability"
   ],
   "findings": [],
   "not_applicable": {
     "traceability": [
-      "F04-v3의 '품절로 보인다'와 재고 수량 0 규칙: F07은 판매 상태와 재고 부족을 따로 거부해 계약에 영향이 없다",
-      "판매 중지·삭제 상품이 장바구니에서 보이는 것은 F06 몫",
-      "F04의 반영 지연('다음 조회')은 F07 계약이 쓰지 않는다",
+      "F04-v3에서 v4로 바뀐 것은 의존 표기와 태그뿐이라 F07 계약이 가리키는 판매 상태·삭제 규칙은 그대로다",
+      "F07 계약은 바뀐 장바구니 거부 이름을 쓰지 않고, ORDER_PRODUCT_NOT_ORDERABLE·ORDER_OUT_OF_STOCK의 glossary 줄은 계약과 같다",
       "spec의 거절·상태가 계약에 모두 있고 요구 없는 계약 요소가 없다",
       "contract.md와 openapi.yaml이 같다",
       "재고 차감·복구 내부 처리, 주문 만료 처리 주기, 오류 때 화면 세부는 구현 저장소 몫"
@@ -16,23 +15,30 @@
   },
   "coverage": [],
   "round": 1,
-  "closed_at": "2026-12-03T22:04:58.131297+09:00",
+  "closed_at": "2026-12-04T04:01:19.783728+09:00",
   "fingerprint": {
-    "spec.md": "f74ded25d639",
+    "spec.md": "6704861edd2c",
     "scenarios.md": "5e9a07ae18e6",
     "contract.md": "1d41d9f2fc32",
-    "/glossary.md": "c7b797ac8197",
+    "/glossary.md": "2619d75f02cf",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
     "/domain/member.md": "c2e090b36cbe",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/refund.md": "088ef877ec64",
     "/domain/stock.md": "d781c7a257f7",
     "/api/openapi.yaml": "f1409d22aff3"
   },
-  "edited_after_review": null,
+  "edited_after_review": {
+    "files": [
+      "/domain/refund.md",
+      "/glossary.md"
+    ],
+    "reason": "main 반영으로 F02-v3의 결제사 답·취소 멱등 키 줄이 glossary.md와 domain/refund.md에 들어왔다. F07이 쓰는 줄은 그대로다(사용자가 이번 작업은 추천대로 진행하라고 함)",
+    "at": "2026-12-04T04:01:19.783275+09:00"
+  },
   "previous_rounds": [
     {
       "round": 1,
@@ -269,6 +275,10 @@
           }
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": []
     },
     {
       "round": 1,
