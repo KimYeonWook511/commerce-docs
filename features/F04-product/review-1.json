@@ -1,205 +1,87 @@
 {
-  "generated_at": "2026-12-02T00:00:00+09:00",
-  "closed_at": "2026-12-02T20:26:03.712459+09:00",
+  "generated_at": "2026-12-03T16:22:01.144795+09:00",
+  "closed_at": "2026-12-03T16:22:01.198246+09:00",
   "inspectors": [
-    "traceability",
-    "domain",
-    "concurrency",
     "access",
+    "clarity",
+    "concurrency",
+    "domain",
     "rules",
-    "clarity"
+    "traceability"
   ],
-  "findings": [
-    {
-      "id": "L1",
-      "category": "대상 불명확",
-      "severity": "LOW",
-      "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-029",
-      "summary": "페이지 번호가 소수이거나 아주 큰 수일 때의 결과가 정해지지 않았다",
-      "scenario": "웹이 페이지 번호로 1.5를 보내면 서버 A는 내림해 받고 서버 B는 거부한다",
-      "evidence": "F04-SCN-029 '0이거나 음수이거나 숫자가 아니면' - 1.5와 자료형 범위를 넘는 수는 어느 쪽인지 없다",
-      "same_kind": [],
-      "recommendation_kind": "weaken",
-      "recommendation": "'1 이상의 정수가 아니면 잘못된 요청'으로 좁히거나 계약의 입력 제약으로 넘긴다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "LOW"
-        }
-      ],
-      "inspector_id": "C6",
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "L2",
-      "category": "불변식 범위",
-      "severity": "LOW",
-      "location": "domain/product.md#불변식",
-      "summary": "'삭제한 상품은 다시 보이거나 바뀌지 않는다'가 재고(F07-FR-012)와 주문 내역 이름(F08-FR-006)까지 덮는 것처럼 넓게 쓰였다",
-      "scenario": "서버 개발자가 이 문장을 글자 그대로 읽고 삭제한 상품에 든 주문이 만료돼도 재고를 돌려주지 않게 만들면 F07-FR-012를 어긴다. 다만 API로 관찰되는 차이는 없다",
-      "evidence": "domain/product.md 불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다'. spec 관련 엔티티는 재고를 '읽기만 한다'로 상품과 가르지만 이 문장에는 그 경계가 없다",
-      "same_kind": [
-        "주문 내역에 삭제한 상품의 이름이 보이는 것(F08-FR-006, F04-SCN-023)을 '다시 보인다'로 읽는 경우"
-      ],
-      "recommendation_kind": "weaken",
-      "recommendation": "'삭제한 상품은 목록·상세에 다시 보이지 않고 운영자가 바꿀 수 없다'로 좁힌다",
-      "origin": "unchanged",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "domain",
-          "severity": "LOW"
-        }
-      ],
-      "inspector_id": "D2",
-      "disposition": {
-        "kind": "fixed"
-      },
-      "conflicts_with": [],
-      "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
-    },
-    {
-      "id": "M1",
-      "category": "측정 기준 없음",
-      "severity": "MEDIUM",
-      "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-007",
-      "summary": "상품이 하나도 없을 때의 페이지 수가 정해지지 않았다",
-      "scenario": "구매자가 검색한 결과가 0개일 때 서버 A는 페이지 수 0, 서버 B는 1을 줘 웹의 페이지 표시가 구현마다 달라진다",
-      "evidence": "F04-FR-004 '전체 상품 수와 페이지 수를 받는다', F04-SCN-007 예는 45개뿐이고 0개일 때의 값은 어디에도 없다",
-      "same_kind": [
-        "관리자 목록(F04-FR-011이 F04-FR-004 참조)",
-        "F04-SCN-008의 검색 결과 0개"
-      ],
-      "recommendation_kind": "add",
-      "recommendation": "페이지 수는 전체 상품 수를 20으로 나눠 올림한 값이고 상품이 없으면 0이라고 적고, F04-SCN-007에 0개 예를 더한다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "inspector_id": "C5",
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "M2",
-      "category": "정본 중복",
-      "severity": "MEDIUM",
-      "location": "domain/product.md#불변식, domain/product.md#식별",
-      "summary": "domain/product.md 안에서 삭제한 상품이 보이는지와 상품 이름의 공백 떼기를 두 곳에 적었고, 불변식 쪽에는 상태 표의 F08 예외가 빠졌다",
-      "scenario": "다음 버전에서 삭제 되돌리기를 더하며 상태 표만 고치면 불변식이 남아 서버 구현자가 어느 쪽을 따를지 못 정한다. 불변식만 읽은 구현자는 주문 내역에서 삭제한 상품의 이름을 숨겨 F04-SCN-023을 깬다",
-      "evidence": "불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다' vs 상태 표 삭제 줄. CLAUDE.md '같은 규칙을 여러 곳에 반복하지 않는다'",
-      "same_kind": [
-        "식별 '상품 이름: 앞뒤 공백을 떼고 1~50자다'와 '다듬기' 줄"
-      ],
-      "recommendation_kind": "remove",
-      "recommendation": "불변식의 삭제 문장을 빼고 상품 이름 줄의 '앞뒤 공백을 떼고'를 뺀다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "inspector_id": "R3",
-      "disposition": {
-        "kind": "fixed"
-      },
-      "conflicts_with": [],
-      "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
-    }
+  "findings": [],
+  "not_applicable": [
+    "traceability: 계약·step·AC가 아직 없어 시나리오 → step → AC 칸과 step의 검증 대상 절은 볼 수 없다",
+    "traceability: 요구 F04-FR-001~013과 완료 기준 F04-SC-001~005 모두 시나리오가 하나 이상 있다(F04-FR-012는 F04-SCN-016, F04-FR-013은 F04-SCN-026)",
+    "traceability: 어떤 요구에도 걸리지 않는 시나리오(고아)는 없다. 완료 기준 칸이 —인 시나리오는 규칙·경계를 요구만 가리키는 정상 형태다",
+    "traceability: F03-v2의 로그인 일시 불가 응답(F03-FR-018)은 로그인·재발급·로그아웃에만 온다. 관리자 작업 중 재발급이 이 응답을 받는 흐름은 F03-SCN-051이 '로그인이 필요한 것' 전체를 대상으로 확인해 이 기능에 시나리오가 필요 없다",
+    "traceability: F03-v2의 역할 변경 반영 시점(F03-FR-012)은 F03-SCN-033이 관리자 기능 전체를 대상으로 확인한다. F04-SCN-026이 확인하는 로그인 필요·권한 없음 응답은 v1과 v2의 문장이 같다",
+    "traceability: 겹친 재발급의 뜻은 F03-FR-009와 domain/member.md에만 닿고 이 기능의 요구·시나리오 가운데 그것을 가리키는 것이 없다",
+    "traceability: F04-v1 이후 domain/product.md의 '품절로 보인다'가 domain/stock.md를 가리키게 바뀌었으나 stock.md가 '재고 정보가 없는 상품은 재고 수량이 0'이라 F04-SCN-013은 그대로 맞다",
+    "traceability: 1차 추적성 발견 M5(목록의 주문·담기 막기)와 M7(같은 때 등록한 상품의 순서)는 F04-SCN-014와 F04-SCN-006으로 지금도 해소된 채다",
+    "traceability: 목록·상세를 불러오지 못했을 때의 화면은 구현 저장소 몫(공통 처리)이라 시나리오가 필요 없다",
+    "traceability: 페이지를 넘기는 사이 상품이 바뀌는 경우는 받아들인 Edge Case라 시나리오가 필요 없다",
+    "domain: 상태 전이 닫힘: 등록으로 판매 상태 세 값에 들어가고 수정으로 서로 오가며 삭제는 의도한 끝 상태다. F03-v2는 상품 전이를 바꾸지 않는다",
+    "domain: 식별 분명: 상품 번호는 서버가 만들고 다시 쓰지 않는다. 바뀐 곳 없음",
+    "domain: 위험영역 시나리오는 모두 불변이다(F04-SCN-011, 013~023, 026~028). 유동인 F04-SCN-002는 위험영역이 없는 F04-FR-001의 화면 표시다",
+    "domain: 로그인 일시 불가 응답(F03-FR-018)은 로그인·재발급·로그아웃에만 걸리고 F04의 관리자 요청은 받지 않는다. 재발급이 다 실패하면 하려던 등록·수정·삭제가 처리되지 않으므로 상품 상태와 중복 등록(F04-SCN-028)에 영향이 없다",
+    "domain: 역할 반영 시점 변경(F03-FR-012)은 F04-FR-013이 참조로만 따르고 F04-SCN-026은 로그인 필요·권한 없음 두 응답만 말해 어긋나지 않는다. 옛 access token이 유효 시간까지 앞의 역할로 쓰이는 것은 F03-v1부터 F03이 받아들인 것이다",
+    "domain: 재발급이 겹친다의 뜻 변경: F04 문서가 이 용어를 쓰지 않는다",
+    "domain: 구현 저장소 몫: 관리자 목록·상세를 불러오다 재발급이 로그인 일시 불가로 다 실패했을 때 F04 Edge Case의 공통 처리 화면과 F03-FR-018의 안내를 어떻게 함께 보일지. 웹 혼자 정하고 서버 동작이 이 결정에 달려 있지 않다",
+    "domain: F04-v1 뒤 domain/product.md 변경(품절로 보인다의 재고 수량을 domain/stock.md에 맡김, 장바구니에 보이는 것은 F06 참조)은 F04 Edge Case·F04-SCN-013·F04-SCN-015·F04-FR-010과 맞는다",
+    "domain: 접근 권한·경합·추적성: 다른 검사관 몫",
+    "domain: 계약·step·AC: 검사 범위 밖",
+    "rules: F03-FR-012의 역할 반영 시점 변경: F04-FR-013은 F03-FR-012를 가리키기만 하고 F04-SCN-026은 반영 시점에 기대지 않아 어긋나지 않는다",
+    "rules: F03-FR-018의 로그인 일시 불가 응답(503): 로그인·재발급·로그아웃에만 오고 F04의 공개 조회·관리자 기능은 이 응답을 받지 않는다. 재발급이 503으로 끝나면 관리자 요청은 처리되지 않아 등록이 두 번 되는 일이 새로 생기지 않는다(지난 검사의 '401 뒤 다시 보내기' 처리와 같다)",
+    "rules: 겹친 재발급의 뜻 변경: F04 spec·시나리오에 재발급을 언급하는 곳이 없다",
+    "rules: 플랫폼 내부: 락·캐시·트랜잭션 같은 말이 없고 F04-FR-003의 '서버가 정하되 조회마다 같다'는 API 응답으로 관찰된다. 순서를 정하는 방법은 구현 저장소 몫",
+    "rules: 로그·DB만 관찰 지점인 시나리오: 없다. F04-SCN-001~029의 관찰 지점은 모두 API 응답이나 화면이다",
+    "rules: 옛 이름: 머리말 태그와 의존이 F04-v2·F03-v2로 바뀌었고 spec에 F03-v1을 가리키는 문장이 남지 않았다",
+    "rules: conventions/common-handling.md: Edge Cases의 맡김 서식 한 줄을 지켰고 맡긴 상황에 요구·시나리오를 만들지 않았다",
+    "rules: 계약·step·AC: 이번 검사 범위가 아니라 보지 않았다",
+    "clarity: 미해소 마커 없음: [NEEDS CLARIFICATION]은 spec.md 13행의 작성 규칙 설명에만 있고, interview.md의 남은 미확정은 '없음'이다",
+    "clarity: 측정 기준 없는 요구 없음: 바뀐 곳은 머리말 태그와 의존 두 줄뿐이다. F04가 가리키는 F03-FR-012·F03-FR-016은 번호와 응답(로그인 필요 응답, 권한이 없다는 응답)이 그대로다. F03-FR-012의 역할 반영 시점은 F04가 다시 적지 않아 부딪힐 문장이 없다",
+    "clarity: 용어 불일치 없음: F03-v2의 새 용어(로그인 일시 불가 응답, 바뀐 '재발급이 겹친다')는 F04 spec·scenarios에 쓰이지 않는다. 로그인 필요 응답·관리자 기능·운영자는 glossary.md 이름 그대로다",
+    "clarity: 로그인 일시 불가 응답(F03-FR-018)은 로그인·재발급·로그아웃에만 해당한다. 관리자 목록·상세를 열기 전 재발급이 이 응답을 받으면 화면과 다시 시도는 F03-FR-018을 따르고, 그 밖의 '불러오지 못함'은 F04 Edge Cases의 공통 처리에 맡겨 문장끼리 부딪히지 않는다. 어떤 화면을 고를지는 구현 저장소 몫이다",
+    "clarity: 로그인 필요 응답을 받은 관리자 요청을 재발급 뒤 다시 보낼지: 처리되지 않은 요청이라 웹만 정하면 되는 구현 저장소 몫이다. 등록·수정·삭제를 다시 보내는 규칙은 F04 계약에 있고, 계약은 이번 검사 범위 밖이다",
+    "clarity: 참고(발견 아님): F04는 '재고를 만들지 않은 상품'(spec Edge Cases, F04-SCN-015)이라고 쓰고 domain/stock.md는 '재고 정보가 없는 상품'이라고 쓴다. 둘 다 재고 수량 0으로 같은 결과라 구현이 갈릴 시나리오가 없다. 이번 변경과도 무관하다",
+    "clarity: 계약·step·AC는 이번 검사 범위 밖이다",
+    "access: 로그인 일시 불가 응답(F03-FR-018): 로그인·재발급·로그아웃에만 오고 F04의 관리자 기능 다섯 개는 받지 않는다. 관리자 기능 앞의 재발급이 이 응답을 받으면 관리자 요청은 처리되지 않아 상품이 생기거나 바뀌지 않는다. F04-FR-008~011, F04-SCN-026과 어긋나지 않는다",
+    "access: 역할 반영 시점을 '받아들여진 로그인이나 재발급의 성공 응답부터'로 고친 것(F03-FR-012): F04-FR-013이 번호로만 가리키고 F04에 반영 시점을 다시 적은 문장이 없어 고칠 곳이 없다. 서버는 access token의 역할로, 웹은 응답의 회원 정보로 운영자인지 가려낸다",
+    "access: 역할을 거둔 운영자가 앞서 받은 access token으로 최대 access token 유효 시간 동안 관리자 기능을 쓰는 것: 이전 계약 검사(review-2.json 접근 권한 '역할 변경 뒤 token: F03-FR-012')에서 F03-FR-012에 맡겼다. F03-v2가 이 지연의 상한을 바꾸지 않아 근거가 그대로다",
+    "access: 재발급이 겹친다의 뜻 변경(domain/member.md): F04에 재발급 규칙이 없고, F04 Edge Cases의 '겹치면'은 상품 수정·삭제 요청끼리의 일이다",
+    "access: F03 Edge Cases가 받아들인 것(장애 뒤 끝난 로그인이 다시 유효해짐, 다른 기기가 같은 refresh token으로 먼저 재발급해 로그인을 이어 감): 운영자 로그인에도 해당하지만 고칠 대상이 F03이라 이 기능 spec의 발견이 아니다",
+    "access: 공개 목록·상세의 호출 주체와 응답 범위(F04-FR-001, F04-FR-005, F04-SCN-011): F03-FR-016의 뜻이 v2에서 바뀌지 않아 이전 판단이 그대로다",
+    "access: 구현 저장소 몫: 관리자 화면에서 재발급이 로그인 일시 불가 응답으로 실패했을 때의 문구와 다시 보내는 횟수·간격(F03 Edge Cases의 공통 처리)",
+    "access: 계약·step·AC: 이번 검사 범위 밖이다",
+    "concurrency: 로그인 일시 불가 응답(F03-FR-018)은 로그인·재발급·로그아웃만 받는다. 재고 늘리기·줄이기의 처리 실패는 domain/stock.md의 서버 오류이고, 이때 웹은 재고 멱등 키를 그대로 기억한다",
+    "concurrency: 재발급이 끝까지 실패해 처리되지 않은 변경(F03-FR-018)은 받을 때 표의 1순위(권한)에서 거부돼 재고가 바뀌지 않고 키도 묶이지 않는다. 회원이 다시 해도 한 번만 반영된다",
+    "concurrency: 로그인 필요 응답 뒤 그 변경을 다시 보낼지와 어느 키로 보낼지는 웹만 정하고 서버 결과는 어느 쪽이든 정해져 있다. 구현 저장소 몫이다(지난 검사 '401 뒤 재전송은 웹 몫', FR-018이 더한 '회원이 다시 하면 재발급부터'도 처리되지 않은 요청이라 근거가 그대로다)",
+    "concurrency: 재발급이 처리됐는데 503을 받아 다시 로그인한 뒤 관리자 상세로 돌아오면 키 기억이 지워진다. domain/stock.md가 '관리자 상세를 다시 열면' 지운다고 정했고, F05-SCN-015가 다시 조회한 값이 서버와 같다고 확인한다. v1의 서버 오류 경우와 같다",
+    "concurrency: 역할 변경 반영 시점(F03-FR-012 '성공 응답부터'): 역할을 잃은 뒤 같은 재고 멱등 키로 다시 보내면 받을 때 표 1순위에서 권한이 없다는 응답을 받는다. 결과는 정해져 있고, 옛 access token이 유효한 동안 결과가 갈리는 것은 F03 몫이다",
+    "concurrency: 겹친 재발급의 새 뜻은 같은 탭에서 함께 나간 재발급도 로그인을 끝내지 않게 바꿨을 뿐이다. F05의 동시 조회에 불리하지 않고 재고 멱등 키 규칙과 닿지 않는다",
+    "concurrency: 외부 호출 없음",
+    "concurrency: 한 번에 반영하는 방법은 구현 저장소 몫",
+    "concurrency: 새로고침 뒤 키 이어 쓰기는 웹 몫",
+    "concurrency: 응답이 보낸 순서와 반대로 올 때의 화면은 웹 몫",
+    "concurrency: 주문 경합은 F07·F02",
+    "concurrency: 삭제와 변경이 동시에 오면 두 결과 중 하나",
+    "concurrency: 이력 나눠 보기 중 끼어듦은 읽기 전용",
+    "concurrency: 계약·step·AC는 검사 범위 밖"
   ],
-  "not_applicable": {
-    "traceability": [
-      "계약·step·AC가 아직 없어 시나리오 → step → AC 칸과 step의 검증 대상 절은 볼 수 없다",
-      "출시 후에야 알 수 있는 완료 기준은 없어 제외한 것이 없다",
-      "어떤 요구·완료 기준에도 걸리지 않는 시나리오(고아)는 없다. 완료 기준 칸이 —인 시나리오는 규칙·경계를 요구만 가리키는 정상 형태다",
-      "목록·상세를 불러오지 못했을 때의 화면은 구현 저장소의 공통 처리라 시나리오가 필요 없다",
-      "페이지를 넘기는 사이 상품이 바뀌는 경우는 받아들인 Edge Case라 시나리오가 필요 없다",
-      "domain/product.md의 문장 정리(round 2 L3, M1)는 추적성 밖이라 확인하지 않았다"
-    ],
-    "domain": [
-      "상태 전이 닫힘: 등록으로 판매 상태 세 값에 들어가고 수정으로 서로 오가며 삭제는 의도한 끝 상태다",
-      "삭제의 진입 조건 불필요: F07-FR-004, F07-FR-012가 정했다",
-      "식별 분명: 상품 번호는 서버가 만들고 다시 쓰지 않는다",
-      "위험영역 시나리오는 모두 불변이다. 유동인 F04-SCN-002는 위험영역이 없는 FR-001의 화면 표시다",
-      "F08이 기대는 것: 상품 번호 재사용 없음, 삭제한 상품의 이름이 주문 내역에 보임(F04-SCN-023, 상태 표 F08 참조)",
-      "data-model.md·db-schema.md 없음",
-      "삭제의 저장 방식: 구현 저장소 몫",
-      "재고 반환: F05, F07-FR-012",
-      "이미 만든 주문의 단가·주문 금액: domain/order.md",
-      "접근 권한·경합: 다른 검사관 몫",
-      "계약·step·AC: 범위 밖"
-    ],
-    "concurrency": [
-      "외부 호출 없음: 이 기능은 결제·메일·원격 API를 부르지 않는다. 대표 사진 주소는 값으로 저장만 한다",
-      "같은 요청이 두 번 올 때: 등록은 상품이 둘 생기는 것을 사용자가 받아들였다(F04-SCN-028). 수정은 모든 값을 다시 보내 두 번 와도 결과가 같다(F04-FR-009). 다시 온 삭제는 찾을 수 없다는 응답을 받는다(F04-SCN-023, F04-SCN-028)",
-      "서로 다른 요청이 겹칠 때: 수정끼리는 하나의 값이 통째로 남고 섞이지 않는다. 삭제가 먼저면 수정은 찾을 수 없다는 응답을 받는다. 겹친 삭제는 하나만 성공한다(F04-SCN-027, F04-SCN-028)",
-      "운영자가 옛 화면을 보고 수정해 다른 수정을 덮어쓰는 경우: 운영자 한 명 가정과 '나중에 처리된 것이 남는다'로 사용자가 받아들였다",
-      "주문 생성과 상품 수정·삭제가 겹칠 때: F07-FR-004, F07-FR-005가 정했다",
-      "재고와 판매 상태는 서로 다른 값이라 겹쳐 바뀌어도 부딪히지 않는다. 재고의 동시성은 F05와 F07-FR-003의 몫이다",
-      "2차 이후 고친 곳 중 동시성에 닿는 것은 같은 때 등록한 상품의 순서뿐이고 결과가 정해져 있다(F04-FR-003, F04-SCN-006)",
-      "구현 저장소 몫: 한 목록 응답 안의 전체 상품 수와 상품, 상세 응답의 재고 수량과 품절로 보이는지를 같은 시점 값으로 맞추는 것",
-      "구현 저장소 몫: 등록 응답이 끊겼을 때 웹이 자동으로 다시 보낼지, 다시 보낸 삭제의 찾을 수 없음 응답을 화면에 어떻게 보일지",
-      "페이지를 넘기는 사이 상품이 바뀌어 겹치거나 빠지는 것은 사용자가 받아들였다",
-      "step·AC는 아직 없다. F04-SCN-027, F04-SCN-028의 AC는 두 요청을 실제로 동시에 보내 확인해야 한다"
-    ],
-    "access": [
-      "공개 목록·상세(F04-FR-001, F04-FR-005): 누구나 부르고 호출자와 상관없이 구매자에게 보이는 상품만 준다. 잘못된 token은 F03-FR-016으로 무시되고, 운영자 token이어도 결과가 같다",
-      "관리자 기능의 호출 주체와 신원 확인: F04-FR-013이 F04-FR-008~011을 관리자 기능으로 묶고 F03-FR-012로 운영자만 쓰게 했다. 로그인 필요와 권한 없음 응답이 정해졌다(F04-SCN-026)",
-      "주인 확인: 상품에 회원별 주인이 없어 자격은 운영자인지 하나다",
-      "비회원 신원 확인: 비회원 흐름은 공개 조회뿐이라 해당 없다",
-      "상품 번호만으로 보이는 경로: 판매 중지·삭제·없는 상품의 구매자 상세가 같은 응답이다(F04-SCN-011). 일반 회원의 관리자 기능 요청은 늘 권한 없음이라 존재 여부가 새지 않는다",
-      "목록 걸러내기: 구매자 목록은 F04-SCN-001, 관리자 목록은 F04-SCN-024",
-      "응답 필드: 구매자 응답에 판매 상태가 없다. 재고 수량은 사용자가 공개하기로 정한 값이다",
-      "삭제한 상품의 상품 이름: domain/product.md 상태 표가 주문 내역(F08) 밖에서는 아무에게도 보이지 않는다고 정했다",
-      "2차 이후 바뀐 곳은 호출 주체나 보이는 범위를 바꾸지 않는다",
-      "구현 저장소 몫: 일반 회원이 관리자 화면에 들어왔을 때 웹 화면, token 검증 방식과 권한·존재 확인 순서",
-      "계약·step·AC는 아직 없어 검사 범위 밖이다"
-    ],
-    "rules": [
-      "로그·DB뿐인 시나리오 없음",
-      "락·트랜잭션·캐시·화면 전환 지시 없음",
-      "구현 저장소 몫: 같은 때 등록한 상품끼리의 순서를 정하는 내부 키, 삭제의 저장 방식, 숫자 자료형, 실패 화면과 다시 시도",
-      "'재고 정보가 없으면'은 F07과 같은 말이라 둔다",
-      "용어집의 한 줄 뜻은 반복이 아니다",
-      "Edge Cases·Clarifications·시나리오가 같은 상황을 다루는 것은 템플릿 구조다",
-      "공통 처리 규칙 지킴",
-      "CLAUDE.md 표기 위반 없음",
-      "규칙 문서끼리 어긋남 없음",
-      "interview.md의 서버 API 경로·enum은 인터뷰 기록이다",
-      "계약·step·AC는 아직 없다"
-    ],
-    "clarity": [
-      "미해소 마커 없음",
-      "보안·성능 형용사 없음: 값의 범위가 모두 수치다",
-      "용어 불일치 없음: 판매 상태 품절과 품절로 보인다, 상품 이름과 회원 이름, 대표 사진과 대표 사진 주소가 갈려 쓰인다",
-      "F04-FR-006의 웹 차단과 '다른 기능이 맡는 것'은 화면 동작과 서버 거절 기준이라 충돌이 아니다",
-      "오류 코드 이름·응답 필드 모양·null 표현·거부에 실을 내용: 계약 단계",
-      "목록·상세 불러오기 실패 화면: 구현 저장소 몫",
-      "plan·step·AC·계약이 아직 없다"
-    ]
-  },
   "coverage": [],
   "fingerprint": {
-    "spec.md": "ff7485024143",
+    "spec.md": "308e829c1cde",
     "scenarios.md": "b9feba3dacf5",
-    "/glossary.md": "1aee859eba80",
+    "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
-    "/domain/member.md": "e24973a9976b",
-    "/domain/order.md": "9b108b35b9c9",
-    "/domain/payment.md": "39345c9d9cc8",
-    "/domain/product.md": "748f7a1d4120",
-    "/domain/refund.md": "4f013f7cf1a7"
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/order.md": "d970b3d09a83",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "abb4f510b64a",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/stock.md": "165f69a2f25b"
   },
   "previous_rounds": [
     {
@@ -642,6 +524,118 @@
           "inspector_id": "R1"
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "L1",
+          "category": "대상 불명확",
+          "severity": "LOW",
+          "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-029",
+          "summary": "페이지 번호가 소수이거나 아주 큰 수일 때의 결과가 정해지지 않았다",
+          "scenario": "웹이 페이지 번호로 1.5를 보내면 서버 A는 내림해 받고 서버 B는 거부한다",
+          "evidence": "F04-SCN-029 '0이거나 음수이거나 숫자가 아니면' - 1.5와 자료형 범위를 넘는 수는 어느 쪽인지 없다",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "'1 이상의 정수가 아니면 잘못된 요청'으로 좁히거나 계약의 입력 제약으로 넘긴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "inspector_id": "C6",
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "L2",
+          "category": "불변식 범위",
+          "severity": "LOW",
+          "location": "domain/product.md#불변식",
+          "summary": "'삭제한 상품은 다시 보이거나 바뀌지 않는다'가 재고(F07-FR-012)와 주문 내역 이름(F08-FR-006)까지 덮는 것처럼 넓게 쓰였다",
+          "scenario": "서버 개발자가 이 문장을 글자 그대로 읽고 삭제한 상품에 든 주문이 만료돼도 재고를 돌려주지 않게 만들면 F07-FR-012를 어긴다. 다만 API로 관찰되는 차이는 없다",
+          "evidence": "domain/product.md 불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다'. spec 관련 엔티티는 재고를 '읽기만 한다'로 상품과 가르지만 이 문장에는 그 경계가 없다",
+          "same_kind": [
+            "주문 내역에 삭제한 상품의 이름이 보이는 것(F08-FR-006, F04-SCN-023)을 '다시 보인다'로 읽는 경우"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'삭제한 상품은 목록·상세에 다시 보이지 않고 운영자가 바꿀 수 없다'로 좁힌다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            }
+          ],
+          "inspector_id": "D2",
+          "disposition": {
+            "kind": "fixed"
+          },
+          "conflicts_with": [],
+          "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
+        },
+        {
+          "id": "M1",
+          "category": "측정 기준 없음",
+          "severity": "MEDIUM",
+          "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-007",
+          "summary": "상품이 하나도 없을 때의 페이지 수가 정해지지 않았다",
+          "scenario": "구매자가 검색한 결과가 0개일 때 서버 A는 페이지 수 0, 서버 B는 1을 줘 웹의 페이지 표시가 구현마다 달라진다",
+          "evidence": "F04-FR-004 '전체 상품 수와 페이지 수를 받는다', F04-SCN-007 예는 45개뿐이고 0개일 때의 값은 어디에도 없다",
+          "same_kind": [
+            "관리자 목록(F04-FR-011이 F04-FR-004 참조)",
+            "F04-SCN-008의 검색 결과 0개"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "페이지 수는 전체 상품 수를 20으로 나눠 올림한 값이고 상품이 없으면 0이라고 적고, F04-SCN-007에 0개 예를 더한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "inspector_id": "C5",
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "M2",
+          "category": "정본 중복",
+          "severity": "MEDIUM",
+          "location": "domain/product.md#불변식, domain/product.md#식별",
+          "summary": "domain/product.md 안에서 삭제한 상품이 보이는지와 상품 이름의 공백 떼기를 두 곳에 적었고, 불변식 쪽에는 상태 표의 F08 예외가 빠졌다",
+          "scenario": "다음 버전에서 삭제 되돌리기를 더하며 상태 표만 고치면 불변식이 남아 서버 구현자가 어느 쪽을 따를지 못 정한다. 불변식만 읽은 구현자는 주문 내역에서 삭제한 상품의 이름을 숨겨 F04-SCN-023을 깬다",
+          "evidence": "불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다' vs 상태 표 삭제 줄. CLAUDE.md '같은 규칙을 여러 곳에 반복하지 않는다'",
+          "same_kind": [
+            "식별 '상품 이름: 앞뒤 공백을 떼고 1~50자다'와 '다듬기' 줄"
+          ],
+          "recommendation_kind": "remove",
+          "recommendation": "불변식의 삭제 문장을 빼고 상품 이름 줄의 '앞뒤 공백을 떼고'를 뺀다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "inspector_id": "R3",
+          "disposition": {
+            "kind": "fixed"
+          },
+          "conflicts_with": [],
+          "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
+        }
+      ]
     }
   ],
   "edited_after_review": {
@@ -653,5 +647,12 @@
     ],
     "reason": "Contract Review 2차 지적으로 F04-SCN-011(양의 정수가 아닌 상품 번호), F04-SCN-026(없는 번호·틀린 값이어도 같은 권한 응답)에 이미 정한 규칙을 드러내고, Edge Cases의 공통 처리 범위를 상품 목록·상품 상세·관리자 목록·관리자 상세로 적음(사용자 확인). 다시 검사하지 않고 닫음",
     "at": "2026-12-02T20:26:03.712269+09:00"
-  }
+  },
+  "round": 2,
+  "resolved": [
+    "L1",
+    "L2",
+    "M1",
+    "M2"
+  ]
 }
