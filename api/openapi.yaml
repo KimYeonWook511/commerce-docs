@@ -72,6 +72,8 @@ paths:
           $ref: '#/components/responses/Error'
         '500':
           $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
 
   /auth/reissue:
     post:
@@ -97,6 +99,8 @@ paths:
           $ref: '#/components/responses/Error'
         '500':
           $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
 
   /auth/logout:
     post:
@@ -120,6 +124,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/LogOutEnvelope'
         '500':
+          $ref: '#/components/responses/Error'
+        '503':
           $ref: '#/components/responses/Error'
 
   /payments:
@@ -1921,6 +1927,7 @@ components:
             - MEMBER_CREATED_WITHOUT_LOGIN
             - INVALID_CREDENTIALS
             - REFRESH_TOKEN_REJECTED
+            - LOGIN_UNAVAILABLE
             - PAYMENT_PG_NOT_SUPPORTED
             - ORDER_NOT_FOUND
             - PAYMENT_NOT_FOUND

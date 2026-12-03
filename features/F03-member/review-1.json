@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-01T22:55:39.054856+09:00",
-  "closed_at": "2026-12-01T22:55:39.111950+09:00",
-  "round": 2,
+  "generated_at": "2026-12-03T15:53:17.918575+09:00",
+  "closed_at": "2026-12-03T15:53:56.173394+09:00",
+  "round": 7,
   "inspectors": [
     "traceability",
     "domain",
@@ -12,153 +12,13 @@
   ],
   "findings": [
     {
-      "id": "N1",
-      "severity": "HIGH",
-      "category": "지킬 수 없는 요구",
-      "location": "F03-FR-011, F03-SCN-030, Edge Cases",
-      "summary": "쿠키로 정하는 로그아웃과 재발급이 F03-FR-011에서 빠지지 않았다",
-      "scenario": "회원이 바뀐 것을 모르는 탭에서 로그아웃을 처음 누르면 쿠키의 회원이 로그아웃된다",
-      "recommendation": "로그아웃과 재발급을 빼고 Edge Cases를 처음 보낸 것까지 넓힌다",
-      "reported_by": [
-        {
-          "inspector": "access",
-          "severity": "HIGH"
-        },
-        {
-          "inspector": "domain",
-          "severity": "HIGH"
-        },
-        {
-          "inspector": "concurrency",
-          "severity": "HIGH"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": "M3(fixed)의 남은 부분",
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N2",
-      "severity": "HIGH",
-      "category": "충돌",
-      "location": "F03-FR-017",
-      "summary": "로그인한 채로는 로그인할 수 없다는 것을 누가 막는지 없어 F03-FR-016과 부딪힌다",
-      "scenario": "서버가 유효한 로그인이 있다고 로그인을 거부하면 웹이 다룰 규칙이 없다",
-      "recommendation": "주어를 웹으로 쓰고 서버는 이 이유로 거부하지 않는다고 쓴다",
-      "reported_by": [
-        {
-          "inspector": "access",
-          "severity": "HIGH"
-        },
-        {
-          "inspector": "clarity",
-          "severity": "HIGH"
-        },
-        {
-          "inspector": "domain",
-          "severity": "MEDIUM"
-        },
-        {
-          "inspector": "concurrency",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N3",
-      "severity": "HIGH",
-      "category": "늦게 온 응답",
-      "location": "F03-FR-011, F03-SCN-047",
-      "summary": "로그아웃만 한 화면에 앞 로그인의 재발급 성공이 늦게 오는 경우가 빠졌다",
-      "scenario": "로그아웃하고 떠난 뒤 늦은 응답으로 화면이 다시 로그인된다",
-      "recommendation": "로그아웃한 화면이 다시 로그인된 것으로 보이지 않는다를 더한다",
-      "reported_by": [
-        {
-          "inspector": "concurrency",
-          "severity": "HIGH"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N4",
-      "severity": "HIGH",
-      "category": "동결된 계약과의 관계",
-      "location": "F03-FR-009, F03-SCN-021, features/index.md",
-      "summary": "재발급이 거부된 뒤 상품 화면에서 로그인하게 하는지가 F07 계약과 다르다",
-      "scenario": "상품 화면에서 주문하려 했는데 한쪽은 로그인하게 하고 한쪽은 그대로 보인다",
-      "recommendation": "회원이 하려 한 것이면 로그인하게 하고 화면이 스스로 보낸 요청이면 그대로 보인다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "HIGH"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N5",
+      "id": "AB1",
       "severity": "MEDIUM",
-      "category": "측정 기준",
-      "location": "F03-FR-003, domain/member.md",
-      "summary": "이메일 형식과 공백의 범위가 없다",
-      "scenario": "",
-      "recommendation": "형식과 공백을 정하고 서버가 판정한다",
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": "M15(fixed)의 남은 부분",
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N6",
-      "severity": "MEDIUM",
-      "category": "측정 기준",
-      "location": "glossary.md, F03-FR-008",
-      "summary": "access token 유효 시간을 어디서부터 세는지와 7일의 경계가 없다",
-      "scenario": "",
-      "recommendation": "서버는 만든 때부터, 웹은 받은 때부터 센다. 7일이 되면 끝난다",
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N7",
-      "severity": "MEDIUM",
-      "category": "도메인",
-      "location": "domain/member.md 전이",
-      "summary": "회원이 생기는 전이가 없고 역할 전이가 관련 엔티티에 없다",
-      "scenario": "",
-      "recommendation": "더한다",
+      "category": "받아들인 예외가 요구에서 빠지지 않음",
+      "location": "spec.md Edge Cases 빼앗긴 refresh token 줄, F03-FR-009, F03-SC-003",
+      "summary": "다른 기기가 먼저 재발급해 서버에서는 유효한데 이 기기는 다시 로그인해야 하는 경우가 '로그인이 유효하면 다시 로그인하지 않는다'에서 빠지지 않았다",
+      "scenario": "쿠키를 복사한 사람이 먼저 재발급하면 F03-FR-009 첫 문장대로 시험해 실패로 판정되고 서버도 웹도 가를 정보가 없다",
+      "recommendation": "'다시 로그인해야 하는 경우' 조건에 '다른 기기에서 같은 refresh token으로 먼저 재발급을 받았다'를 더하고 빼앗긴 refresh token 줄에는 받아들이는 근거만 남긴다",
       "reported_by": [
         {
           "inspector": "domain",
@@ -172,136 +32,16 @@
       }
     },
     {
-      "id": "N8",
-      "severity": "MEDIUM",
-      "category": "관찰 지점",
-      "location": "F03-SCN-043",
-      "summary": "전제를 API 응답으로 알 수 없다",
-      "scenario": "",
-      "recommendation": "다시 가입해 드러나는 결과로 쓴다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N9",
-      "severity": "MEDIUM",
-      "category": "플랫폼 내부",
-      "location": "F03-FR-017, F03-SCN-045, F03-SCN-046",
-      "summary": "옮겨 갈 화면이 불변에 들어갔다",
-      "scenario": "",
-      "recommendation": "목적지는 F03-FR-013과 유동인 F03-SCN-036에만 둔다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N10",
-      "severity": "MEDIUM",
-      "category": "반복",
-      "location": "범위, F03-SC-003, F03-FR-005, F03-FR-010",
-      "summary": "같은 규칙이 여러 곳에 있다",
-      "scenario": "",
-      "recommendation": "정본 하나만 둔다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": "M23(fixed)의 남은 부분",
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N11",
+      "id": "AB2",
       "severity": "LOW",
-      "category": "요구 칸",
-      "location": "F03-SCN-011",
-      "summary": "F03-FR-008이 없다",
-      "scenario": "",
-      "recommendation": "더한다",
+      "category": "지시어 모호",
+      "location": "spec.md Edge Cases 빼앗긴 refresh token 줄",
+      "summary": "'다시 로그인해도 그 로그인을'의 '그 로그인'이 새로 만든 로그인으로도 읽힌다",
+      "scenario": "끝나지 않는 로그인을 둘로 읽는 구현자가 생긴다",
+      "recommendation": "'새로 로그인해도'와 '앞의 로그인'으로 가른다",
       "reported_by": [
         {
-          "inspector": "traceability",
-          "severity": "LOW"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N12",
-      "severity": "LOW",
-      "category": "문구",
-      "location": "기능 경계, Clarifications",
-      "summary": "다시 보내지 않는다는 표현이 결과로 바꾼 문장과 다르다",
-      "scenario": "",
-      "recommendation": "결과로 맞춘다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "LOW"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N13",
-      "severity": "LOW",
-      "category": "문구",
-      "location": "domain/member.md 불변식",
-      "summary": "이 기능이 무엇인지 없다",
-      "scenario": "",
-      "recommendation": "API 요청으로 쓴다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "LOW"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "N14",
-      "severity": "LOW",
-      "category": "다른 기능의 몫",
-      "location": "F03-SCN-021, F03-SCN-040",
-      "summary": "상품 화면·조회를 불변에 못 박았다",
-      "scenario": "",
-      "recommendation": "예로 둔다",
-      "reported_by": [
-        {
-          "inspector": "rules",
+          "inspector": "clarity",
           "severity": "LOW"
         }
       ],
@@ -314,23 +54,43 @@
   ],
   "not_applicable": {
     "traceability": [
-      "step·AC는 아직 없다"
+      "계약·step·AC는 범위 밖이다",
+      "Edge Cases와 domain 불변식의 장애 예외는 요구에서 빼는 규칙이라 시나리오를 두지 않는다",
+      "F03-FR-003 거부 문구와 F03-FR-018 다시 보내는 횟수·간격은 구현 저장소 몫"
     ],
     "domain": [
-      "로그인의 전이는 들어갈 길과 나올 길이 모두 있다"
+      "서버는 처리했지만 응답이 503·500·유실인 로그인은 7일이 지나면 끝나는 나가는 길이 있다",
+      "장애로 없던 일이 되는 경우와 다시 로그인해야 하는 경우는 사용자가 받아들인 예외다",
+      "회원에게 끝나는 상태가 없는 것은 탈퇴가 범위 밖이라서다",
+      "웹이 겹침을 판별하는 방법은 구현 저장소 몫"
     ],
     "access": [
-      "남의 회원 정보를 조회하는 요청이 없다",
-      "로그인 시도 횟수 제한은 사용자가 제외했다"
+      "호출 주체와 신원 확인 수단이 F03-FR-012·F03-FR-016으로 정해졌다",
+      "로그인 빈 값 거부와 형식·길이 규칙은 이메일이 있는지 드러내지 않는다",
+      "로그인 일시 불가 뒤 이메일을 남기고 비밀번호를 비우는 것은 사용자가 정했다",
+      "로그인 500·응답 유실 뒤 비밀번호 칸을 비울지는 구현 저장소 몫",
+      "로그인 시도 횟수 제한은 범위 밖이다"
     ],
     "concurrency": [
-      "같은 이메일의 동시 가입과 같은 refresh token의 동시 재발급은 결과가 정해져 있다"
+      "같은 이메일의 동시 가입과 회원만 생긴 가입의 결과가 정해져 있다",
+      "같은 로그인을 두 번 보내도 쓸 수 없는 로그인만 남아 7일 뒤 끝난다",
+      "로그인 503·500·유실 뒤 서버가 처리했어도 쿠키는 성공 응답만 바꾼다",
+      "로그아웃 다시 보내기와 재발급과 동시에 일어난 로그아웃의 결과가 정해져 있다",
+      "외부 시스템 호출이 없다",
+      "다시 보내는 횟수·간격·타임아웃과 탭끼리 결과를 나누는 방법은 구현 저장소 몫",
+      "새 겹침 정의로 동시 재발급, 7일 지나 모두 거부, 503·응답 유실 뒤 처리됨, 같은 탭이 다시 보낸 재발급, 503 뒤 여러 탭이 다시 보냄의 결과가 하나로 정해진다"
     ],
     "rules": [
-      "관찰 지점이 로그·DB뿐이라고 적힌 시나리오는 없다"
+      "관찰 지점이 로그·DB뿐인 시나리오는 없다",
+      "바뀐 곳에 플랫폼 내부가 들어오지 않았다",
+      "로그인 503 뒤 비밀번호를 비우는 것은 사용자가 불변으로 정했다",
+      "웹이 재발급부터 보내는 것은 M20 반려 근거를 이어받는다",
+      "공통 처리에 맡김 줄은 conventions/common-handling.md 서식을 따른다"
     ],
     "clarity": [
-      "남은 마커가 없다"
+      "남은 마커가 없다",
+      "새 문장에 측정 기준 없는 형용사가 없다",
+      "F03-FR-009의 겹침 제외는 domain 정의로 읽는 법이 하나다"
     ]
   },
   "coverage": [
@@ -367,7 +127,8 @@
       "scenarios": [
         "F03-SCN-006",
         "F03-SCN-007",
-        "F03-SCN-048"
+        "F03-SCN-048",
+        "F03-SCN-056"
       ],
       "steps": [],
       "note": ""
@@ -401,7 +162,10 @@
         "F03-SCN-014",
         "F03-SCN-015",
         "F03-SCN-041",
-        "F03-SCN-044"
+        "F03-SCN-044",
+        "F03-SCN-053",
+        "F03-SCN-055",
+        "F03-SCN-057"
       ],
       "steps": [],
       "note": ""
@@ -425,7 +189,9 @@
         "F03-SCN-019",
         "F03-SCN-020",
         "F03-SCN-021",
-        "F03-SCN-044"
+        "F03-SCN-044",
+        "F03-SCN-055",
+        "F03-SCN-057"
       ],
       "steps": [],
       "note": ""
@@ -440,7 +206,8 @@
         "F03-SCN-025",
         "F03-SCN-027",
         "F03-SCN-041",
-        "F03-SCN-042"
+        "F03-SCN-042",
+        "F03-SCN-052"
       ],
       "steps": [],
       "note": ""
@@ -482,7 +249,8 @@
       "scenarios": [
         "F03-SCN-037",
         "F03-SCN-038",
-        "F03-SCN-043"
+        "F03-SCN-043",
+        "F03-SCN-049"
       ],
       "steps": [],
       "note": ""
@@ -490,7 +258,10 @@
     {
       "key": "F03-FR-015",
       "scenarios": [
-        "F03-SCN-039"
+        "F03-SCN-039",
+        "F03-SCN-044",
+        "F03-SCN-051",
+        "F03-SCN-054"
       ],
       "steps": [],
       "note": ""
@@ -509,6 +280,19 @@
       "key": "F03-FR-017",
       "scenarios": [
         "F03-SCN-045"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F03-FR-018",
+      "scenarios": [
+        "F03-SCN-044",
+        "F03-SCN-049",
+        "F03-SCN-050",
+        "F03-SCN-051",
+        "F03-SCN-052",
+        "F03-SCN-053"
       ],
       "steps": [],
       "note": ""
@@ -543,7 +327,10 @@
         "F03-SCN-016",
         "F03-SCN-019",
         "F03-SCN-020",
-        "F03-SCN-039"
+        "F03-SCN-039",
+        "F03-SCN-051",
+        "F03-SCN-053",
+        "F03-SCN-057"
       ],
       "steps": [],
       "note": ""
@@ -554,7 +341,8 @@
         "F03-SCN-022",
         "F03-SCN-023",
         "F03-SCN-024",
-        "F03-SCN-042"
+        "F03-SCN-042",
+        "F03-SCN-052"
       ],
       "steps": [],
       "note": ""
@@ -581,14 +369,17 @@
     }
   ],
   "fingerprint": {
-    "spec.md": "5444f0a537ba",
-    "scenarios.md": "0c4375eaf9bf",
-    "/glossary.md": "3e151d063c3c",
+    "spec.md": "f56c7a67db45",
+    "scenarios.md": "17752811c5a0",
+    "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
-    "/domain/member.md": "30e338447196",
-    "/domain/order.md": "9b108b35b9c9",
-    "/domain/payment.md": "39345c9d9cc8",
-    "/domain/refund.md": "4f013f7cf1a7"
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/order.md": "d970b3d09a83",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "abb4f510b64a",
+    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/stock.md": "165f69a2f25b"
   },
   "previous_rounds": [
     {
@@ -1153,16 +944,805 @@
           }
         }
       ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "N1",
+          "severity": "HIGH",
+          "category": "지킬 수 없는 요구",
+          "location": "F03-FR-011, F03-SCN-030, Edge Cases",
+          "summary": "쿠키로 정하는 로그아웃과 재발급이 F03-FR-011에서 빠지지 않았다",
+          "scenario": "회원이 바뀐 것을 모르는 탭에서 로그아웃을 처음 누르면 쿠키의 회원이 로그아웃된다",
+          "recommendation": "로그아웃과 재발급을 빼고 Edge Cases를 처음 보낸 것까지 넓힌다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "domain",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": "M3(fixed)의 남은 부분",
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N2",
+          "severity": "HIGH",
+          "category": "충돌",
+          "location": "F03-FR-017",
+          "summary": "로그인한 채로는 로그인할 수 없다는 것을 누가 막는지 없어 F03-FR-016과 부딪힌다",
+          "scenario": "서버가 유효한 로그인이 있다고 로그인을 거부하면 웹이 다룰 규칙이 없다",
+          "recommendation": "주어를 웹으로 쓰고 서버는 이 이유로 거부하지 않는다고 쓴다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N3",
+          "severity": "HIGH",
+          "category": "늦게 온 응답",
+          "location": "F03-FR-011, F03-SCN-047",
+          "summary": "로그아웃만 한 화면에 앞 로그인의 재발급 성공이 늦게 오는 경우가 빠졌다",
+          "scenario": "로그아웃하고 떠난 뒤 늦은 응답으로 화면이 다시 로그인된다",
+          "recommendation": "로그아웃한 화면이 다시 로그인된 것으로 보이지 않는다를 더한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N4",
+          "severity": "HIGH",
+          "category": "동결된 계약과의 관계",
+          "location": "F03-FR-009, F03-SCN-021, features/index.md",
+          "summary": "재발급이 거부된 뒤 상품 화면에서 로그인하게 하는지가 F07 계약과 다르다",
+          "scenario": "상품 화면에서 주문하려 했는데 한쪽은 로그인하게 하고 한쪽은 그대로 보인다",
+          "recommendation": "회원이 하려 한 것이면 로그인하게 하고 화면이 스스로 보낸 요청이면 그대로 보인다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N5",
+          "severity": "MEDIUM",
+          "category": "측정 기준",
+          "location": "F03-FR-003, domain/member.md",
+          "summary": "이메일 형식과 공백의 범위가 없다",
+          "scenario": "",
+          "recommendation": "형식과 공백을 정하고 서버가 판정한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": "M15(fixed)의 남은 부분",
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N6",
+          "severity": "MEDIUM",
+          "category": "측정 기준",
+          "location": "glossary.md, F03-FR-008",
+          "summary": "access token 유효 시간을 어디서부터 세는지와 7일의 경계가 없다",
+          "scenario": "",
+          "recommendation": "서버는 만든 때부터, 웹은 받은 때부터 센다. 7일이 되면 끝난다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N7",
+          "severity": "MEDIUM",
+          "category": "도메인",
+          "location": "domain/member.md 전이",
+          "summary": "회원이 생기는 전이가 없고 역할 전이가 관련 엔티티에 없다",
+          "scenario": "",
+          "recommendation": "더한다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N8",
+          "severity": "MEDIUM",
+          "category": "관찰 지점",
+          "location": "F03-SCN-043",
+          "summary": "전제를 API 응답으로 알 수 없다",
+          "scenario": "",
+          "recommendation": "다시 가입해 드러나는 결과로 쓴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N9",
+          "severity": "MEDIUM",
+          "category": "플랫폼 내부",
+          "location": "F03-FR-017, F03-SCN-045, F03-SCN-046",
+          "summary": "옮겨 갈 화면이 불변에 들어갔다",
+          "scenario": "",
+          "recommendation": "목적지는 F03-FR-013과 유동인 F03-SCN-036에만 둔다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N10",
+          "severity": "MEDIUM",
+          "category": "반복",
+          "location": "범위, F03-SC-003, F03-FR-005, F03-FR-010",
+          "summary": "같은 규칙이 여러 곳에 있다",
+          "scenario": "",
+          "recommendation": "정본 하나만 둔다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": "M23(fixed)의 남은 부분",
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N11",
+          "severity": "LOW",
+          "category": "요구 칸",
+          "location": "F03-SCN-011",
+          "summary": "F03-FR-008이 없다",
+          "scenario": "",
+          "recommendation": "더한다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N12",
+          "severity": "LOW",
+          "category": "문구",
+          "location": "기능 경계, Clarifications",
+          "summary": "다시 보내지 않는다는 표현이 결과로 바꾼 문장과 다르다",
+          "scenario": "",
+          "recommendation": "결과로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N13",
+          "severity": "LOW",
+          "category": "문구",
+          "location": "domain/member.md 불변식",
+          "summary": "이 기능이 무엇인지 없다",
+          "scenario": "",
+          "recommendation": "API 요청으로 쓴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "N14",
+          "severity": "LOW",
+          "category": "다른 기능의 몫",
+          "location": "F03-SCN-021, F03-SCN-040",
+          "summary": "상품 화면·조회를 불변에 못 박았다",
+          "scenario": "",
+          "recommendation": "예로 둔다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "findings": [
+        {
+          "id": "S1",
+          "severity": "MEDIUM",
+          "category": "받아들인 예외",
+          "location": "spec.md Edge Cases 장애로 없던 일이 되는 경우",
+          "summary": "장애로 로그아웃·재발급이 없던 일이 되는 예외의 방향·용어가 모호하고, 접근 쪽 근거가 없으며, 조건이 서버 내부라 화면·API로 가를 수 없다",
+          "scenario": "로그아웃과 겹친 재발급 응답이 쿠키를 다시 채운 뒤 장애로 로그아웃이 없던 일이 되면 다음 사람이 앞 회원으로 로그인된다",
+          "recommendation": "rules: 기능 spec에서 뺀다 / access: 근거를 적는다 / clarity: 방향을 못 박는다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S2",
+          "severity": "MEDIUM",
+          "category": "다시 보낸 재발급과 탭 간 겹침",
+          "location": "domain/member.md 식별 재발급이 겹친다, F03-FR-018",
+          "summary": "장애 뒤 다시 보낸 재발급이 다른 탭의 받아들여진 재발급에 밀려 거부되면 로그인이 끝난 것으로 보인다",
+          "scenario": "탭 A가 다시 보내는 사이 탭 B의 재발급이 먼저 받아들여지면 A가 로그인 화면을 띄운다",
+          "recommendation": "겹침을 다른 탭의 재발급이 받아들여졌는가로 가른다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S3",
+          "severity": "MEDIUM",
+          "category": "용어 불일치",
+          "location": "F03-FR-018, F03-SCN-044·049~053",
+          "summary": "503 응답에 이름이 없어 문서마다 다르게 부른다",
+          "scenario": "서버와 웹이 응답을 다르게 만든다",
+          "recommendation": "glossary에 이름을 더하고 통일한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S4",
+          "severity": "MEDIUM",
+          "category": "대상 불명확",
+          "location": "F03-FR-018",
+          "summary": "남기는 값과 이중 부정 문장이 모호하다",
+          "scenario": "한 구현은 비밀번호를 지우고 다른 구현은 남긴다",
+          "recommendation": "로그인 화면에 적은 이메일과 비밀번호로 쓰고 이중 부정을 푼다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S5",
+          "severity": "MEDIUM",
+          "category": "시나리오-요구 연결",
+          "location": "F03-SCN-044",
+          "summary": "F03-FR-015의 예외 시나리오가 F03-FR-015를 가리키지 않는다",
+          "scenario": "FR-015에서 출발하면 예외를 못 찾는다",
+          "recommendation": "SCN-044 요구 칸에 F03-FR-015를 더한다",
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S6",
+          "severity": "MEDIUM",
+          "category": "spec·domain 불일치",
+          "location": "domain/member.md 전이·불변식",
+          "summary": "'받아들여졌다'가 처리됐는데 503이 온 경우를 다루지 못한다",
+          "scenario": "서버 구현이 T1과 T2 중 무엇을 유효로 둘지 갈린다",
+          "recommendation": "받아들여졌다를 서버가 처리한 것으로 밝힌다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S7",
+          "severity": "MEDIUM",
+          "category": "플랫폼 내부",
+          "location": "F03-FR-018, F03-SCN-049",
+          "summary": "가입에서 회원을 먼저 만든다는 서버 처리 순서를 못 박았다",
+          "scenario": "서버가 한 번에 처리하면 SCN-049가 실패한다",
+          "recommendation": "처리 순서를 빼고 결과로 쓴다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S8",
+          "severity": "MEDIUM",
+          "category": "관찰 지점",
+          "location": "F03-SCN-050, F03-SCN-051, F03-FR-018",
+          "summary": "보내지 않는 것을 화면만으로 확인한다",
+          "scenario": "기다리던 요청이 처리돼도 화면만 보고 통과한다",
+          "recommendation": "결과로 쓰고 하려던 것의 조회를 관찰 지점에 더한다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "S11",
+          "severity": "MEDIUM",
+          "category": "충돌",
+          "location": "spec.md Clarifications Session 2026-12-01 Q2",
+          "summary": "옛 Clarification이 FR-015보다 넓게 읽힌다",
+          "scenario": "새 구현자가 응답이 없으면 모두 다시 로그인시킨다",
+          "recommendation": "좁히거나 바뀐 것으로 표시한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "findings": [
+        {
+          "id": "U1",
+          "severity": "MEDIUM",
+          "category": "받아들인 예외의 범위",
+          "location": "spec.md Edge Cases 장애 예외, domain/member.md 불변식",
+          "summary": "장애로 없던 일이 될 수 있는 것이 로그아웃·재발급뿐이라 같은 장애로 생긴 로그인이 사라지는 경우가 예외 밖에 남는다",
+          "scenario": "가입 직후 장애로 그 로그인이 사라지면 재발급이 거부되는데 F03-SCN-001·015가 그대로 불변이다",
+          "recommendation": "예외를 서버가 처리한 로그인의 변화(가입·로그인으로 생긴 것, 재발급, 로그아웃)로 넓힌다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "U2",
+          "severity": "MEDIUM",
+          "category": "측정 기준",
+          "location": "F03-FR-018, glossary.md, spec.md Edge Cases",
+          "summary": "로그인 일시 불가 응답이 오는 조건과 Edge Cases의 '장애'가 일반 처리 실패와 구분되지 않는다",
+          "scenario": "같은 장애에 서버 A는 이 응답을, 서버 B는 500을 준다",
+          "recommendation": "로그인을 다룰 수 없어 처리하지 못한 것은 모두 이 응답이라고 쓰고 '장애'를 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "U3",
+          "severity": "MEDIUM",
+          "category": "반복",
+          "location": "glossary.md, F03-FR-018, domain/member.md 전이",
+          "summary": "서버가 이미 처리했을 수 있다는 규칙이 세 곳에 있다",
+          "scenario": "한 곳만 고치면 서버와 웹이 다르게 만든다",
+          "recommendation": "정본을 domain/member.md 전이 머리에 두고 F03-FR-018은 가리키며 용어집은 뜻 한 줄만 둔다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "U4",
+          "severity": "LOW",
+          "category": "대상 불명확",
+          "location": "F03-FR-018",
+          "summary": "'재발급을 기다리던 것'과 '다시 하면'의 대상이 요구 안에서 풀리지 않는다",
+          "scenario": "다시 하면을 새로고침으로 읽는 구현이 생긴다",
+          "recommendation": "SCN-051과 같은 말로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "findings": [
+        {
+          "id": "Y1",
+          "severity": "HIGH",
+          "category": "겹침 판정의 관찰 주체",
+          "location": "domain/member.md 식별 '재발급이 겹친다', F03-FR-009, F03-SCN-055",
+          "summary": "겹침이 화면이 성공 응답을 받았는지로 정해져, 응답 전에 탭을 닫거나 새로고침하면 쿠키가 유효한데도 로그인이 끝난 것으로 보인다",
+          "scenario": "두 탭이 같은 refresh token으로 재발급하고 응답 전에 한 탭을 닫으면, 그 성공 응답이 쿠키를 바꿨는데 남은 탭은 로그인 화면으로 가고 공용 기기에서 다음 사람이 앞 회원으로 로그인된다",
+          "recommendation": "겹침을 성공 응답이 쿠키를 바꿨는지로 정하고 화면이 닫히거나 새로고침돼도 같다고 쓴 뒤 불변 시나리오를 더한다(F03-SCN-057)",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Y2",
+          "severity": "MEDIUM",
+          "category": "정의된 말의 오용·반복",
+          "location": "F03-FR-007, domain/member.md 불변식, spec.md Edge Cases·Clarifications",
+          "summary": "서버가 지킬 F03-FR-007 문장이 웹만 판정할 수 있는 '겹친다'에 걸려 있고, '겹친다'를 일반적인 뜻으로 쓴 곳이 있다",
+          "scenario": "서버가 겹침이 아닌 앞 refresh token 재사용에 로그인을 끝내 늦게 도착한 다른 탭의 재발급으로 모든 탭이 로그아웃된다",
+          "recommendation": "'같은 refresh token으로 보낸 재발급은 하나만 받아들여지고 거부된 재발급은 어느 로그인도 바꾸지 않는다'로 쓰고 일반적인 뜻은 '동시에 일어나다'로 바꾼다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Y3",
+          "severity": "MEDIUM",
+          "category": "지킬 수 없는 권한 반영 시점",
+          "location": "F03-FR-012",
+          "summary": "바뀐 역할의 기준이 웹이 성공 응답을 받은 때라 서버가 판별할 수 없다",
+          "scenario": "역할 변경 직전에 처리된 재발급의 응답이 변경 뒤에 닿으면 요구를 지킬 방법이 없다",
+          "recommendation": "기준을 서버가 받아들인 때로 되돌리고 그 밖의 access token은 유효 시간 안에 끝난다고 쓴다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Y4",
+          "severity": "MEDIUM",
+          "category": "미정의 경계",
+          "location": "F03-FR-018",
+          "summary": "로그인 일시 불가 응답과 그 밖의 처리 실패를 가르는 기준이 Clarifications에만 있다",
+          "scenario": "로그인을 만들다 시간 초과된 경우를 구현마다 503과 500으로 갈라 화면이 달라진다",
+          "recommendation": "기준(로그인을 만들거나 확인하거나 끝내지 못한 것)을 F03-FR-018에 둔다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Y5",
+          "severity": "MEDIUM",
+          "category": "용어 불일치",
+          "location": "F03-SCN-039, spec.md Clarifications Session 2026-12-01",
+          "summary": "'서버 오류'와 '서버가 처리하지 못했다는 응답'이 같은 것인지 정해지지 않았다",
+          "scenario": "'서버 오류'를 일시 불가 응답까지로 읽으면 F03-SCN-039와 F03-SCN-051이 겹쳐 보인다",
+          "recommendation": "'서버 오류'를 '서버가 처리하지 못했다는 응답'으로 맞춘다. 이 말은 쓰인 모든 곳에서 일시 불가 응답을 포함한다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "findings": [
+        {
+          "id": "Z1",
+          "severity": "HIGH",
+          "category": "불변 시나리오와 받아들인 예외의 충돌",
+          "location": "F03-SCN-057, domain/member.md 식별 '재발급이 겹친다'",
+          "summary": "F03-SCN-057의 '그 탭의 재발급이 성공했으면'이 서버 처리로도 읽히고, 정의의 '그 성공 응답을 받은 화면이 닫혔거나'가 응답 전에 닫힌 화면과 맞지 않는다",
+          "scenario": "응답 전에 닫힌 탭의 재발급을 서버가 처리했지만 쿠키가 바뀌지 않으면 남은 탭이 끝난 것으로 보이는 것이 맞는데, 시나리오를 서버 처리로 읽은 시험은 실패로 판정한다",
+          "recommendation": "시나리오를 '그 탭이 보낸 재발급의 성공 응답이 쿠키를 바꿨으면'으로, 정의를 '그 재발급을 보낸 화면이 응답 전에 닫혔거나 새로고침됐어도 같다'로 맞추고 관찰 지점에 API 응답을 더한다",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z2",
+          "severity": "MEDIUM",
+          "category": "전이와 요구의 어긋남",
+          "location": "F03-FR-018, Clarifications 2026-12-03",
+          "summary": "로그인 일시 불가 응답의 기준에 로그인을 이어 가는 것(재발급의 유효→유효)이 빠졌다",
+          "scenario": "재발급에서 refresh token을 확인한 뒤 새 refresh token을 저장하다 시간이 초과되면 구현마다 500과 503으로 갈린다",
+          "recommendation": "기준을 '만들거나 확인하거나 이어 가거나 끝내지 못한 것'으로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z3",
+          "severity": "MEDIUM",
+          "category": "빼앗긴 자격 증명",
+          "location": "F03-FR-007, spec.md Edge Cases",
+          "summary": "거부된 재발급이 로그인을 바꾸지 않아 빼앗긴 refresh token으로 먼저 재발급한 쪽의 로그인을 끊을 수 없는데 받아들인다는 기록이 없다",
+          "scenario": "다른 사람이 쿠키를 복사해 먼저 재발급하면 회원이 다시 로그인해도 그 로그인이 이어진다",
+          "recommendation": "사용자가 재사용 감지를 넣지 않고 받아들이기로 정해 Edge Cases와 Clarifications에 근거와 함께 적는다",
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z4",
+          "severity": "LOW",
+          "category": "용어 불일치",
+          "location": "F03-SCN-054",
+          "summary": "로그인 일시 불가 응답을 뺄 때 이 시나리오만 '다른'을 쓰지 않는다",
+          "scenario": "구현자가 일시 불가 응답까지 포함하는 말로 읽을 수 있다",
+          "recommendation": "'서버가 처리하지 못했다는 다른 응답'으로 맞춘다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
   "edited_after_review": {
     "files": [
-      "/domain/member.md",
-      "/glossary.md",
-      "scenarios.md",
       "spec.md"
     ],
-    "reason": "2차 검사의 HIGH 4·MEDIUM 6·LOW 4를 고쳤다. CRITICAL이 없고 새 장치 없이 문장을 좁히거나 주어·기준을 밝힌 것이라 사용자가 다시 검사하지 않고 닫기로 했다. 새로 정해진 것은 이메일 형식이다",
-    "at": "2026-12-01T22:55:39.111745+09:00"
-  }
+    "reason": "7회차 검사관 권고를 그대로 반영: '다시 로그인해야 하는 경우'에 다른 기기가 같은 refresh token으로 먼저 재발급을 받은 경우를 더함(AB1), 빼앗긴 refresh token 줄을 받아들이는 근거만 남기고 '새로 로그인해도'·'앞의 로그인'으로 가름(AB2). 결정 내용은 그대로",
+    "at": "2026-12-03T15:53:56.173179+09:00"
+  },
+  "resolved": [
+    "Z1",
+    "Z2",
+    "Z3",
+    "Z4",
+    "AA1"
+  ]
 }
