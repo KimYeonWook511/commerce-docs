@@ -1,95 +1,36 @@
 {
-  "generated_at": "2026-11-30T23:10:00+09:00",
+  "generated_at": "2026-12-03T22:04:06.949801+09:00",
   "inspectors": [
-    "traceability",
-    "domain",
-    "concurrency",
-    "access",
-    "rules",
-    "clarity"
+    "traceability"
   ],
   "findings": [],
   "not_applicable": {
     "traceability": [
-      "step·AC 범위 밖",
-      "완료 기준 모두 확인 가능",
-      "거부 이름 일치",
-      "재고 0 규칙 SCN-005",
-      "주문 경로 정합은 domain 몫",
-      "Clarification은 SCN-038로 확인",
-      "관리자 상세는 관찰 지점"
-    ],
-    "domain": [
-      "상태 전이 변경 없음",
-      "유동 없음",
-      "재고 문장 이동 맞음",
-      "Clarification과 23행 맞음",
-      "결제 결과 화면 경로는 구현 몫",
-      "F01-FR-005 줄임은 대상 아님",
-      "거부 7개 맞음",
-      "domain이 data-model 대신",
-      "계약·step 범위 밖"
-    ],
-    "concurrency": [
-      "Clarification은 이름만 정함",
-      "SCN-036은 관찰 문장",
-      "SCN-045 결과 닫힘",
-      "외부 호출 없음",
-      "구현 방식은 구현 몫"
-    ],
-    "access": [
-      "SCN-036 관리자 상세 확인은 운영자 화면",
-      "로그인·소유 확인 v2와 같음",
-      "이름 변경·재고 규칙 이동은 무관"
-    ],
-    "rules": [
-      "반복 없음",
-      "줄임말 없음",
-      "옛 이름 없음",
-      "없어진 동작 없음",
-      "로그·DB 시나리오 없음",
-      "공통 처리 맡김 없음",
-      "order.md 변경 없음",
-      "구조 규칙 없음",
-      "step·AC·계약 범위 밖",
-      "결제 결과 화면 주문 경로 범위는 domain·clarity 몫",
-      "F05 의존 표기 규칙 없음"
-    ],
-    "clarity": [
-      "품절 상태와 품절로 보인다 차이",
-      "코드 이름은 계약 단계",
-      "CART·DIRECT 일치",
-      "FR-018 문장 불변",
-      "H1은 추적성 몫",
-      "step·AC 범위 밖"
+      "SCN-005의 '재고 정보가 없으면'은 domain/stock.md의 '재고 정보가 없는 상품은 재고 수량이 0'과 같은 대상이고 거부 이름도 그대로다",
+      "F07-FR-004의 품절 상태는 판매 상태 품절이라 F04의 '품절로 보인다' 정의 변경과 무관하다",
+      "F04-FR-007 반영 지연(다음 조회)은 F07 재고 확인이 성공 응답 뒤 조회이거나 시간 한도가 있어 영향이 없다",
+      "판매 중지·삭제 상품이 장바구니에서 보이는 것(F06 몫)에 기대는 F07 문장이 없다",
+      "모든 요구·완료 기준에 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
+      "보이지 않는 상품의 재고 확인 방법은 구현 저장소 몫"
     ]
   },
   "coverage": [],
   "round": 1,
-  "closed_at": "2026-12-03T00:45:30.650976+09:00",
+  "closed_at": "2026-12-03T22:04:07.002577+09:00",
   "fingerprint": {
-    "spec.md": "d01b68edbf98",
+    "spec.md": "f74ded25d639",
     "scenarios.md": "5e9a07ae18e6",
-    "/glossary.md": "44b8cfbf4166",
+    "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "e24973a9976b",
+    "/domain/member.md": "c2e090b36cbe",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/domain/stock.md": "165f69a2f25b"
+    "/domain/stock.md": "d781c7a257f7"
   },
-  "edited_after_review": {
-    "files": [
-      "/domain/order.md",
-      "/glossary.md",
-      "scenarios.md",
-      "spec.md"
-    ],
-    "reason": "Contract Review 2차 발견을 사용자 확인 뒤 고치며 SCN-031 줄임말과 Clarifications 두 줄을 바꿨다",
-    "at": "2026-12-03T00:45:30.650789+09:00"
-  },
+  "edited_after_review": null,
   "previous_rounds": [
     {
       "round": 1,
@@ -261,6 +202,11 @@
           }
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": []
     }
-  ]
+  ],
+  "resolved": []
 }
