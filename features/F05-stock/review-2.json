@@ -1,104 +1,103 @@
 {
   "inspectors": [
-    "traceability",
-    "domain",
-    "concurrency",
     "access",
+    "clarity",
+    "concurrency",
+    "domain",
     "rules",
-    "clarity"
+    "traceability"
   ],
-  "findings": [],
-  "not_applicable": {
-    "traceability": [
-      "step·AC 없음",
-      "출시 후 지표 없음",
-      "SCN-012 주문 거부는 F07",
-      "이력 기록·동시 처리는 구현 몫",
-      "SCN-015 줄이기는 오류 행이 덮음",
-      "조회 INTERNAL_ERROR는 공통 처리",
-      "수량 범위 domain 위임",
-      "SCN-017은 이전 이력 확인"
-    ],
-    "domain": [
-      "상태 전이 없음",
-      "되돌릴 수 없는 전이",
-      "위험영역",
-      "식별·유일성",
-      "사유·오류·필드 대응",
-      "운영자 이름",
-      "키 길이 data 키",
-      "domain이 data-model 대신",
-      "step·AC 없음"
-    ],
-    "concurrency": [
-      "외부 호출 없음",
-      "원자성은 서버 몫",
-      "서버 오류 뒤 같은 키는 한 번",
-      "거부 뒤 새 키 안전",
-      "경합 결과 정해짐",
-      "다시 보낸 수량 차이 처리됨",
-      "삭제 뒤 재전송 정해짐",
-      "응답 없음 판정 시간 등은 웹 몫",
-      "게이트웨이 5xx는 공통 관례",
-      "사용자가 받아들인 위험",
-      "step·AC 없음"
-    ],
-    "access": [
-      "호출 주체 정해짐",
-      "신원 확인은 F03-FR-012",
-      "security·401·403 있음",
-      "남의 데이터 경로 없음",
-      "다른 운영자 키로 엿보기 없음",
-      "목록 필터 해당 없음",
-      "권한 검사 먼저",
-      "응답 필드 과다 없음",
-      "존재 여부 노출 없음",
-      "운영자 사이 순서",
-      "관리자 경로 분리",
-      "토큰 판정은 구현 몫",
-      "step·AC 없음"
-    ],
-    "rules": [
-      "규칙 문서 일관",
-      "구조 위반 없음",
-      "ADR 따름",
-      "공통 처리 규칙대로",
-      "산출물 있음",
-      "null 설명 관례",
-      "경유 참조",
-      "glossary·domain 한 줄 겹침은 저장소 방식",
-      "Clarifications는 기록",
-      "다시 보내기는 다른 검사관",
-      "조회 상품 번호 판정은 다른 검사관",
-      "step·AC 없음"
-    ],
-    "clarity": [
-      "step·AC 없음",
-      "동시 처리 구현은 서버 몫",
-      "재조회 실패는 공통 처리",
-      "401은 F03",
-      "조회 순서 정해짐",
-      "수량 범위 위임",
-      "비슷한 오류 이름",
-      "StockIdempotencyKey 우회는 규칙 몫"
-    ]
-  },
-  "closed_at": "2026-12-03T00:09:36.698746+09:00",
+  "findings": [
+    {
+      "id": "CR-K1",
+      "category": "오류의 웹이 할 일과 고친 규칙의 전제 어긋남",
+      "severity": "HIGH",
+      "location": "features/F05-stock/contract.md#오류",
+      "summary": "결과를 모르는 변경을 다시 보낸 것이 STOCK_NOT_ENOUGH·STOCK_LIMIT_EXCEEDED로 거부되면 계약은 '줄이지/늘리지 못했다'고 못박지만, Session 2026-12-03은 앞서 보낸 같은 변경이 그 뒤 받아들여질 수 있다고 본다",
+      "scenario": "재고 5에 폐기 5(k1)가 응답 없이 끝나고 처음 요청은 아직 판정 전 → 주문 생성으로 재고 4 → 같은 폐기를 다시 넣은 k1 요청이 먼저 판정돼 STOCK_NOT_ENOUGH → 웹은 '재고가 모자라 줄이지 못했다'고 보이고 4를 다시 불러옴 → 주문 만료로 5가 된 뒤 처음 요청이 받아들여져 0 → 운영자는 폐기가 안 됐다고 믿고 조정 줄이기 5를 새 재고 멱등 키로 넣어, 그사이 입고가 있었다면 재고가 실제보다 5 적어진다",
+      "evidence": "contract.md 오류 STOCK_NOT_ENOUGH '재고가 모자라 줄이지 못했다고 보이고', STOCK_LIMIT_EXCEEDED '재고 상한을 넘어 늘리지 못했다고 보이고' / spec.md Session 2026-12-03 '지우지 않는다. 앞서 보낸 같은 변경이 그 뒤 받아들여질 수 있다' / domain/stock.md '같은 재고 멱등 키로 보낸 요청끼리는 … 하나씩 차례로 판정한 것과 같다' / F05-SCN-015 새 문장은 재고 수량만 보고 거부 뒤 화면 표시는 확인하지 않는다",
+      "same_kind": [
+        "STOCK_LIMIT_EXCEEDED 줄: 다시 보낸 입고가 재고 상한 초과로 거부된 뒤 주문 생성으로 재고가 줄어 처음 입고가 받아들여지는 경우",
+        "UNAUTHORIZED·FORBIDDEN 줄: 'F03 계약을 따른다'로 F03-FR-018 '처리되지 않는다'와 '권한이 없다고 보인다'만 남고, 앞서 보낸 변경이 반영됐는지 모른다는 표시를 유지할지 정해지지 않았다"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "오류 표 아래에 '결과를 모르는 변경을 다시 보낸 늘리기·줄이기가 거부되면 웹은 그 거부를 보이되 앞서 보낸 변경은 반영됐는지 모른다고 함께 보인다'를 한 줄 더한다. 웹이 domain/stock.md의 기억으로 판별해 지키고, F05-SCN-015에 '다시 넣은 폐기가 재고가 모자라다는 거부를 받으면 반영됐는지 모른다는 표시가 남는다'를 화면 관찰로 더해 확인한다",
+      "origin": "changed",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "concurrency",
+          "severity": "HIGH"
+        },
+        {
+          "inspector": "clarity",
+          "severity": "HIGH"
+        }
+      ],
+      "disposition": {
+        "kind": "fixed",
+        "note": "요청 규칙에 '다시 보낸 변경의 거부' 줄을 더함. 시나리오는 고치지 않음(F05-SCN-015가 '반영됐는지 모른다고 보인다'를 확인)"
+      }
+    }
+  ],
+  "not_applicable": [
+    "rules: 웹의 재고 멱등 키 기억 규칙: 어느 키를 보내는지와 재고가 몇 번 느는지로 관찰되고 F05-SC-003을 서버와 웹이 함께 지키는 약속이라 플랫폼 내부가 아니다. 기억을 지우는 때를 성공 응답과 관리자 상세 다시 열기로 좁힌 이번 변경도 응답 종류와 운영자의 동작으로 정해 저장 방식·화면 전환 방식이 없다",
+    "rules: 구현 저장소 몫: 웹이 기억을 어디에 두는지(메모리·브라우저 저장소), 서버가 묶인 재고 멱등 키를 무엇으로 저장·직렬화하는지",
+    "rules: 요청 규칙의 차례·판정 순서와 '만료되지 않는다'는 결과로만 적혔고 락·트랜잭션·저장 방식이 없다",
+    "rules: Clarifications Session 2026-12-03 줄과 고친 2026-12-02 답은 결정 기록이라 플랫폼 내부가 아니다",
+    "rules: F05-SCN-015 추가 문장의 관찰 지점은 화면과 API 응답이고 로그·DB뿐인 관찰이 없다",
+    "rules: F03-v2 의존: 계약은 F03 계약 줄을 가리키기만 하고, LOGIN_UNAVAILABLE은 로그인·재발급·로그아웃에만 와서 재고 경로로 새어 든 것이 없다",
+    "rules: 오류 표 어느 줄도 기억을 지우라고 하지 않아 고친 기억 규칙과 어긋나는 지시가 없다. 거부 응답 문구가 실제 결과와 맞는지와 게이트웨이 5xx 처리는 clarity·concurrency 검사관 몫",
+    "rules: 응답 껍데기 ADR과 공통 처리 규칙을 따른다. 공통 처리에 맡긴 것은 조회 실패뿐이고 늘리기·줄이기의 응답 없음은 맡기지 않았다",
+    "rules: step·AC 없음",
+    "contract: 이전 결과 review-2.json에는 열린 발견이 없다(1~3회차 발견이 모두 fixed). 그래서 resolved에 적을 id가 없다",
+    "contract: LOGIN_UNAVAILABLE(503): F03-FR-018대로 로그인·재발급·로그아웃에만 온다. 재고 경로 openapi에도 503이 없다. 재발급이 실패하는 경로는 F03 계약 UNAUTHORIZED 줄이 덮고 기억이 남아 같은 재고 멱등 키로 간다",
+    "contract: 재고 경로의 코드 없는 503·게이트웨이 5xx: 이전 처리 '게이트웨이 5xx는 공통 관례'(review-2 동시성 검사관)를 이어받는다. v2에서는 거부로 보든 서버 오류로 보든 기억이 남아 결과가 같으니 근거가 더 단단해졌다",
+    "contract: UNAUTHORIZED 뒤 재발급하고 저절로 다시 보낼지 운영자가 다시 누르게 할지: 같은 재고 멱등 키라 서버 결과가 같다. 구현 저장소 몫",
+    "contract: 처음 보낸 변경이 바로 거부된 뒤에도 기억이 남는지(domain 문장 '응답을 받기 전이거나…'를 두 가지로 읽을 수 있음): 거부된 재고 멱등 키는 묶이지 않아 어느 쪽으로 읽어도 서버 결과가 같다. 구현 저장소 몫",
+    "contract: 재고 멱등 키 자체가 INVALID_REQUEST로 거부된 뒤 기억이 남아 같은 잘못된 키를 다시 쓰는 경우: 웹이 키를 만드는 방식의 문제이고 서버 동작이 기대지 않는다. 구현 저장소 몫",
+    "contract: 409 줄의 '재고와 이력을 다시 조회한다'를 관리자 상세를 다시 여는 것으로 구현하면 기억이 지워지는 문제: '다시 열기'를 어떻게 판정할지는 웹만 정하고 서버가 기대지 않는다. 이전 처리(review-1 3회차 명확성 검사관 '다시 열기 판정은 구현 저장소 몫')를 이어받는다. F05-SCN-014가 다시 열지 않고 다시 조회하는 것을 확인한다",
+    "contract: 다시 온 요청 줄과 재고 멱등 줄: domain/stock.md를 가리키기만 해서 바뀐 기억 규칙과 어긋나지 않는다",
+    "contract: 용어: 재고 멱등 키·세 거부 이름과 코드·관리자 상세·바뀐 뒤 재고 수량·바뀐 수량·사유 일곱 개가 glossary, domain, spec, contract, openapi에서 같다. '성공 응답'은 F03-v2 계약과 같은 뜻이다",
+    "contract: openapi 재고 경로와 스키마: F05-v1 이후 바뀌지 않았다. 응답 코드가 계약 오류 표와 맞는다",
+    "contract: 의존 F04-v2: 태그가 아직 없다(spec/F04-product 브랜치에서 진행 중). 받은 설명대로 F04 계약 '상태값'과 '요청 규칙'의 나눠 보기가 v1과 같다면 F05 계약의 참조는 그대로 맞는다. 동결 순서는 Spec Review 몫",
+    "contract: 의존 F07-v2와 이미 동결된 F07-v3: 의존 번호를 맞출지는 계약 범위 밖이다(Spec Review 몫)",
+    "contract: 구현 설계: 검사 범위 밖",
+    "domain: 상태값과 사유: contract.md 상태값 7개 = domain/stock.md 사유 표 7줄 = openapi StockReason enum = glossary. 늘리기 [INBOUND, ADJUSTMENT], 줄이기 [DISPOSAL, ADJUSTMENT]가 사유 표의 '쓰는 곳'과 같다. 이번에 바뀌지 않았다",
+    "domain: 재고 상태: domain/stock.md 상태는 '해당 없음'이고, 계약의 soldOut은 F04 계약 '상태값'을 가리켜 상태를 따로 만들지 않는다",
+    "domain: 전이와 주문 쪽 전이: domain/stock.md 전이 네 줄이 domain/order.md에서 재고가 움직이는 전이(INIT 생성, 만료·포기로 CANCELED, 구매자 취소·일부 취소)와 사유 넷으로 하나씩 맞는다. F07-v3의 domain/order.md 변경은 거부 이름·주문 경로뿐이라 재고 전이에 영향이 없다",
+    "domain: 오류 표와 받을 때 순서: 받을 때 1~6번 줄이 UNAUTHORIZED·FORBIDDEN, INVALID_REQUEST, 재전송 200·STOCK_IDEMPOTENCY_KEY_CONFLICT, PRODUCT_NOT_FOUND, STOCK_NOT_ENOUGH, STOCK_LIMIT_EXCEEDED와 하나씩 맞고 openapi ErrorEnvelope enum에 모두 있다",
+    "domain: 고친 기억 규칙과 계약: 계약은 기억을 지우는 때를 적지 않고 INTERNAL_ERROR 줄과 요청 규칙 '재고 멱등'이 domain/stock.md 식별을 가리키기만 해 contract.md를 고치지 않아도 어긋나지 않는다. v1의 '거부 응답에 지운다'가 남은 곳이 없다",
+    "domain: 결과를 모르는 변경의 재전송이 STOCK_NOT_ENOUGH·STOCK_LIMIT_EXCEEDED·FORBIDDEN을 받은 뒤: 그 거부는 받을 때 1번 줄이나 3번 줄 뒤에서 정해져 재고 멱등 키가 묶이지 않는다. 기억이 남아 같은 재고 멱등 키로 다시 보내면 앞선 변경이 받아들여졌을 때는 처음 응답, 아니면 처음처럼 판정돼 F05-SCN-015의 새 문장과 맞는다",
+    "domain: PRODUCT_NOT_FOUND 뒤 관리자 목록으로 가는 것: 기억은 관리자 상세를 다시 열 때 지워지고 상품 삭제는 되돌릴 수 없어, 앞선 변경이 늦게 판정돼도 같은 거부다",
+    "domain: UNAUTHORIZED·재발급 실패(F03-v2): F03 계약대로 재발급을 먼저 보내고, 재발급이 LOGIN_UNAVAILABLE로 끝내 실패해도(F03-FR-018) 기억이 남아 같은 재고 멱등 키로 간다. 재고 요청 자체는 LOGIN_UNAVAILABLE을 받지 않는다",
+    "domain: 재발급 뒤 웹이 저절로 다시 보낼지: 이전 처리(review-1 3회차 '구현 저장소 몫')를 승계한다. 어느 쪽이든 같은 재고 멱등 키라 서버 결과가 같아 다른 플랫폼의 동작이 이 결정에 달려 있지 않다",
+    "domain: 다시 보낸 변경이 재고 부족·상한 거부를 받은 뒤 화면 문구('줄이지 못했다'/'늘리지 못했다')와 앞선 변경이 나중에 받아들여질 수 있다는 것: 서버 동작이 이 문구에 기대지 않아 구현 저장소 몫이고, 화면 표시는 domain 상태·전이 관점 밖이다",
+    "domain: 웹이 만든 재고 멱등 키가 INVALID_REQUEST나 STOCK_IDEMPOTENCY_KEY_CONFLICT를 받으면 기억이 남아 관리자 상세를 다시 열 때까지 같은 거부가 되풀이되는 것: 규칙대로 만든 웹에서는 생기지 않고, 생겨도 거부라 재고가 바뀌지 않는다. 웹 혼자 정할 일이라 구현 저장소 몫",
+    "domain: 게이트웨이 5xx·코드 없는 503: 이전 처리 'review-2 동시성 검사관: 게이트웨이 5xx는 공통 관례'를 승계한다. F03-v2가 코드 없는 503을 다룬 것은 F03 계약 안의 일이고 재고 요청의 근거는 바뀌지 않았다",
+    "domain: 의존 F04-v2: 이 저장소에 F04-v2 태그가 아직 없지만 의존 버전은 domain 상태·전이 관점 밖이다. 계약이 가리키는 F04 계약 '상태값'(soldOut)과 '요청 규칙'의 나눠 보기는 지금 F04 계약에 있다",
+    "domain: 구현 설계·step·AC: 검사 범위 밖"
+  ],
+  "closed_at": "2026-12-03T16:41:35.237006+09:00",
   "coverage": [],
   "fingerprint": {
-    "spec.md": "509eeaf29822",
-    "scenarios.md": "a23ac21a7ffe",
-    "contract.md": "6b968658aa8f",
-    "/glossary.md": "0c20cf1abb3c",
+    "spec.md": "c1f5c0118887",
+    "scenarios.md": "b9aac1db9a94",
+    "contract.md": "535f09e7422f",
+    "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "e24973a9976b",
-    "/domain/order.md": "9b108b35b9c9",
+    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/domain/stock.md": "165f69a2f25b",
-    "/api/openapi.yaml": "d6298203dd30"
+    "/domain/stock.md": "d781c7a257f7",
+    "/api/openapi.yaml": "f1409d22aff3"
   },
   "previous_rounds": [
     {
@@ -581,17 +580,20 @@
           }
         }
       ]
+    },
+    {
+      "round": 1,
+      "findings": []
     }
   ],
   "edited_after_review": {
     "files": [
-      "/api/openapi.yaml",
-      "/domain/stock.md",
-      "contract.md",
-      "scenarios.md",
-      "spec.md"
+      "contract.md"
     ],
-    "reason": "3차 발견(MEDIUM 2, LOW 1)을 사용자 확인 뒤 문장 정리와 시나리오 한 줄로 고쳤다",
-    "at": "2026-12-03T00:09:36.698150+09:00"
-  }
+    "reason": "검사관 세 명의 같은 권고를 한 줄로 반영: 요청 규칙에 '다시 보낸 변경의 거부'를 더해 기억해 둔 변경을 다시 보낸 늘리기·줄이기가 성공 응답이 아닌 응답을 받으면 앞서 보낸 변경은 반영됐는지 모른다고 보이게 함. 오류 표 각 줄은 그대로",
+    "at": "2026-12-03T16:41:35.236270+09:00"
+  },
+  "round": 2,
+  "resolved": [],
+  "generated_at": "2026-12-03T16:41:35.174422+09:00"
 }
