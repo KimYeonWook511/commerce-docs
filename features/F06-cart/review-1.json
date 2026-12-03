@@ -1,51 +1,30 @@
 {
   "inspectors": [
-    "clarity"
+    "traceability"
   ],
-  "findings": [
-    {
-      "id": "N3",
-      "category": "용어 불일치(spec·glossary)",
-      "severity": "LOW",
-      "location": "features/F06-cart/spec.md#Clarifications, #F06-FR-002",
-      "summary": "판매하지 않는 상품이라는 거부의 이름이 spec 안에서 거부 이름과 상품 묶음을 가리키는 말로 섞여 쓰인다",
-      "scenario": "계약이나 웹 문구를 쓰는 사람이 Clarifications의 '판매하지 않는 상품은 없는 상품·판매 중지·삭제를 구분하지 않는다'를 상품의 성질로 읽으면 판매 중지 상품과 없는 상품에 다른 거부 코드를 줘도 된다고 읽을 수 있다",
-      "recommendation_kind": "add",
-      "recommendation": "거부를 가리키는 곳은 전부 용어집 이름 '판매하지 않는 상품이라는 거부'로 쓴다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "clarity",
-          "severity": "LOW"
-        }
-      ],
-      "disposition": {
-        "kind": "fixed"
-      }
-    }
-  ],
+  "findings": [],
   "not_applicable": {
-    "clarity": [
-      "남은 마커 없음",
-      "측정 기준 없는 새 문장 없음",
-      "domain/cart.md 담기 순서표와 Clarifications·F06-FR-002·SCN-004·022의 순서와 이름이 같다",
-      "C1('주문할 수 있는지')은 이전 반려 근거가 유효해 다시 올리지 않는다"
+    "traceability": [
+      "F06-v4에서 바뀐 것은 의존 표기와 머리말 태그뿐이라 요구·완료 기준·시나리오 사슬은 F06-v3와 같다",
+      "F03-v4의 10초 판정 변경은 F06이 쓰는 로그인 필요 응답 규칙에 닿지 않는다",
+      "F04-v4·F07-v5는 의존 표기만 올린 버전이라 상품·판매 상태·재고·주문 거부 이름이 그대로다",
+      "F02-v3의 glossary 결제사 답·취소 멱등 키 줄은 F06 문서에 쓰이지 않는다",
+      "서버가 잴 수 없는 오차의 폭은 구현 저장소 몫"
     ]
   },
-  "closed_at": "2026-12-03T22:17:49.601418+09:00",
+  "closed_at": "2026-12-04T04:07:52.598213+09:00",
   "coverage": [],
   "fingerprint": {
-    "spec.md": "811fe7e5edd5",
+    "spec.md": "1a1d3a9c66d3",
     "scenarios.md": "90238d248f01",
-    "/glossary.md": "eb688a98443e",
+    "/glossary.md": "2619d75f02cf",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
     "/domain/member.md": "c2e090b36cbe",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/refund.md": "088ef877ec64",
     "/domain/stock.md": "d781c7a257f7"
   },
   "previous_rounds": [
@@ -656,19 +635,36 @@
           }
         }
       ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "N3",
+          "category": "용어 불일치(spec·glossary)",
+          "severity": "LOW",
+          "location": "features/F06-cart/spec.md#Clarifications, #F06-FR-002",
+          "summary": "판매하지 않는 상품이라는 거부의 이름이 spec 안에서 거부 이름과 상품 묶음을 가리키는 말로 섞여 쓰인다",
+          "scenario": "계약이나 웹 문구를 쓰는 사람이 Clarifications의 '판매하지 않는 상품은 없는 상품·판매 중지·삭제를 구분하지 않는다'를 상품의 성질로 읽으면 판매 중지 상품과 없는 상품에 다른 거부 코드를 줘도 된다고 읽을 수 있다",
+          "recommendation_kind": "add",
+          "recommendation": "거부를 가리키는 곳은 전부 용어집 이름 '판매하지 않는 상품이라는 거부'로 쓴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
-  "edited_after_review": {
-    "files": [
-      "spec.md"
-    ],
-    "reason": "2회차 N3: '판매하지 않는 상품'을 거부를 가리키는 세 곳에서 용어집 이름 '판매하지 않는 상품이라는 거부'로 맞췄다. 이름만 바뀌고 뜻·순서는 그대로라 다시 검사하지 않았다(사용자 확인)",
-    "at": "2026-12-03T22:17:49.601234+09:00"
-  },
-  "round": 2,
-  "resolved": [
-    "N1",
-    "N2"
-  ],
-  "generated_at": "2026-12-03T22:17:49.545278+09:00"
+  "edited_after_review": null,
+  "round": 1,
+  "resolved": [],
+  "generated_at": "2026-12-04T04:07:52.538166+09:00"
 }
