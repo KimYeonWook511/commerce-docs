@@ -1,80 +1,106 @@
 {
-  "generated_at": "2026-12-03T15:50:25.522276+09:00",
-  "round": 5,
+  "generated_at": "2026-12-03T21:43:37.112310+09:00",
+  "round": 1,
   "inspectors": [
-    "traceability",
-    "domain",
     "access",
+    "clarity",
     "concurrency",
+    "domain",
     "rules",
-    "clarity"
+    "traceability"
   ],
   "findings": [
     {
-      "id": "AA1",
+      "id": "AG1",
+      "category": "가리키는 대상이 둘로 읽힘",
       "severity": "MEDIUM",
-      "category": "풀어쓰지 않은 표현",
-      "location": "spec.md Edge Cases 빼앗긴 refresh token 줄, Clarifications 2026-12-03",
-      "summary": "'다른 곳'과 '먼저 재발급한 쪽의 로그인'이 누구·어느 로그인인지 흐려 같은 기기의 겹침과 섞여 읽힌다",
-      "scenario": "'다른 곳'에 같은 기기의 다른 탭을 넣으면 거부된 탭이 이어진다는 F03-SCN-057과 반대로 읽힌다",
-      "recommendation": "'다른 기기에서 같은 refresh token으로 먼저 재발급을 받으면'으로 풀고 로그인이 하나임을 드러낸다",
+      "location": "features/F03-member/contract.md#요청 규칙 쿠키",
+      "summary": "쿠키 유지 기간을 '`domain/member.md` 전이의 기간'으로 가리키는데, 전이 표에 10초 기간이 새로 생겨 7일인지 10초인지 갈리지 않는다",
+      "scenario": "서버 개발자가 전이 표에서 10초 줄을 보고 쿠키 Max-Age를 10초로 정한다 → 브라우저를 다시 열거나 몇 분 뒤 새로고침하면 쿠키가 없어 재발급이 거부되고 F03-SCN-015·F03-SC-003이 깨진다",
+      "evidence": "contract.md 49행 '응답부터 `domain/member.md` 전이의 기간 동안 유지되며'. domain/member.md 전이 표 39행 '…10초가 지났다', 40행 '…7일이 됐다'",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "쿠키 줄이 '로그인이 시간이 지나 끝나는 `domain/member.md` 전이의 기간'이나 'F03-FR-008의 기간'처럼 어느 기간인지 직접 가리키게 한다",
+      "origin": "changed",
+      "carried_disposition": null,
       "reported_by": [
+        {
+          "inspector": "traceability",
+          "severity": "MEDIUM"
+        },
+        {
+          "inspector": "domain",
+          "severity": "MEDIUM"
+        },
         {
           "inspector": "clarity",
-          "severity": "MEDIUM"
+          "severity": "LOW"
         }
       ],
-      "origin": "changed",
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed"
-      }
-    },
-    {
-      "id": "AA2",
-      "severity": "MEDIUM",
-      "category": "반복",
-      "location": "contract.md LOGIN_UNAVAILABLE 줄",
-      "summary": "로그인 일시 불가 응답 기준이 F03-FR-018과 계약에 문장째 두 번 적혀 있다",
-      "scenario": "한쪽만 고치면 새 refresh token 저장 실패에 서버마다 500과 503으로 갈린다",
-      "recommendation": "계약 줄을 'F03-FR-018을 따른다'로 가리키게 줄인다",
-      "reported_by": [
-        {
-          "inspector": "rules",
-          "severity": "MEDIUM"
-        }
-      ],
-      "origin": "changed",
-      "carried_disposition": null,
       "disposition": {
         "kind": "fixed"
       }
     }
   ],
   "not_applicable": {
-    "traceability": [
-      "step·Acceptance Criteria는 계약 검사 범위 밖",
-      "LOGIN_UNAVAILABLE 판정 방법과 다시 보내는 횟수·간격·문구는 구현 저장소 몫"
-    ],
     "domain": [
-      "역할 상태값이 계약·domain·openapi에서 같다",
+      "역할 상태값(ROLE_USER, ROLE_ADMIN)이 계약·domain·openapi에서 같고 이번에 바뀌지 않았다",
+      "계약 상태값 절의 'REFRESH_TOKEN_REJECTED면 실린 refresh token으로는 이어 갈 수 없다'는 새 전이(10초 뒤 로그인이 끝남)에서도 참이고, 응답이 같은 거부라 웹이 상태를 다르게 해석할 길이 없다",
+      "새 전이의 두 시각(바꾼 재발급이 받아들여진 때, 이 재발급이 서버에 닿은 때)은 서버가 모두 안다. 이미 끝난 로그인에는 from이 유효가 아니라서 전이가 일어나지 않아 불변식과 맞는다",
+      "F03-SCN-058의 '응답을 받고 10초 뒤 보낸다'는 조건은 domain 전이의 10초 조건을 언제나 만족시켜 어긋나지 않는다",
+      "반영 지연 줄의 '끝난 로그인의 재발급'과 바뀐 불변식의 범위(로그아웃·재발급·시간으로 끝남)가 같다",
+      "openapi 재발급 응답(200/401/500/503)은 바뀌지 않았고 새 응답 코드가 필요 없다는 결정과 맞다",
+      "서버가 바뀌기 전의 refresh token을 어떻게 알아보고 무엇에 저장하는지, 10초를 어느 시계로 재는지는 구현 저장소 몫",
       "장애 뒤 어디까지 없던 일이 되는지와 저장소를 잃지 않게 만드는지는 구현 저장소 몫"
     ],
+    "rules": [
+      "플랫폼 내부: 바뀐 계약 두 줄(REFRESH_TOKEN_REJECTED의 관련 시나리오, 반영 지연)과 domain/member.md의 새 전이·불변식에 락·캐시 키·트랜잭션·저장 방식이 없다. 10초는 계약에 없고 domain 전이 한 곳에만 있으며, 웹은 10초 안이든 밖이든 같은 REFRESH_TOKEN_REJECTED를 받아 동작이 10초에 달려 있지 않다",
+      "서버가 재발급으로 바뀌기 전의 refresh token을 어떻게 알아보고 무엇에 저장하는지, '서버에 닿은 때'를 서버 안 어디서 재는지, 여러 서버의 시각을 어떻게 맞추는지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "openapi: F03-v2 뒤로 바뀌지 않았다. 재발급의 401·500·503과 ErrorEnvelope의 REFRESH_TOKEN_REJECTED가 그대로라 응답 코드를 바꾸지 않은 결정과 맞는다",
+      "쿠키 규칙: 로그인을 끝내는 재발급도 거부라서 F03-FR-006에 따라 쿠키를 바꾸지 않는다. 같은 기기에서 늦게 닿은 재발급이 다른 탭의 쿠키를 지우지 않고 F03-SCN-013과 맞는다",
+      "웹이 할 일: 새 경우 모두 REFRESH_TOKEN_REJECTED 줄(F03-FR-009·F03-FR-011)과 LOGIN_UNAVAILABLE 줄의 '다시 보낸 재발급이 REFRESH_TOKEN_REJECTED를 받으면 그 줄대로'로 정해진다. 같은 기기에서 늦게 닿아 로그인이 끝났는데 이어지는 것처럼 보이는 동안은 spec Edge Cases 첫 줄이 뺀다",
+      "common-handling: 재발급·로그아웃을 다시 보내는 횟수·간격을 공통 처리에 맡긴 것은 10초 규칙 뒤에도 조건을 지킨다. 바뀌기 전의 refresh token으로 다시 보내는 때가 10초 안이든 밖이든 같은 거부를 받고 회원은 다시 로그인하므로, 다른 플랫폼의 동작이 달라지지 않고 돈·데이터·권한 피해가 없다",
+      "CLAUDE.md 문서 작성: 바뀐 계약 문구에 되풀이한 규칙, 'spec'만 쓴 곳, 옛 이름, 한국어 이스케이프, 영문 용어 뒤 띄어쓰기 어긋남이 없다. 재발급 겹침 줄은 F03-FR-007을 가리키고 그 요구가 domain 전이를 가리켜 정본이 한 곳이다",
+      "CHANGELOG의 F03-v3 항목, features/index.md의 버전 열, F03에 기대는 F04·F05·F06을 다시 맞춰 보는 것은 spec-harness 플러그인 feature skill의 동결 단계 몫이라 이번 계약 검사의 발견이 아니다",
+      "다른 관점에 넘기는 관찰: 반영 지연 줄의 '앞서 받은 access token'은 로그아웃만 다루는 F03-FR-010과 역할 변경을 다루는 F03-FR-012만 가리켜 재발급으로 끝난 로그인의 access token이 언제까지 쓰이는지는 이 줄로 찾을 수 없다. F03-FR-008의 30분 상한으로 정해지고 웹 동작이 달라지지 않아 이 관점의 발견이 아니다. 가리킬 요구를 더할지는 traceability·clarity 몫이다"
+    ],
+    "traceability": [
+      "10초를 재는 방법, 재발급으로 바뀌기 전의 refresh token을 알아보는 방법, 바뀐 때를 무엇에 저장하는지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫",
+      "로그인을 끝내는 거부와 거부만 하는 재발급이 같은 응답이라는 것은 계약·openapi에서 같은 코드(REFRESH_TOKEN_REJECTED, 401)로 정해져 있다. message 문구를 같게 쓰는 것은 F03-FR-007을 서버가 지키는 일이고 웹은 message로 동작을 가르지 않아 구현 저장소 몫",
+      "새 경우마다 웹이 할 일이 F03-FR-009와 domain 식별의 '재발급이 겹친다' 정의로 정해진다. 10초가 지나 보낸 기기와 먼저 재발급한 기기는 겹친 것이 아니어서 끝난 것으로 보고, 같은 기기에서 10초를 넘겨 닿은 겹친 재발급은 Edge Cases가 받아들인다",
+      "로그인을 끝내는 거부도 쿠키를 바꾸지 않는 것은 F03-FR-006과 계약 쿠키 줄 그대로다",
+      "앞의 refresh token의 재발급으로 끝난 로그인의 access token은 F03-FR-008의 30분 상한으로 늦어도 그 안에 쓸 수 없게 된다. 더 빨리 막을지는 구현 저장소 몫",
+      "openapi는 바뀌지 않았고 재발급 응답(200·401·500·503)과 ErrorEnvelope enum이 계약 오류 표와 같다. 새 상태값은 없다",
+      "F03-SCN-058의 요구(F03-FR-005, F03-FR-007)가 재발급 엔드포인트의 관련 요구 칸에 이미 있어 요구 없는 계약 요소가 없다",
+      "다른 기능 계약 가운데 F03 재발급을 가리키는 F06 계약은 '재발급이 거부돼 로그인이 끝난' 경우만 쓰고 '거부는 로그인을 바꾸지 않는다'에 기대지 않는다. 의존 기능을 다시 맞출지는 이 계약 검사 범위 밖"
+    ],
     "access": [
-      "엔드포인트별 호출 주체가 계약·openapi·spec에서 같고 503이 주체를 바꾸지 않는다",
-      "장애로 끝난 로그인이 다시 유효해지는 Edge Case의 수용 근거가 성립한다"
+      "엔드포인트별 호출 주체: 재발급이 로그인을 끝낼 수 있게 됐지만 그렇게 할 수 있는 쪽(바뀌기 전 refresh token을 가진 쪽)은 F03-FR-010 로그아웃으로 이미 같은 일을 할 수 있었다. 계약의 재발급·로그아웃 '누가'와 openapi security가 spec과 같고 새 권한이 생기지 않았다",
+      "남의 데이터 노출 없음: 로그인을 끝내는 재발급도 다른 거부와 같은 REFRESH_TOKEN_REJECTED(ErrorEnvelope, Set-Cookie 없음)라, 보낸 쪽은 로그인이 끝났는지나 다른 기기가 이어 가는지를 알 수 없다. 거부가 쿠키를 바꾸지 않는 것은 F03-FR-006과 계약 쿠키 줄이 같다",
+      "서버가 가를 수 있음: 같은 기기와 다른 기기를 기기로 가르지 않고 domain 전이의 10초(바꾼 재발급이 받아들여진 때부터 이 재발급이 닿은 때까지)로 가른다. 잘못 가르는 두 경우는 Edge Cases에 받아들이는 근거가 있다. 어느 로그인인지는 domain 식별 'refresh token은 로그인 하나의 것'으로, 서버가 준 적 없는 값과는 F03-FR-016으로 갈린다",
+      "웹이 할 일: 새 경우에도 REFRESH_TOKEN_REJECTED 줄의 'F03-FR-009와 F03-FR-011을 따라 정한다'로 정해진다. 빼앗긴 쪽 기기는 쿠키를 바꾼 성공 응답이 없어 끝난 것으로 보고, 같은 기기에서 늦게 닿은 재발급은 겹친 것으로 본 뒤 다음 재발급이 거부되면 끝난 것으로 본다. 끝내지 못한 경우는 F03-FR-018대로 LOGIN_UNAVAILABLE이라 같은 쿠키로 다시 보낼 때 다시 판정된다",
+      "반영 지연 줄의 access token 부분은 F03-FR-010(로그아웃)과 F03-FR-012(역할)를 가리킨다. 재사용으로 끝난 로그인의 access token도 F03-FR-008·F03-SCN-017의 유효 시간 상한(30분 이하)으로 늦어도 쓸 수 없게 돼 결과가 갈리지 않는다. 더 일찍 막을지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다(spec 검사에서도 같은 처리)",
+      "domain 전이 10초 줄의 '누가: 웹'은 기존 재발급 줄과 같은 표기다. 빼앗은 쪽이 웹 밖에서 보내도 서버 판정은 쿠키의 refresh token과 시간만 보므로 결과가 달라지지 않는다",
+      "구현 저장소 몫: 서버가 바뀌기 전의 refresh token을 어떻게 알아보고 무엇에 얼마나 오래 저장하는지, '서버에 닿은 때'를 어디서 재는지. 다른 플랫폼의 동작이 이 결정에 달려 있지 않다",
+      "이전 처리 승계: 반려된 M1의 근거('로그아웃했으면 앞 로그인이 서버에서 끝나 생기지 않는다')가 그대로라 다시 올리지 않는다. F03-v2의 Z3(재사용을 알아채지 않고 받아들임)은 사용자 결정이 바뀌어 근거가 사라졌고 계약에 옛 문장이 남지 않았다",
+      "다른 origin 줄은 브라우저에만 걸리는 규칙이고 이번 변경과 무관하게 F03-v2와 같다"
+    ],
+    "clarity": [
+      "오류 표의 모든 코드에 웹이 할 일이 있다. 재발급으로 바뀌기 전의 refresh token이 10초가 지나 닿아 로그인이 끝나는 새 경우도 REFRESH_TOKEN_REJECTED 줄('F03-FR-009와 F03-FR-011을 따라 그 기기의 로그인이 끝난 것인지 정한다')이 덮는다. 다른 기기가 먼저 재발급한 경우는 겹침이 아니어서 로그인이 끝난 것으로 보인다. 같은 기기의 늦은 재발급은 겹침으로 이어진다고 봤다가 다음 재발급이 거부될 때 끝난 것으로 보이고, Edge Cases 첫 줄이 이 경우를 요구에서 뺀다",
+      "용어가 glossary·spec·contract·openapi에서 같다. 계약의 '끝난 로그인'은 glossary의 '로그인: 유효하거나 끝났다', domain 상태 '끝남'과 같다. glossary·openapi는 F03-v2 뒤로 바뀌지 않았고, 새 오류 코드나 필드가 없어 openapi enum과 계약 오류 표가 같다",
+      "glossary의 '재발급'은 이어 가며 새로 받는 것으로 정의되는데, spec이 '로그인이 끝나는 재발급'을 쓰는 것은 요청의 뜻으로 쓰는 기존 용법('거부된 재발급')과 같다. spec 검사에서 이번에 생긴 문제가 아니라고 정리됐고 계약은 새 용법을 더하지 않았다",
+      "반영 지연 줄의 '앞서 받은 access token은 F03-FR-010과 F03-FR-012를 따른다'는 10초 규칙으로 끝난 로그인의 access token을 직접 다루지 않는다. 하지만 F03-FR-008의 30분 상한으로 결과가 같고 웹 동작이 이것에 달려 있지 않아 구현 저장소 몫이다",
+      "'같은 거부'가 message까지 같은지는 서버가 혼자 정한다. 응답 껍데기 ADR에 따라 웹은 code만 보고 message를 화면에 그대로 보이지 않으므로 다른 플랫폼의 동작이 달려 있지 않다. 구현 저장소 몫이다",
+      "서버가 바뀌기 전의 refresh token을 어떻게 알아보고 바뀐 때를 무엇에 저장하는지, '서버에 닿은 때'를 어디서 재는지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "구현 설계(step·AC)는 이번 검사 범위 밖이다"
     ],
     "concurrency": [
       "외부 시스템 호출이 없다",
-      "다시 보내는 횟수·간격·타임아웃, 탭끼리 맞추는 방법은 구현 저장소 몫"
-    ],
-    "rules": [
-      "계약에 저장소 종류·락·장애 판정 방식이 새지 않았다",
-      "로그인 503 뒤 입력값을 남기는 것은 웹 혼자의 화면 동작이지만 사용자가 정해 불변으로 둔다(버전을 올리는 대가를 알고 유지)"
-    ],
-    "clarity": [
-      "오류 표의 모든 코드에 웹이 할 일이 있다",
-      "용어가 glossary·spec·contract·openapi에서 같다"
+      "다시 보내는 횟수·간격·타임아웃과 탭끼리 맞추는 방법은 구현 저장소 몫: 다시 보낸 요청에는 보내는 순간의 쿠키가 실려, 낡은 refresh token은 쿠키가 이미 낡은 때(그 기기는 v2에서도 다시 로그인해야 하는 경우)에만 실린다. 10초 규칙이 더해져도 웹이 보는 결과가 같다",
+      "10초를 서버의 어느 지점(프록시·애플리케이션)에서 재는지, 서버마다 시계가 다른 것, 바뀌기 전의 refresh token을 어떻게 알아보고 무엇에 저장하는지는 구현 저장소 몫: 응답이 같아 웹의 동작이 이것에 달려 있지 않다",
+      "재발급으로 끝난 로그인에서 앞서 받은 access token을 바로 막을지 유효 시간까지 둘지는 구현 저장소 몫: 어느 쪽이든 access token 유효 시간 상한(F03-FR-008, 30분 이하)을 넘지 않고, 웹은 로그인 필요 응답(UNAUTHORIZED)을 받으면 같은 순서로 처리한다",
+      "로그인을 끝내는 거부와 거부만 하는 거부의 message를 같게 할지는 구현 저장소 몫: message는 화면에 쓰지 않으며(adr/20261119-api-response-envelope.md), 웹은 code로만 판단한다",
+      "같은 기기에서 겹친 재발급이 10초 넘게 늦게 닿아 로그인이 끝나는 틈은 spec.md Edge Cases에 받아들인 예외로 적혀 있고 spec 검사에서 닫혔다. 그 뒤 웹이 할 일(다음 재발급이 거부되면 로그아웃된 것으로 보인다)도 정해져 있다"
     ]
   },
   "coverage": [
@@ -353,27 +379,26 @@
     }
   ],
   "fingerprint": {
-    "spec.md": "f56c7a67db45",
-    "scenarios.md": "17752811c5a0",
-    "contract.md": "bc76ae67fc6c",
+    "spec.md": "f8ceb637c80e",
+    "scenarios.md": "5d65fa0d6700",
+    "contract.md": "ed14544b2c3e",
     "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/member.md": "c2e090b36cbe",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/domain/stock.md": "165f69a2f25b",
+    "/domain/stock.md": "d781c7a257f7",
     "/api/openapi.yaml": "f1409d22aff3"
   },
   "edited_after_review": {
     "files": [
-      "contract.md",
-      "spec.md"
+      "contract.md"
     ],
-    "reason": "5회차 검사관 권고를 그대로 반영: 계약 LOGIN_UNAVAILABLE 줄을 F03-FR-018을 가리키게 줄임(AA2), 빼앗긴 refresh token 줄을 '다른 기기'로 풀어 씀(AA1, Spec Review 7회차에서 검사함)",
-    "at": "2026-12-03T15:53:56.235262+09:00"
+    "reason": "1회차 검사관 권고를 그대로 반영한 문구 수정: 쿠키 줄이 가리키는 domain 전이의 기간을 '로그인이 시간이 지나 끝나는' 전이로 밝힘(AG1). 결정 내용은 그대로",
+    "at": "2026-12-03T21:43:37.169339+09:00"
   },
   "previous_rounds": [
     {
@@ -1067,18 +1092,56 @@
           }
         }
       ]
+    },
+    {
+      "round": 5,
+      "findings": [
+        {
+          "id": "AA1",
+          "severity": "MEDIUM",
+          "category": "풀어쓰지 않은 표현",
+          "location": "spec.md Edge Cases 빼앗긴 refresh token 줄, Clarifications 2026-12-03",
+          "summary": "'다른 곳'과 '먼저 재발급한 쪽의 로그인'이 누구·어느 로그인인지 흐려 같은 기기의 겹침과 섞여 읽힌다",
+          "scenario": "'다른 곳'에 같은 기기의 다른 탭을 넣으면 거부된 탭이 이어진다는 F03-SCN-057과 반대로 읽힌다",
+          "recommendation": "'다른 기기에서 같은 refresh token으로 먼저 재발급을 받으면'으로 풀고 로그인이 하나임을 드러낸다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AA2",
+          "severity": "MEDIUM",
+          "category": "반복",
+          "location": "contract.md LOGIN_UNAVAILABLE 줄",
+          "summary": "로그인 일시 불가 응답 기준이 F03-FR-018과 계약에 문장째 두 번 적혀 있다",
+          "scenario": "한쪽만 고치면 새 refresh token 저장 실패에 서버마다 500과 503으로 갈린다",
+          "recommendation": "계약 줄을 'F03-FR-018을 따른다'로 가리키게 줄인다",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
   "resolved": [
-    "X1",
-    "X2",
-    "X3",
-    "X4",
-    "Z1",
-    "Z2",
-    "Z3",
-    "Z4",
-    "Y2"
+    "AA1",
+    "AA2"
   ],
-  "closed_at": "2026-12-03T15:53:56.235924+09:00"
+  "closed_at": "2026-12-03T21:43:37.170443+09:00"
 }
