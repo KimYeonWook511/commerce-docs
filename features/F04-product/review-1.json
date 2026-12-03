@@ -1,30 +1,23 @@
 {
-  "generated_at": "2026-12-03T21:59:32.366931+09:00",
-  "closed_at": "2026-12-03T21:59:32.426864+09:00",
+  "generated_at": "2026-12-04T03:56:38.347586+09:00",
+  "closed_at": "2026-12-04T03:56:38.403528+09:00",
   "inspectors": [
     "traceability"
   ],
   "findings": [],
   "not_applicable": {
     "traceability": [
-      "traceability: 계약·step·AC는 검사 범위 밖이라 시나리오 → step → AC 연결은 보지 않았다",
-      "traceability: 요구 F04-FR-001~013과 완료 기준 F04-SC-001~005 모두 시나리오가 하나 이상 있다(F04-FR-007은 F04-SCN-017, F04-FR-012는 F04-SCN-016, F04-FR-013은 F04-SCN-026)",
-      "traceability: 어떤 요구에도 걸리지 않는 시나리오는 없다. 완료 기준 칸이 —인 시나리오는 규칙·경계를 요구에만 묶은 정상 형태다",
-      "traceability: F03-v3에서 바뀐 곳(F03-FR-007, domain/member.md의 10초 전이와 바뀐 불변식, F03 Edge Cases·Clarifications, F03-SCN-012 문장, 새 F03-SCN-058)은 F04 spec·scenarios·interview가 가리키지 않는다. F04에는 '재발급'과 'refresh token'이 나오지 않는다",
-      "traceability: F04가 가리키는 F03-FR-012(관리자 기능, 로그인 필요·권한 없음 응답)와 F03-FR-016(로그인이 필요 없는 요청)은 F03-v2와 F03-v3에서 문장이 같아 F04-FR-013·F04-SCN-026의 추적이 그대로다",
-      "traceability: 재발급으로 바뀌기 전의 refresh token 때문에 운영자 로그인이 끝나 관리자 요청이 처리되지 않는 경우는 v2에서 재발급이 거부되던 결과와 같아 F04-SCN-026·F04-SCN-028이 기대는 결과가 달라지지 않는다. 고칠 대상이 있다면 F03이다",
-      "traceability: F04-v2 이후 바뀐 domain/stock.md(거부 응답을 받아도 재고 멱등 키 기억을 지우지 않음)는 F05의 웹 동작이고, F04가 기대는 재고 수량과 '품절로 보인다'(F04-SCN-013·015·016)는 그대로다",
-      "traceability: domain/product.md와 glossary.md는 F04-v2 이후 바뀌지 않았다",
-      "traceability: 이전 결과(review-1.json)의 발견이 없어 해소 여부를 확인할 항목이 없다",
-      "traceability: 목록·상세를 불러오지 못했을 때의 화면은 구현 저장소 몫(공통 처리)이라 시나리오가 필요 없다",
-      "traceability: 페이지를 넘기는 사이 상품이 바뀌는 경우는 받아들인 Edge Case라 시나리오가 필요 없다"
+      "F04가 F03을 가리키는 곳(F04-FR-013의 F03-FR-012, F04-SCN-026, 범위의 '로그인과 운영자인지는 F03이 정한다', 로그인이 필요 없는 요청 F03-FR-016)은 F03-v4에서 그대로다",
+      "F03-v4의 10초 판정 변경은 F04 spec·scenarios에 나오지 않는다. 오차로 운영자 로그인이 끝나 관리자 요청이 로그인 필요 응답을 받아도 F04-SCN-026이 기대하는 결과와 같다",
+      "F04-FR-001~013과 F04-SC-001~005 모두 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
+      "10초 오차의 폭은 구현 저장소 몫"
     ]
   },
   "coverage": [],
   "fingerprint": {
-    "spec.md": "21f20c3f962a",
+    "spec.md": "196a9aacfe66",
     "scenarios.md": "b9feba3dacf5",
-    "/glossary.md": "c7b797ac8197",
+    "/glossary.md": "eb688a98443e",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
     "/domain/member.md": "c2e090b36cbe",
@@ -590,6 +583,10 @@
     },
     {
       "round": 2,
+      "findings": []
+    },
+    {
+      "round": 1,
       "findings": []
     }
   ],
