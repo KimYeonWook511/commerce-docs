@@ -1,52 +1,58 @@
 {
-  "generated_at": "2026-12-03T15:53:17.918575+09:00",
-  "closed_at": "2026-12-03T15:53:56.173394+09:00",
-  "round": 7,
+  "generated_at": "2026-12-03T21:32:47.537230+09:00",
+  "closed_at": "2026-12-03T21:32:47.598602+09:00",
+  "round": 4,
   "inspectors": [
-    "traceability",
-    "domain",
     "access",
+    "clarity",
     "concurrency",
+    "domain",
     "rules",
-    "clarity"
+    "traceability"
   ],
   "findings": [
     {
-      "id": "AB1",
-      "severity": "MEDIUM",
-      "category": "받아들인 예외가 요구에서 빠지지 않음",
-      "location": "spec.md Edge Cases 빼앗긴 refresh token 줄, F03-FR-009, F03-SC-003",
-      "summary": "다른 기기가 먼저 재발급해 서버에서는 유효한데 이 기기는 다시 로그인해야 하는 경우가 '로그인이 유효하면 다시 로그인하지 않는다'에서 빠지지 않았다",
-      "scenario": "쿠키를 복사한 사람이 먼저 재발급하면 F03-FR-009 첫 문장대로 시험해 실패로 판정되고 서버도 웹도 가를 정보가 없다",
-      "recommendation": "'다시 로그인해야 하는 경우' 조건에 '다른 기기에서 같은 refresh token으로 먼저 재발급을 받았다'를 더하고 빼앗긴 refresh token 줄에는 받아들이는 근거만 남긴다",
-      "reported_by": [
-        {
-          "inspector": "domain",
-          "severity": "MEDIUM"
-        }
-      ],
+      "id": "AF1",
+      "category": "규칙 반복",
+      "severity": "LOW",
+      "location": "features/F03-member/spec.md#Edge Cases 79행",
+      "summary": "빼앗긴 refresh token 줄이 로그인이 끝나는 조건(로그아웃, 10초가 지나 닿은 재발급)을 정본 대신 다시 늘어놓다가 7일 만료를 빠뜨려 domain 전이와 다른 답을 준다",
+      "scenario": "빼앗은 쪽이 R1으로 먼저 재발급해 R2를 받고 그 뒤 재발급하지 않으며 회원 기기도 다시 오지 않음 → 7일 뒤 domain 전이 40행대로 로그인이 끝나지만 79행은 '로그아웃하거나 10초가 지나 닿기 전에는 그 로그인은 끝나지 않는다'고 해, 서버 구현자나 AC 작성자가 빼앗은 쪽의 로그인이 7일이 지나도 남는다고 읽을 수 있다",
+      "evidence": "spec.md 79행 '이 기기가 그 refresh token으로 로그아웃하거나 그것으로 보낸 재발급이 domain/member.md 전이의 10초가 지나 서버에 닿기 전에는 그 로그인은 끝나지 않는다' / domain/member.md 40행 '7일이 됐다 → 끝남' / CLAUDE.md '같은 규칙을 여러 곳에 반복하지 않는다. 정본은 한 곳에 두고 나머지는 그곳을 가리킨다'",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "Edge Cases에서는 로그인이 끝나는 조건을 늘어놓지 않고 'domain/member.md 전이로 끝나기 전에는 먼저 재발급을 받은 기기가 앞의 로그인을 이어 갈 수 있다'처럼 정본을 가리키며, 받아들이는 근거 문장만 10초를 가리키게 둔다",
       "origin": "changed",
       "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "rules",
+          "severity": "LOW"
+        }
+      ],
       "disposition": {
         "kind": "fixed"
       }
     },
     {
-      "id": "AB2",
+      "id": "AF2",
+      "category": "용어 불일치",
       "severity": "LOW",
-      "category": "지시어 모호",
-      "location": "spec.md Edge Cases 빼앗긴 refresh token 줄",
-      "summary": "'다시 로그인해도 그 로그인을'의 '그 로그인'이 새로 만든 로그인으로도 읽힌다",
-      "scenario": "끝나지 않는 로그인을 둘로 읽는 구현자가 생긴다",
-      "recommendation": "'새로 로그인해도'와 '앞의 로그인'으로 가른다",
+      "location": "features/F03-member/spec.md#Edge Cases 78행",
+      "summary": "AE2를 고치며 넣은 문장이 정의되지 않은 '알아채기'로 재사용 감지를 부르고, '재발급으로 바뀌기 전의 refresh token'을 '바뀌기 전의 refresh token'으로 줄여 쓴다",
+      "scenario": "AC 작성자가 78행의 받아들이는 근거를 옮기면서 '알아채기'를 domain 전이 39행의 10초 규칙으로 로그인이 끝난 것으로 읽거나, 회원이 빼앗긴 것을 알아채고 로그아웃한 것으로 읽어 문서마다 근거를 다르게 적는다. 같은 줄의 '이 경우는 뺀다'가 두 경우를 모두 빼므로 지킬 결과는 갈리지 않는다",
+      "evidence": "spec.md 78행 '바뀌기 전의 refresh token으로 끝낸 로그인이 … 빼앗기, 알아채기, 장애가 잇달아 일어나야 해서' / '알아채'는 spec·scenarios·domain·glossary에서 이 한 곳에만 있고, 같은 일을 F03-FR-007은 '늦게 닿으면 domain/member.md 전이대로 그 로그인이 끝나고', Clarifications 120행은 '10초가 지나 서버에 닿으면 그 로그인을 끝낸다'로 쓴다 / 정식 이름은 F03-FR-007·010, domain 39행, Clarifications 121행의 '재발급으로 바뀌기 전의 refresh token'",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "78행 마지막 문장을 '재발급으로 바뀌기 전의 refresh token으로 끝낸 로그인이 되살아나 빼앗은 쪽이 이어 가는 것도 빼앗기, 그 refresh token으로 로그인이 끝나기, 장애가 잇달아 일어나야 해서 받아들인다'처럼 정식 이름과 전이를 가리키는 말로 바꾸고 새 보장은 더하지 않는다",
+      "origin": "changed",
+      "carried_disposition": null,
       "reported_by": [
         {
           "inspector": "clarity",
           "severity": "LOW"
         }
       ],
-      "origin": "changed",
-      "carried_disposition": null,
       "disposition": {
         "kind": "fixed"
       }
@@ -54,43 +60,92 @@
   ],
   "not_applicable": {
     "traceability": [
-      "계약·step·AC는 범위 밖이다",
-      "Edge Cases와 domain 불변식의 장애 예외는 요구에서 빼는 규칙이라 시나리오를 두지 않는다",
-      "F03-FR-003 거부 문구와 F03-FR-018 다시 보내는 횟수·간격은 구현 저장소 몫"
-    ],
-    "domain": [
-      "서버는 처리했지만 응답이 503·500·유실인 로그인은 7일이 지나면 끝나는 나가는 길이 있다",
-      "장애로 없던 일이 되는 경우와 다시 로그인해야 하는 경우는 사용자가 받아들인 예외다",
-      "회원에게 끝나는 상태가 없는 것은 탈퇴가 범위 밖이라서다",
-      "웹이 겹침을 판별하는 방법은 구현 저장소 몫"
-    ],
-    "access": [
-      "호출 주체와 신원 확인 수단이 F03-FR-012·F03-FR-016으로 정해졌다",
-      "로그인 빈 값 거부와 형식·길이 규칙은 이메일이 있는지 드러내지 않는다",
-      "로그인 일시 불가 뒤 이메일을 남기고 비밀번호를 비우는 것은 사용자가 정했다",
-      "로그인 500·응답 유실 뒤 비밀번호 칸을 비울지는 구현 저장소 몫",
-      "로그인 시도 횟수 제한은 범위 밖이다"
-    ],
-    "concurrency": [
-      "같은 이메일의 동시 가입과 회원만 생긴 가입의 결과가 정해져 있다",
-      "같은 로그인을 두 번 보내도 쓸 수 없는 로그인만 남아 7일 뒤 끝난다",
-      "로그인 503·500·유실 뒤 서버가 처리했어도 쿠키는 성공 응답만 바꾼다",
-      "로그아웃 다시 보내기와 재발급과 동시에 일어난 로그아웃의 결과가 정해져 있다",
-      "외부 시스템 호출이 없다",
-      "다시 보내는 횟수·간격·타임아웃과 탭끼리 결과를 나누는 방법은 구현 저장소 몫",
-      "새 겹침 정의로 동시 재발급, 7일 지나 모두 거부, 503·응답 유실 뒤 처리됨, 같은 탭이 다시 보낸 재발급, 503 뒤 여러 탭이 다시 보냄의 결과가 하나로 정해진다"
-    ],
-    "rules": [
-      "관찰 지점이 로그·DB뿐인 시나리오는 없다",
-      "바뀐 곳에 플랫폼 내부가 들어오지 않았다",
-      "로그인 503 뒤 비밀번호를 비우는 것은 사용자가 불변으로 정했다",
-      "웹이 재발급부터 보내는 것은 M20 반려 근거를 이어받는다",
-      "공통 처리에 맡김 줄은 conventions/common-handling.md 서식을 따른다"
+      "계약과 step·AC는 아직 없어 이번 검사 범위 밖이다. 로그인이 끝나는 재발급과 다른 거부가 REFRESH_TOKEN_REJECTED 응답 코드로 같은지도 계약 몫이다",
+      "모든 요구(F03-FR-001~018)와 완료 기준(F03-SC-001~006)에 시나리오가 있다. 요구·완료 기준에 걸리지 않거나 없는 ID를 가리키는 시나리오는 없다. 시나리오 56개를 스크립트로 대조했다",
+      "F03-FR-007의 새 문장은 시나리오로 확인된다. 10초가 지나 로그인이 끝나는 것과 같은 거부 응답은 F03-SCN-058이 본다. 10초 안에는 거부만 하고 새 refresh token이 계속 재발급되는 것은 F03-SCN-012('응답을 받자마자')와 F03-SCN-013이 본다. F03-SCN-058은 '응답을 받고 10초가 지난 뒤'로 재서 서버에 닿는 때가 반드시 10초를 넘으므로 경계를 시험으로 가를 수 있다",
+      "그 회원의 다른 로그인을 끝내지 않는 것(Clarifications 121행)은 F03-SCN-058 마지막 문장과 요구 칸의 F03-FR-005가 확인한다. domain 불변식 54행의 동시 발생은 재발급 쪽을 F03-SCN-058, 로그아웃 쪽을 F03-SCN-024가 확인한다",
+      "Edge Cases에서 빼는 경우는 요구에서 빼는 규칙이라 따로 시나리오를 두지 않는다. 같은 기기에서 늦게 닿은 재발급, 다른 기기가 10초 안에 보낸 재발급, 바뀌기 전의 refresh token이 다시 오지 않는 경우가 여기에 든다. F03-SCN-014·055·057과 F03-SC-003은 Edge Cases 75행의 '그 기기의 ~ 모든 요구·완료 기준·시나리오에서 뺀다'로 정리된다. 쿠키는 탭끼리 같이 써서 옛 refresh token이 닿는 것은 이미 보내 놓고 응답을 기다리던 재발급뿐이라 '재발급이 겹친다' 정의와 맞는다",
+      "F03-SCN-044·051·053은 서버가 처리했는데 처리하지 못했다는 응답을 받은 뒤 다시 보낸 재발급을 다룬다. 10초를 넘기면 서버에서 로그인이 끝나지만 Edge Cases 첫 줄에 원래 들어 있고 화면 결과도 F03-v2와 같아 연결을 바꿀 필요가 없다. F03-FR-009·015·018의 화면 판단은 바뀌지 않았다",
+      "재사용으로 끝난 로그인을 먼저 재발급한 기기가 보는 화면 결과는 F03-FR-009의 일반 동작이고 F03-SCN-021·055가 확인한다",
+      "AE1 해소: Edge Cases 79행이 '로그아웃하거나 보낸 재발급이 10초가 지나 서버에 닿기 전에는 끝나지 않는다'로 한 조건이 됐다. 이제 domain 전이 38·39행, F03-FR-010과 같은 방향이다",
+      "AE2 해소: Edge Cases 78행에 바뀌기 전의 refresh token으로 끝낸 로그인이 되살아나는 경우를 받아들이는 근거가 들어갔다. 같은 줄의 빼는 문장이 F03-SCN-058도 덮어 연결이 어긋나지 않는다",
+      "AC7은 반려됐다. 근거는 'Clarifications는 기록이고 지킬 문장은 F03-FR-007이며 거기에 Edge Cases 예외가 걸린다'이다. 이 근거가 바뀌지 않아 다시 올리지 않는다",
+      "F03-v2의 재사용 감지 없이 빼앗긴 refresh token을 받아들인다는 처리(Z3)는 사용자가 결정을 바꿔 근거가 사라졌다. 그 자리는 F03-FR-007, domain 전이 39행, Edge Cases 79행, F03-SCN-058이 채우고 옛 문장은 남지 않았다",
+      "서버가 바뀌기 전의 refresh token을 어떻게 알아보는지, 바뀐 때를 무엇에 저장하는지, '서버에 닿은 때'를 어디서 재는지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "interview.md와 glossary.md는 F03-v2 이후 바뀌지 않았다. interview의 '한 기기의 로그인·로그아웃이 다른 기기에 영향을 주지 않는다'는 다른 로그인을 끝내지 않는다는 이번 결정과 맞아 연결이 어긋나는 문장이 없다"
     ],
     "clarity": [
-      "남은 마커가 없다",
-      "새 문장에 측정 기준 없는 형용사가 없다",
-      "F03-FR-009의 겹침 제외는 domain 정의로 읽는 법이 하나다"
+      "남은 표시 없음: [NEEDS CLARIFICATION은 spec.md 13행 작성 규칙 설명에만 있고, spec·scenarios·interview·domain·glossary에 TODO·TBD·FIXME·???가 없다",
+      "잴 기준: 바뀐 곳의 수치는 10초 하나이고 시작점과 끝점이 domain 전이 39행 한 곳에 있다. F03-FR-007의 '늦게 닿으면', Edge Cases 75·79행, Clarifications 120행이 그 줄을 가리키고 '10초가 지났다'와 '10초 안'은 경계가 겹치지 않는다",
+      "F03-SCN-058의 '응답을 받고 10초가 지난 뒤'는 서버가 받아들인 때보다 반드시 10초 넘게 뒤다. F03-SCN-012의 '응답을 받자마자'는 앞 회차에 넘긴 표현이고 근거가 바뀌지 않았다",
+      "'재발급이 겹친다'는 domain 정의대로 같은 기기에만 쓰인다(F03-FR-007·009, F03-SC-003, Clarifications 93·116·120행). Edge Cases 75행의 새 문장은 '겹친다'를 쓰지 않고, 정의되지 않은 '탭 겹침'·'겹쳐야'가 남지 않았다",
+      "쿠키는 보낼 때의 값이 실려, 성공 응답이 쿠키를 바꾼 뒤 다시 보낸 재발급(F03-SCN-053)은 새 refresh token을 싣는다. 같은 기기에서 앞의 refresh token이 10초를 넘겨 닿는 것은 쿠키가 바뀌기 전에 보낸 요청이 오래 걸린 경우뿐이고 Edge Cases 75행이 뺀다",
+      "AE1 해소: Edge Cases 79행이 '로그아웃하거나 … 10초가 지나 서버에 닿기 전에는 끝나지 않는다'는 조건 하나로 domain 전이 38·39행과 F03-FR-010을 뒤집어 놓은 것과 같아졌다",
+      "AE2 해소: 78행에 재발급으로 바뀌기 전의 refresh token으로 끝낸 로그인이 되살아나는 경우와 받아들이는 근거가 들어갔다. 표현은 C1로 올렸다",
+      "F03-FR-007의 '다른 거부와 같은 응답'은 F03-SCN-058이 'F03-SCN-012의 거부와 같은 응답'으로 못 박아 확인할 수 있다. 응답 코드 이름은 계약 몫이다",
+      "glossary와 interview.md는 F03-v2 뒤로 바뀌지 않았고, 재발급·refresh token·로그인·기기·로그인 필요 응답·로그인 일시 불가 응답의 이름과 뜻이 바뀐 spec·domain과 같다. domain 39행의 거부되는 '재발급했고'는 같은 줄이 '이 재발급이 서버에 닿은 때'로 이어져 요청의 뜻으로만 읽히고 이번에 생긴 문제가 아니다",
+      "반려된 AC7(Clarifications 두 줄에 10초 조건을 붙이자는 지적)은 'Clarifications는 기록이고 지킬 문장은 F03-FR-007이며 거기에 Edge Cases 예외가 걸린다'는 근거가 그대로라 다시 올리지 않는다. 미룬 S11도 근거가 그대로다. F03-v2의 Z3은 사용자가 결정을 바꿔 근거가 없어졌고 옛 문장이 남지 않았다",
+      "Edge Cases 79행의 '끝나지 않는다'는 예외를 적는 곳의 문장이고 7일이 지나 끝나는 전이와 로그아웃 전이는 domain에 따로 있어 지킬 문장이 갈리지 않는다",
+      "서버가 재발급으로 바뀌기 전의 refresh token을 어떻게 알아보고 바뀐 때를 무엇에 저장하는지, '서버에 닿은 때'를 서버 안 어디서 재는지는 구현 저장소 몫이다",
+      "계약과 step·AC는 이번 검사 범위 밖이다"
+    ],
+    "rules": [
+      "플랫폼 내부: 바뀐 F03-FR-007, domain 전이 39행·불변식 54행, Edge Cases 75·78·79행, Clarifications 120·121행, F03-SCN-012·058에 락·캐시·트랜잭션·저장 방식이 없다. 10초는 그 refresh token을 바꾼 재발급이 받아들여진 때부터 이 재발급이 서버에 닿은 때까지 재고, 시나리오가 '응답을 받자마자'와 '응답을 받고 10초가 지난 뒤'처럼 경계에서 떨어진 값으로 API 응답만으로 가른다",
+      "서버가 바뀌기 전의 refresh token을 어떻게 알아보고 무엇에 저장하는지는 구현 저장소 몫이다. 다른 플랫폼의 동작이 그 방법에 달려 있지 않다",
+      "관찰 지점이 로그·DB뿐인 시나리오는 없다. F03-SCN-058은 같은 거부 응답, 그 뒤 어느 refresh token으로도 재발급이 거부되는 것, 다른 로그인의 재발급을 모두 API 응답으로 확인한다",
+      "공통 처리에 맡긴 다시 보내는 횟수·간격(Edge Cases 81행)은 10초 규칙 뒤에도 common-handling 조건을 지킨다. 다른 탭의 성공 응답이 쿠키를 바꾼 뒤 다시 보낸 재발급은 새 refresh token을 싣고, 바뀌기 전의 refresh token이 다시 실리는 것은 서버가 처리했는데 응답을 못 받은 경우뿐이다. 이 경우 10초 안이든 밖이든 Edge Cases 첫 줄대로 다시 로그인해야 해 웹 동작이 같고 돈·데이터·권한 피해가 없다",
+      "재사용을 알아챘을 때의 응답이 REFRESH_TOKEN_REJECTED로 같은지는 계약 몫이다(이번 범위 밖). 기능 spec은 '다른 거부와 같은 응답'으로만 적어 용어집에 없는 코드 이름을 쓰지 않았다",
+      "새 문장에 'spec'을 홀로 쓴 곳, 한국어 이스케이프, 영문 용어 뒤 띄어쓰기 어긋남, 사라진 단계나 옛 이름은 없다. 78행의 '바뀌기 전의 refresh token'은 용어집의 키·번호 이름이 아니라 저장소 규칙 위반이 아니고, 용어를 맞출지는 표현 검사관(clarity) 몫이다",
+      "CHANGELOG의 F03-v3 항목은 spec-harness 플러그인 feature skill의 동결 단계에서 쓰는 항목이라 이번 검사 단계의 발견이 아니다",
+      "AC7(Clarifications에 10초 예외를 붙이자는 지적)은 반려 근거 'Clarifications는 기록이고 지킬 문장은 F03-FR-007이다'가 바뀌지 않아 다시 올리지 않는다",
+      "F03-v2의 재사용 감지를 넣지 않는다는 처리(Z3)는 사용자 결정으로 근거가 사라졌고, 그 자리를 F03-FR-007, domain 전이 39행, F03-SCN-058이 채워 옛 문장이 남지 않았다",
+      "계약과 step·AC는 아직 없어 이번 범위 밖이다"
+    ],
+    "domain": [
+      "로그인 전이는 닫혀 있다: 들어가는 길은 가입·로그인이 받아들여진 것 하나이고, 나가는 길은 로그아웃(바뀌기 전의 refresh token 포함), 10초가 지나 닿은 바뀌기 전의 refresh token 재발급, 7일이다. 끝남은 마지막 상태이고 다시 유효로 가는 길은 불변식이 막으며 장애만 Edge Cases 장애 줄이 예외로 덮는다",
+      "AE1 해소: Edge Cases의 빼앗긴 refresh token 줄이 '로그아웃하거나 … 10초가 지나 서버에 닿기 전에는 끝나지 않는다'로 바뀌어 domain 전이(로그아웃 줄·10초 줄)와 F03-FR-010의 정확한 반대가 됐다. 10초 안에 한 번 보낸 뒤 10초가 지나 다시 보낸 경우도 전이와 같이 끝난다",
+      "AE2 해소: 장애 줄에 '바뀌기 전의 refresh token으로 끝낸 로그인이 되살아나 빼앗은 쪽이 이어 가는 것'과 받아들이는 근거가 들어갔고, 같은 줄의 예외가 F03-SCN-058도 뺀다",
+      "그 줄의 '끝나지 않는다'에 7일과 먼저 재발급한 기기의 로그아웃이 빠진 것은 발견으로 올리지 않았다. '다른 기기가 먼저 재발급을 받아도'로 범위가 좁혀져 있어, 7일이나 로그아웃을 빼고 만들 구현이나 AC를 떠올릴 수 없다",
+      "같은 기기의 탭 겹침에서 10초를 넘겨 닿은 늦은 재발급은 Edge Cases 첫 줄 새 문장이 그 기기의 '이어진다' 요구에서 뺀다. 그래서 F03-FR-007·009, F03-SC-003, F03-SCN-014·053·055·057과 부딪히지 않는다",
+      "응답을 받지 못했거나 로그인 일시 불가 응답을 받은 뒤 다시 보낸 재발급(F03-FR-015·018, F03-SCN-044·051·053)은 10초 안팎 모두 같은 거부를 받아 화면 결과가 F03-v2와 같다. 서버 상태는 전이 표와 F03-FR-018 '서버가 처리했을 수 있는 것은 전이를 따른다'로 하나로 정해진다",
+      "재사용으로 로그인이 끝나는 것과 새 refresh token의 재발급·로그아웃이 동시에 와도 불변식 54행과 F03-SCN-024·058로 어느 순서든 끝남으로 모인다. 끝나는 것은 그 로그인 하나다(불변식, F03-FR-005, Clarifications 121행, F03-SCN-058)",
+      "식별: '재발급으로 바뀌기 전의 refresh token'은 F03-FR-007·010, domain 전이, Clarifications에서 한 이름이다. 어느 로그인의 것인지는 domain 식별 '로그인 하나의 것'으로 정해지고 서버가 준 적 없는 값(F03-FR-016)과 갈린다. 여러 번 바뀐 경우도 refresh token마다 그것을 바꾼 재발급의 때로 10초를 잰다. '재발급이 겹친다'는 같은 기기에만 쓰인다",
+      "위험영역 시나리오는 모두 불변이다. 바뀐 F03-SCN-012와 새 F03-SCN-058도 불변이고, 유동은 위험영역이 없는 F03-FR-013의 F03-SCN-035·036뿐이다",
+      "F03-v2의 재사용 감지 없이 받아들이던 처리(Z3)는 사용자 결정으로 근거가 사라졌고 옛 문장이 spec·domain에 남지 않았다",
+      "반려된 AC7(Clarifications에 10초 조건을 붙이자는 지적)은 근거 'Clarifications는 기록이고 지킬 문장은 F03-FR-007이며 거기에 Edge Cases 예외가 걸린다'가 그대로라 다시 올리지 않는다",
+      "구현 저장소 몫: 서버가 바뀌기 전의 refresh token을 어떻게 알아보는지, 바뀐 때를 무엇에 저장하는지, '서버에 닿은 때'를 어디서 재는지. 다른 플랫폼의 동작이 이 결정에 달려 있지 않다",
+      "glossary.md와 interview.md는 F03-v2 뒤로 바뀌지 않았고 새 규칙과 부딪히는 문장이 없다. interview.md 18행 '회원당 하나'는 지금 서버 상태를 적은 입력이다",
+      "계약(REFRESH_TOKEN_REJECTED 포함)과 step·AC는 이번 검사 범위 밖이다"
+    ],
+    "access": [
+      "AE1 해소: Edge Cases 빼앗긴 refresh token 줄이 '이 기기가 그 refresh token으로 로그아웃하거나 그것으로 보낸 재발급이 10초가 지나 서버에 닿기 전에는 끝나지 않는다'로 바뀌어, 끝나는 조건이 domain 전이 10초 줄·F03-FR-010과 정확히 반대가 됐다",
+      "AE2 해소: 장애 줄의 '바뀌기 전의 refresh token으로 끝낸 로그인이 되살아나 빼앗은 쪽이 이어 가는 것'은 재사용 감지로 끝낸 경우와 옛 refresh token으로 로그아웃한 경우를 함께 덮는다. '알아채기'는 로그아웃 경로에 딱 맞는 말은 아니지만 세 일이 잇달아 일어나야 한다는 근거는 두 경우에 같아 발견으로 올리지 않는다",
+      "새 권한 없음: 옛 refresh token으로 그 로그인을 끝내는 일은 F03-FR-010 로그아웃으로 이미 할 수 있었다. 빼앗은 쪽은 refresh token·access token으로 새 로그인을 만들 수 없어 그 로그인 하나만 끝내도 끊긴다(Clarifications 마지막 줄과 맞음)",
+      "판별 수단 있음: 서버는 기기를 가를 수 없어 10초로 대신 가르고, 잘못 가르는 두 경우(같은 기기의 늦은 재발급, 다른 기기의 10초 안 재발급)가 Edge Cases에 있다. 웹은 같은 기기의 성공 응답으로 겹침을 가르며 F03-v2에서 바뀌지 않았다. 재사용으로 끝났다는 것을 웹이 따로 알아야 하는 요구는 없다",
+      "여러 번 이어진 재발급 뒤 옛 refresh token이 닿는 경우: domain 식별 '로그인 하나의 것'으로 서버가 가를 수 있고 F03-SCN-058이 확인한다",
+      "응답 유실·로그인 일시 불가 응답 뒤 다시 보낸 재발급(F03-FR-015·018, F03-SCN-044·051·053): 10초 안팎 모두 그 기기에는 같은 거부라 보이는 결과가 F03-v2와 같고 Edge Cases 첫 줄에 든다",
+      "같은 응답이라 회원도 빼앗은 쪽도 알아챘는지를 모르는 것은 빈틈이 아니다: 알아도 할 수 있는 일(모든 기기에서 로그아웃, 기기 목록)이 범위 밖이다",
+      "재사용 감지로 끝난 로그인에서 이미 나간 access token: F03-FR-008의 30분 상한으로 늦어도 쓸 수 없고 웹 동작이 이에 달려 있지 않아 구현 저장소 몫이다",
+      "서버가 옛 refresh token을 어떻게 알아보고 무엇에 저장하는지, 로그인이 유효한 동안 얼마나 오래 기억하는지, '서버에 닿은 때'를 어디서 재는지: 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "F03-v2의 '재사용 감지 없이 빼앗긴 refresh token을 받아들인다' 처리는 사용자 결정이 바뀌어 근거가 사라졌고 옛 문장이 spec·domain에 남지 않았다",
+      "AC7(반려)은 접근권한 관점 밖이고 근거도 바뀌지 않았다",
+      "계약(REFRESH_TOKEN_REJECTED 응답 코드 포함)과 step·AC는 아직 없어 검사 범위 밖이다"
+    ],
+    "concurrency": [
+      "같은 옛 refresh token 재발급이 두 번 오는 경우: 10초가 지난 두 요청은 먼저 처리된 것이 로그인을 끝내고 나중 것은 끝난 로그인이라 거부된다. 10초 안과 밖에 한 번씩 오면 뒤의 것이 끝낸다. F03-FR-007, 불변식 54행, domain 전이 39행으로 정해진다",
+      "옛 refresh token 재발급(10초 지남)과 지금 refresh token 재발급·로그아웃이 동시에 오는 경우: 10초를 옛 refresh token을 바꾼 재발급부터 재므로 순서와 상관없이 끝남으로 모이고, 끝난 뒤의 재발급은 불변식 54행과 F03-SCN-058·024가 막는다",
+      "다른 기기 두 대가 같은 refresh token을 동시에 보내는 경우: 하나만 받아들여지고 나머지는 10초 안이라 거부만 된다(F03-SCN-013). 빼앗은 쪽이 이긴 경우는 Edge Cases 79행이 받아들인다",
+      "같은 기기의 탭이 겹쳐 늦은 재발급이 10초를 넘겨 로그인을 끝내는 경우: Edge Cases 75행이 F03-FR-007·009, F03-SC-003, F03-SCN-014·053·055·057의 '이어진다'에서 그 기기를 뺀다. 늦게 닿은 탭은 쿠키가 바뀐 것을 보고 겹친 것으로 여기고 다음 재발급이 거부될 때 끝난 것으로 보여 결과가 하나로 정해진다",
+      "응답을 못 받았거나 로그인 일시 불가 응답을 받은 뒤 다시 보낸 재발급(F03-FR-015·018, F03-SCN-044·051·053): 10초 안이든 밖이든 기기는 같은 거부를 받고 서버 결과는 전이표로 정해진다. 로그인을 끝내야 할 재발급이 로그인 일시 불가 응답을 받으면 다시 보낼 때 다시 판정된다",
+      "10초의 끝점이 '서버에 닿은 때'라 서버 안에서 처리 순서가 바뀌어도 결과가 하나로 정해진다. 닿은 때를 서버 안 어디서 재는지, 옛 refresh token을 어떻게 알아보고 무엇에 저장하는지, 여러 서버의 시각을 어떻게 맞추는지는 다른 플랫폼의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "AE1 해소: Edge Cases 79행이 '이 기기가 그 refresh token으로 로그아웃하거나 그것으로 보낸 재발급이 10초가 지나 서버에 닿기 전에는'으로 바뀌어 domain 전이 39행, F03-FR-010과 같은 답을 준다",
+      "AE2 해소: Edge Cases 78행에 바뀌기 전의 refresh token으로 끝낸 로그인이 장애로 되살아나는 경우를 받아들이는 근거가 들어갔다. 같은 줄의 빼는 문장이 F03-SCN-058도 덮고, 되살아난 뒤 옛 refresh token이 다시 오면 전이대로 다시 끝나 결과가 정해진다",
+      "다른 관점에 넘기는 관찰: Edge Cases 79행 '… 전에는 그 로그인은 끝나지 않는다'는 이 기기가 하는 일만 끝나는 길로 들고 7일, 먼저 재발급을 받은 기기의 로그아웃, 어느 기기든 10초가 지나 옛 refresh token을 보내는 것은 들지 않는다. 문맥상 '다른 기기의 먼저 재발급만으로는 끝나지 않는다'로 읽히고 동시 요청의 결과가 갈리지 않아 발견으로 올리지 않는다. 문구는 명확성·도메인 관점 몫이다",
+      "AC7(반려)의 근거 'Clarifications는 기록이고 지킬 문장은 F03-FR-007이며 거기에 Edge Cases 예외가 걸린다'가 그대로라 Clarifications 93·116·120행을 다시 올리지 않는다",
+      "F03-v2에서 재사용 감지 없이 받아들이던 처리(Z3)는 사용자가 결정을 바꿔 근거가 사라졌고, 그 자리를 F03-FR-007, domain 전이 39행, F03-SCN-058이 채운다",
+      "재사용 감지로 끝난 로그인에서 이미 나간 access token은 F03-FR-008의 30분 상한으로 쓸 수 없게 되는 때가 정해져 있다. 더 일찍 막을지는 웹의 동작이 달려 있지 않아 구현 저장소 몫이다",
+      "glossary.md와 interview.md는 F03-v2 뒤로 바뀌지 않았고 동시 처리 결과와 부딪히는 문장이 없다",
+      "계약(REFRESH_TOKEN_REJECTED 포함)과 step·AC는 아직 없어 이번 검사 범위 밖이다"
     ]
   },
   "coverage": [
@@ -369,17 +424,17 @@
     }
   ],
   "fingerprint": {
-    "spec.md": "f56c7a67db45",
-    "scenarios.md": "17752811c5a0",
+    "spec.md": "f8ceb637c80e",
+    "scenarios.md": "5d65fa0d6700",
     "/glossary.md": "c7b797ac8197",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "dc7a5dcd1b94",
+    "/domain/member.md": "c2e090b36cbe",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
     "/domain/refund.md": "4f013f7cf1a7",
-    "/domain/stock.md": "165f69a2f25b"
+    "/domain/stock.md": "d781c7a257f7"
   },
   "previous_rounds": [
     {
@@ -1729,20 +1784,415 @@
           }
         }
       ]
+    },
+    {
+      "round": 7,
+      "findings": [
+        {
+          "id": "AB1",
+          "severity": "MEDIUM",
+          "category": "받아들인 예외가 요구에서 빠지지 않음",
+          "location": "spec.md Edge Cases 빼앗긴 refresh token 줄, F03-FR-009, F03-SC-003",
+          "summary": "다른 기기가 먼저 재발급해 서버에서는 유효한데 이 기기는 다시 로그인해야 하는 경우가 '로그인이 유효하면 다시 로그인하지 않는다'에서 빠지지 않았다",
+          "scenario": "쿠키를 복사한 사람이 먼저 재발급하면 F03-FR-009 첫 문장대로 시험해 실패로 판정되고 서버도 웹도 가를 정보가 없다",
+          "recommendation": "'다시 로그인해야 하는 경우' 조건에 '다른 기기에서 같은 refresh token으로 먼저 재발급을 받았다'를 더하고 빼앗긴 refresh token 줄에는 받아들이는 근거만 남긴다",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AB2",
+          "severity": "LOW",
+          "category": "지시어 모호",
+          "location": "spec.md Edge Cases 빼앗긴 refresh token 줄",
+          "summary": "'다시 로그인해도 그 로그인을'의 '그 로그인'이 새로 만든 로그인으로도 읽힌다",
+          "scenario": "끝나지 않는 로그인을 둘로 읽는 구현자가 생긴다",
+          "recommendation": "'새로 로그인해도'와 '앞의 로그인'으로 가른다",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "origin": "changed",
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "findings": [
+        {
+          "id": "AC1",
+          "category": "전이 조건의 시간 기준 불일치",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#전이 (유효→끝남 웹 줄), spec.md F03-FR-007, scenarios.md F03-SCN-012, spec.md Edge Cases",
+          "summary": "10초를 언제부터 언제까지 재는지가 F03-FR-007('바뀐 지 10초가 지나 서버에 닿으면'), domain 전이('재발급했다'), F03-SCN-012('10초 안에 보내면')에서 서로 다르고, 같은 규칙이 F03-FR-007과 domain 두 곳에 있다",
+          "scenario": "서버가 R1을 R2로 바꾸는 재발급을 처리하고, 시험 코드가 그 응답을 0.5초 뒤 받아 9.8초에 R1로 재발급을 보내 서버에 10.4초에 닿으면 → F03-FR-007대로 로그인이 끝나 '10초 안에 보내면 새 refresh token으로 그 뒤에도 재발급된다'는 F03-SCN-012가 실패로 판정된다. domain의 '재발급했다'를 처리한 때로 읽은 구현은 부하로 10초 넘게 기다린 동시 재발급(F03-SCN-013)에서 로그인을 끝낸다",
+          "evidence": "F03-FR-007 '바뀐 지 10초가 지나 서버에 닿으면' / domain/member.md 전이 '바뀐 지 10초가 지난 refresh token으로 재발급했다' / F03-SCN-012 '10초 안에 다시 재발급을 보내면' / Edge Cases '먼저 재발급을 받은 뒤 10초 안에'. 7일 규칙은 F03-FR-008이 domain을 가리키는 식으로 한 곳에만 있다",
+          "same_kind": [
+            "F03-SCN-058 '먼저 재발급을 받고 10초가 지난 뒤'",
+            "Clarifications 2026-12-03 재사용 관련 두 Q",
+            "F03-SCN-013 동시 재발급"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "10초 조건의 정본을 domain/member.md 전이 한 줄에 '앞 재발급이 받아들여진 때부터 그 refresh token으로 보낸 재발급이 서버에 닿은 때까지'로 두고 F03-FR-007과 Edge Cases는 그 줄을 가리키게 하며, 시나리오는 '응답을 받자마자'와 '응답을 받고 10초가 지난 뒤'처럼 경계에서 떨어진 값으로 쓴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC2",
+          "category": "결정이 요구·시나리오에 없음",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#F03-FR-007, features/F03-member/scenarios.md#F03-SCN-058",
+          "summary": "10초가 지나 로그인이 끝나는 재발급도 10초 안의 거부와 같은 응답을 받는다는 사용자 결정이 Clarifications에만 있고 요구와 시나리오가 확인하지 않는다",
+          "scenario": "서버가 재사용을 알아채 로그인을 끝낸 재발급에 다른 거부 코드를 준다 → 웹이 이를 재발급 거부로 알아보지 못하고 처리 실패로 다뤄 F03-FR-015·018대로 로그인된 채 다시 보내기를 이어 간다 → 회원은 로그인 화면으로 가지 못하는데 지금 시나리오는 모두 통과한다",
+          "evidence": "spec.md Clarifications 'Q: 이미 바뀐 refresh token으로 재발급하면 → … 어느 쪽이든 응답은 같은 거부다'. F03-FR-007 본문과 F03-SCN-058('거부되고')·F03-SCN-012에는 응답이 같다는 문장이 없다. 웹 동작은 F03-FR-009 '재발급이 거부됐을 때 그 기기의 로그인이 끝난 것으로 본다'에 기댄다",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "F03-FR-007에 '10초가 지나 로그인이 끝나는 재발급도 다른 거부와 같은 응답을 받는다'를 적고 F03-SCN-058에 'F03-SCN-012의 거부와 같은 응답을 받는다'를 더한다. 서버가 지키고 두 거부 응답을 비교해 확인한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC3",
+          "category": "끝남과 재발급의 동시 처리",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#불변식, features/F03-member/scenarios.md F03-SCN-058",
+          "summary": "재사용으로 로그인이 끝나는 것과 새 refresh token의 재발급이 동시에 닿는 경우를 확인하는 시나리오가 없고, 불변식의 '동시에 일어나도' 문장은 로그아웃만 다룬다",
+          "scenario": "빼앗은 기기가 먼저 재발급해 받은 refresh token으로 계속 재발급하는 사이 회원 기기의 옛 refresh token 재발급이 10초가 지나 닿는다 → 서버가 두 처리를 순서대로 막지 않으면 빼앗은 기기가 받은 다음 refresh token이 살아남아 재사용 감지가 소리 없이 무력해진다",
+          "evidence": "domain/member.md 불변식 '재발급과 로그아웃이 동시에 일어나도 로그아웃이 받아들여진 뒤에는…'(로그아웃만), F03-SCN-024는 로그아웃만, F03-SCN-058 '그 뒤 먼저 재발급을 받은 기기가…'는 순서가 정해진 경우만",
+          "same_kind": [
+            "F03-SCN-024의 로그아웃과 재발급의 동시 처리와 같은 모양"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "불변식 둘째 문장을 '로그인을 끝내는 로그아웃이나 재발급'으로 넓히고, F03-SCN-058에 '먼저 재발급을 받은 기기가 같은 때 재발급을 보내도 이 기기가 거부 응답을 받은 뒤에는 어느 refresh token으로도 재발급이 거부된다'를 더한다. 서버가 지키고 동시 요청을 보내는 API 시험으로 확인한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC4",
+          "category": "시나리오의 요구 연결 누락",
+          "severity": "LOW",
+          "location": "features/F03-member/scenarios.md#F03-SCN-058",
+          "summary": "F03-SCN-058은 다른 로그인을 바꾸지 않는다는 F03-FR-005의 불변식을 확인하는데 요구 칸에 F03-FR-007만 있다",
+          "scenario": "나중에 F03-FR-005를 고치는 사람이 F03-FR-005에 걸린 F03-SCN-010·011만 다시 보고, 재사용을 알아챌 때 다른 로그인을 건드리지 않는지 확인하는 F03-SCN-058을 놓친다",
+          "evidence": "scenarios.md F03-SCN-058 '그 회원의 다른 로그인은 그대로 재발급된다' | 요구 칸 'F03-FR-007'. spec.md F03-FR-005 '로그인끼리 서로 영향을 주지 않는 것은 domain/member.md 불변식을 따른다'",
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "F03-SCN-058의 요구 칸에 F03-FR-005를 더한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "traceability",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC5",
+          "category": "정의된 말의 오용",
+          "severity": "MEDIUM",
+          "location": "spec.md Edge Cases 79행, Clarifications 121행",
+          "summary": "같은 기기에만 쓰기로 정의한 '재발급이 겹친다'를 다른 기기 경우에 '겹쳐야'로 썼고, '탭 겹침'이라는 정의되지 않은 이름도 썼다",
+          "scenario": "구현자가 79행의 '겹쳐야'를 정의된 용어로 읽으면, 다른 기기 때문에 거부된 재발급도 F03-FR-009의 '재발급이 겹쳐 거부된 것은 뺀다'에 넣어 로그인이 끝나지 않은 것으로 다룰 수 있다",
+          "evidence": "domain/member.md 식별 '재발급이 겹친다: 같은 기기에서…', spec.md 79행 '두 재발급이 10초 안에 겹쳐야 하고', 121행 '같은 기기의 탭 겹침일 수 있어'",
+          "same_kind": [
+            "F03-v2 검사 Y2에서 고친 '겹친다'의 일반적인 뜻 사용"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'겹친다'는 domain에 정의한 같은 기기의 경우에만 쓰고, 기기 사이나 시간이 맞물리는 일반적인 뜻은 '10초 안에 함께 일어나다'로 쓰며, 같은 기기의 경우는 '재발급이 겹친다'라는 이름 그대로 쓴다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC6",
+          "category": "예외의 범위",
+          "severity": "MEDIUM",
+          "location": "spec.md Edge Cases '다시 로그인해야 하는 경우'",
+          "summary": "'다른 기기에서 같은 refresh token으로 먼저 재발급을 받았다'가 10초 조건 없이 남아 있고 예외가 어느 로그인의 요구를 빼는지 정하지 않아, F03-SCN-058의 '그 회원의 다른 로그인은 그대로 재발급된다'까지 예외로 읽힌다",
+          "scenario": "서버 구현이 재사용을 알아채면 그 회원의 모든 로그인을 끝내게 만들었을 때 → 시험하는 쪽이 F03-SCN-058 마지막 문장의 실패를 Edge Cases의 '로그인이 이어진다는 모든 요구·완료 기준·시나리오에서 이 경우는 뺀다'로 면제할 수 있어, 사용자가 정한 '그 로그인 하나만 끝낸다'가 지켜졌는지 가를 근거가 없다",
+          "evidence": "Edge Cases 첫 줄 '다른 기기에서 같은 refresh token으로 먼저 재발급을 받았다 … 모든 요구·완료 기준·시나리오에서 이 경우는 뺀다' — 10초 조건과 대상 로그인이 없다. 10초가 지나 닿으면 그 로그인이 실제로 끝나 F03-FR-009 그대로라 예외가 필요 없다",
+          "same_kind": [
+            "F03-SCN-011 기기 B의 재발급",
+            "F03-FR-005가 가리키는 불변식 '한 로그인의 전이는 다른 로그인을 바꾸지 않는다'"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "예외를 '그 기기의 로그인이 이어진다거나 끝난 것으로 보이지 않는다는 요구'로 좁히고, 다른 기기 항목은 '다른 기기가 먼저 재발급을 받은 뒤 10초 안에 이 기기의 재발급이 서버에 닿았다'로 좁힌다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AC7",
+          "category": "Clarifications와 요구 충돌",
+          "severity": "LOW",
+          "location": "spec.md Clarifications 2026-12-01·2026-12-03",
+          "summary": "'겹치면 모든 탭의 로그인이 이어진다'는 Clarification 두 줄이 10초 규칙과 부딪히는데, Edge Cases가 빼는 대상에 Clarifications가 없다",
+          "scenario": "Clarifications를 근거로 읽는 사람이 늦게 온 겹친 재발급이 10초가 지나 서버에 닿아 로그인이 끝나는 것을 요구 위반으로 본다",
+          "evidence": "Clarification '같은 기기의 여러 탭에서 재발급이 겹치면 → 모든 탭의 로그인이 이어진다', '다시 보낸 재발급이 … 밀려 거부되면 → … 모든 탭의 로그인이 이어진다' / Edge Cases '모든 요구·완료 기준·시나리오에서 이 경우는 뺀다'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "두 Clarification 답에 '10초 안에 서버에 닿았으면'을 붙이거나, '다시 로그인해야 하는 경우'를 가리킨다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "rejected",
+            "reason": "Clarifications는 그때 정한 질문과 답의 기록이고 지킬 문장은 F03-FR-007의 \"겹쳐도 모든 탭이 이어진다\"이며 거기에 Edge Cases 예외가 걸린다. 기록마다 예외를 붙이면 같은 조건이 여러 곳에 생긴다"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "findings": [
+        {
+          "id": "AD1",
+          "category": "용어 이중 의미",
+          "severity": "MEDIUM",
+          "location": "domain/member.md#불변식 (54행), domain/member.md#전이 머리말 (30행)",
+          "summary": "불변식이 거부 응답을 받는 '로그인을 끝내는 재발급'을 '받아들여진' 재발급이라 불러, 성공한 재발급만 뜻하던 '받아들여진 재발급'이 서버가 처리한 모든 재발급으로도 읽힌다",
+          "scenario": "기기 A가 R1으로 재발급해 R2를 받은 뒤 다른 쪽이 10초 안에 R1으로 재발급해 거부만 받는다 → 불변식의 용법을 따라 '받아들여졌다=서버가 처리했다'로 읽은 서버 구현자가 전이 37행 '재발급이 받아들여졌다. 이때부터 7일을 다시 센다'에 이 거부를 넣는다 → 옛 refresh token으로 10초마다 계속 보내는 거부가 7일을 다시 세게 해, 시간이 지나도 로그인이 끝나지 않는 구현이 문서에 맞는 것으로 통한다",
+          "evidence": "domain/member.md 54행 '로그인을 끝내는 로그아웃이나 재발급이 … 받아들여진 뒤에는' / F03-FR-007 '하나만 받아들여지고 나머지는 거부된다', '로그인이 끝나는 재발급도 다른 거부와 같은 응답' / 전이 37·39·40행·불변식 55행은 성공한 재발급만 '받아들여진'이라 부른다 / 30행 머리말 '받아들여졌다는 서버가 처리한 것이다'",
+          "same_kind": [
+            "domain/member.md 전이 30행 머리말의 '받아들여졌다' 정의"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'받아들여진 재발급'은 성공 응답을 받는 재발급에만 쓰고, 불변식은 '로그인을 끝내는 로그아웃이나 재발급을 서버가 처리한 뒤에는'으로 쓰며, 전이 머리말은 '받아들여졌다·처리했다는 응답과 상관없이 서버에서 일어난 것'으로 둔다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AD2",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#F03-FR-007, domain/member.md#전이 (유효→끝남 웹 줄)",
+          "summary": "재발급으로 이미 쓴 refresh token을 F03-FR-007·domain은 '재발급으로 (이미) 바뀐 refresh token', F03-FR-010은 '바뀌기 전의 refresh token', 시나리오는 '앞의 refresh token'으로 부르고, 이 spec에서 '바뀐 X'는 새것을 뜻해 새 refresh token으로도 읽힌다",
+          "scenario": "서버 구현자가 F03-FR-012의 '바뀐 역할'(새 역할), F03-SCN-030의 '바뀐 회원'(새 회원)처럼 F03-FR-007의 '재발급으로 이미 바뀐 refresh token'을 재발급이 새로 준 R2로 읽고, domain 줄의 '그 refresh token을 바꾼 재발급'을 R2를 만든 재발급으로 읽는다 → R2로 받은 지 10초가 지나 보낸 정상 재발급(access token 만료 뒤 첫 재발급)이 로그인을 끝내는 것으로 구현될 수 있다",
+          "evidence": "spec.md F03-FR-007 '재발급으로 이미 바뀐 refresh token으로 보낸 재발급이 늦게 닿으면' / domain/member.md 전이 '그 로그인에서 재발급으로 바뀐 refresh token으로 재발급했고' / spec.md F03-FR-010 '재발급으로 바뀌기 전의 refresh token' / scenarios.md F03-SCN-012·044·058 '앞의 refresh token' / F03-FR-012 '바뀐 역할', F03-SCN-030 '바뀐 회원'은 새것",
+          "same_kind": [
+            "spec.md Clarifications 2026-12-03 'Q: 이미 바뀐 refresh token의 재발급으로 로그인을 끝낼 때'"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "이미 쓴 refresh token은 F03-FR-010의 이름 '재발급으로 바뀌기 전의 refresh token'으로 통일해 F03-FR-007·domain 전이·Clarifications에 쓰고, '바뀐 refresh token'이라는 표현은 쓰지 않는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "domain",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AD3",
+          "category": "빼앗긴 자격 증명",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#Edge Cases 79행 (같은 원인: 78행)",
+          "summary": "회원 브라우저가 옛 refresh token을 다시 보내지 않으면 재사용을 알아챌 수 없어 빼앗은 쪽이 로그인을 기한 없이 이어 가는데, Edge Cases는 10초 안에 겹치는 경우만 받아들인다고 적는다",
+          "scenario": "악성 프로그램이 회원 브라우저 쿠키 저장소에서 R1을 복사해 곧바로 재발급(R2) → 회원이 브라우저 데이터를 지우거나 다른 브라우저로 옮기거나 쿠키 수명이 다할 때까지 오지 않아 R1이 서버에 다시 오지 않음 → 재사용 전이가 일어나지 않고 공격자가 7일 안마다 재발급해 그 로그인을 기한 없이 이어 가며, 회원이 새로 로그인해도 끊을 방법이 없다. 문서는 시점을 맞추지 못하면 끊긴다고 읽힌다",
+          "evidence": "spec.md 79행 '10초 안에 이 기기의 재발급이 서버에 닿으면 거부만 되어 … 노리려면 … 회원이 사이트를 여는 때에 맞춰야 해서 받아들인다'. F03-v2의 같은 줄 근거 '빼앗으려면 이 기기에 손이 닿아야 해서 받아들인다'가 빠졌다. Clarifications 120행도 10초 경계만 다룬다",
+          "same_kind": [
+            "spec.md Edge Cases 78행 장애 줄: '다시 유효해진 로그인은 그 refresh token을 가진 쪽만 쓸 수 있고'의 근거가 로그아웃한 기기만 다뤄, 재사용 감지로 끝낸 로그인이 장애로 되살아나 빼앗은 쪽이 이어 가는 경우를 다루지 않는다"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "빼앗긴 refresh token을 서버가 알아채지 못하는 경우(옛 refresh token이 다시 오지 않거나 10초 안에 오는 경우, 알아채 끝낸 로그인이 장애로 되살아난 경우)를 Edge Cases 한 곳에 모아 받아들이는 근거와 함께 적고, 쿠키 수명 같은 새 보장은 더하지 않는다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "findings": [
+        {
+          "id": "AE1",
+          "category": "전이 조건과 예외 어긋남",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#Edge Cases 79행",
+          "summary": "Edge Cases 79행이 '10초 안에 닿거나 다시 보내지 않으면' 로그인이 끝나지 않는다고 '또는'으로 적어, 10초 안에 한 번 보낸 뒤 10초가 지나 다시 보낸 경우에 domain 전이(끝남)와 다른 답을 준다",
+          "scenario": "공격자가 R1로 먼저 재발급(t0) → 회원 웹의 R1 재발급이 t0+6초에 닿아 거부만 되고 로그아웃된 것으로 보이며 R1은 쿠키에 남음 → 회원이 다시 로그인하지 않고 다음 날 새로고침해 R1 재발급을 보냄 → domain 전이 39행대로면 로그인이 끝나야 하지만 79행의 앞 조건이 이미 참이라 '끝나지 않는다'로 읽혀, AC 작성자는 받아들인 예외로 보고 확인을 빼거나 서버 구현자가 '처음 재사용이 10초 안이면 그 뒤에도 끝내지 않는다'로 만들 수 있다",
+          "evidence": "spec.md Edge Cases 79행 '이 기기의 재발급이 … 10초 안에 서버에 닿거나 이 기기가 그 refresh token을 다시 보내지 않으면 그 로그인은 끝나지 않는다' / domain/member.md 전이 39행 '바뀌기 전의 refresh token으로 재발급했고 … 이 재발급이 서버에 닿은 때까지 10초가 지났다' → 끝남 / F03-FR-006 거부 응답은 쿠키를 바꾸지 않음",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "79행의 두 조건을 전이와 같은 하나로 합쳐 '이 기기가 그 refresh token으로 보낸 재발급이 10초가 지나 서버에 닿은 적이 없으면 그 로그인은 끝나지 않는다'로 쓰고 받아들이는 근거는 그대로 둔다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "AE2",
+          "category": "빼앗긴 자격 증명",
+          "severity": "MEDIUM",
+          "location": "features/F03-member/spec.md#Edge Cases 78행",
+          "summary": "장애로 다시 유효해진 로그인을 받아들이는 근거가 로그아웃한 기기만 다뤄, 재사용 감지로 끝낸 로그인이 되살아나 빼앗은 쪽이 이어 가는 경우의 근거가 없다",
+          "scenario": "공격자가 R1을 빼내 먼저 재발급해 R2를 받음 → 회원 브라우저가 30분 뒤 R1으로 재발급해 domain 전이대로 그 로그인이 끝남 → 직후 장애로 이 끝남이 없던 일이 됨 → 지금 refresh token R2를 가진 공격자만 그 로그인을 쓸 수 있고, 회원은 끝난 것으로 보고 새로 로그인해 쿠키가 바뀌므로 다시 알아챌 기회도 없어 공격자가 기한 없이 이어 간다",
+          "evidence": "spec.md 78행 '다시 유효해진 로그인은 그 refresh token을 가진 쪽만 쓸 수 있고, 로그아웃한 기기를 다음 사람이 쓰다 … 드물어 받아들인다': 근거가 로그아웃만 다룬다. AD3 same_kind로 올렸으나 F03-v2 이후 바뀌지 않았다",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "Edge Cases 한 곳에 '재사용 감지로 끝낸 로그인이 장애로 되살아나면 지금의 refresh token을 가진 빼앗은 쪽이 이어 갈 수 있다'와 받아들이는 까닭(빼앗기·알아채기·장애가 잇달아 일어나야 해 드묾)을 적고, 이를 막는 새 보장은 더하지 않는다",
+          "origin": "unchanged",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "access",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
   "edited_after_review": {
     "files": [
       "spec.md"
     ],
-    "reason": "7회차 검사관 권고를 그대로 반영: '다시 로그인해야 하는 경우'에 다른 기기가 같은 refresh token으로 먼저 재발급을 받은 경우를 더함(AB1), 빼앗긴 refresh token 줄을 받아들이는 근거만 남기고 '새로 로그인해도'·'앞의 로그인'으로 가름(AB2). 결정 내용은 그대로",
-    "at": "2026-12-03T15:53:56.173179+09:00"
+    "reason": "4회차 검사관 권고를 그대로 반영한 문구 수정: 빼앗긴 refresh token 줄이 끝나는 조건을 늘어놓지 않고 domain/member.md 전이를 가리키게 함(AF1), 장애 줄의 '알아채기'를 정식 이름과 전이를 가리키는 말로 바꿈(AF2). 결정 내용은 그대로",
+    "at": "2026-12-03T21:32:47.598457+09:00"
   },
   "resolved": [
-    "Z1",
-    "Z2",
-    "Z3",
-    "Z4",
-    "AA1"
+    "AE1",
+    "AE2"
   ]
 }
