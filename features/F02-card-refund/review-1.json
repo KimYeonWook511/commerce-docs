@@ -1,111 +1,254 @@
 {
-  "generated_at": "2026-12-03T22:31:24.845953+09:00",
+  "generated_at": "2026-12-04T16:48:43.356266+09:00",
   "inspectors": [
     "domain"
   ],
-  "findings": [
-    {
-      "id": "N12",
-      "category": "식별 정의 불명확",
-      "severity": "MEDIUM",
-      "location": "domain/refund.md#식별",
-      "summary": "'결제사가 응답한다'의 덧붙인 조건이 서버가 다시 보낸 취소가 언제까지 성립하거나 확실히 거절돼야 하는지 정하지 않아, 서버가 늦게 보내 약속을 피하거나 결제사가 늦게 처리해도 약속이 남는 두 가지로 읽힌다",
-      "scenario": "10:00에 환불이 열리고 첫 취소가 결제사에 닿기 전에 끊긴다. 서버가 다시 확인을 미루다 10:59:50에 다시 보낼 수 있음을 받고 10:59:58에 다시 보낸 취소가 결제사에서 11:00:03에 성립한다. '1시간 동안'이 둘째 절까지 덮는다고 읽으면 조건이 거짓이 되어 F02-SCN-016의 약속이 빠지므로 서버는 다시 보내기를 1시간 끝에 몰아서 약속을 피한다. 기한이 없다고 읽으면 결제사가 다시 보낸 취소를 3시간 뒤에 처리해도 조건이 참이라 서버가 지킬 수 없는 약속이 된다. 같은 기록을 두고 약속을 어겼는지 판정이 갈린다",
-      "evidence": "domain/refund.md 식별 '결제사가 응답한다': '환불이 열린 때부터 1시간 동안, … 돌아오고, 서버가 다시 보낸 취소는 결제사에서 이 환불의 취소로 성립하거나 확실히 거절된다'. 둘째 절에 기한이 없다",
-      "same_kind": [
-        "F02-SC-005",
-        "F02-SC-006",
-        "F02-FR-008의 1시간",
-        "F02-SCN-016",
-        "F02-SCN-017",
-        "F02-SCN-022",
-        "F02-SCN-025",
-        "F02-SCN-032",
-        "spec.md Clarifications '진행 중인 환불은 언제까지 확정돼야 하나'"
-      ],
-      "recommendation_kind": "add",
-      "recommendation": "둘째 절을 '서버가 다시 보낸 취소는 보낸 때부터 <정한 시간> 안에 결제사에서 이 환불의 취소로 성립하거나 확실히 거절된다'처럼 서버가 보낸 때부터 재는 결제사 쪽 기한으로 써서, 서버가 늦게 보낸 탓은 약속 안에 두고 결제사가 그보다 늦게 처리한 경우만 약속 밖으로 둔다. 서버 저장소가 테스트용 결제사의 처리 지연으로 확인한다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "domain",
-          "severity": "MEDIUM"
-        }
-      ],
-      "disposition": {
-        "kind": "rejected",
-        "reason": "1시간 약속의 전제('결제사가 응답한다')는 F02-v2부터 있던 정의의 문제이고 의존 버전 정리와 무관하다. 결제사 쪽 실패를 문장으로 가르는 방식이 고칠 때마다 새 틈을 내므로, 별도 F02 변경에서 약속의 전제를 다시 정한다. F02 서버 구현은 아직 시작 전이다(사용자 확인)"
-      }
-    },
-    {
-      "id": "N13",
-      "category": "약속 조건이 서버 선택에 달림",
-      "severity": "MEDIUM",
-      "location": "domain/refund.md#전이",
-      "summary": "서버가 같은 취소라는 표시로 다시 보내면 결제사가 첫 취소의 일시적 거절을 되돌려줘서, 일시 오류가 한 번뿐인 정상 결제사에서도 1시간 약속이 빠지고 환불이 15일까지 진행 중으로 남는다",
-      "scenario": "10:00 첫 취소가 카드사 일시 오류로 거절돼 판단할 수 없음이 되고 환불은 UNKNOWN이 된다. 10:01 다시 확인하면 다시 보낼 수 있음이다. 서버가 가정과 전이 문장대로 같은 Idempotency-Key로 다시 보내면 토스페이먼츠는 처리하지 않고 첫 응답(일시적 거절)을 돌려준다. 다시 보낸 취소가 성립하지도 확실히 거절되지도 않아 '결제사가 응답한다'가 거짓이 되고 F02-SC-005·006, F02-SCN-016·022의 약속이 빠진다. 이 반복은 15일 전이로 MANUAL_REVIEW가 될 때까지 이어져, 구매자는 일시 오류 한 번 때문에 15일 넘게 진행 중을 본다. 새 표시로 다시 보내는 서버는 몇 분 안에 완료해 같은 spec에서 결과가 갈린다",
-      "evidence": "refund.md 전이 UNKNOWN→IN_PROGRESS '같은 환불을 결제사에서 한 번만 취소되게 다시 보낸다'; spec.md 가정 '결제사는 같은 취소 요청이라고 표시해 다시 보낸 취소를 다시 처리하지 않고 처음 결과를 돌려준다 … 15일간'; 토스페이먼츠 '멱등키 헤더' 문서 '같은 요청이 두 번 일어나도 실제로 요청이 이루어지지 않고 첫 번째 요청 응답과 같은 응답'; 다시 보낼 때의 표시 방법이 구현 저장소 몫으로 남아 있다",
-      "same_kind": [
-        "refund.md 식별 '이 환불의 결제사 취소'의 '가르는 방법은 서버가 정한다': 서버가 가를 수 없게 보내면 F02-SCN-025의 다시 확인 답이 판단할 수 없음이 되어 약속이 빠진다"
-      ],
-      "recommendation_kind": "add",
-      "recommendation": "refund.md에 서버의 의무로 '다시 보낸 취소는 결제사가 앞 취소의 끝난 답을 되돌려주지 않고 새로 처리하게 보내고, 같은 취소라는 표시는 앞 취소가 결제사에서 끝났는지 모를 때만 쓴다', '서버는 다시 확인한 답에서 이 환불의 취소를 가를 수 있게 보낸다'를 적어, 약속의 조건이 서버가 고르는 보내는 방법에 달리지 않게 한다. 서버가 지키고, 테스트용 결제사로 첫 취소만 일시적으로 한 번 거절되게 해 1시간 안에 완료되고 결제사 상점관리자에 취소가 하나만 있는지 확인하는 시나리오를 더한다",
-      "origin": "changed",
-      "carried_disposition": null,
-      "reported_by": [
-        {
-          "inspector": "domain",
-          "severity": "MEDIUM"
-        }
-      ],
-      "disposition": {
-        "kind": "rejected",
-        "reason": "1시간 약속의 전제('결제사가 응답한다')는 F02-v2부터 있던 정의의 문제이고 의존 버전 정리와 무관하다. 결제사 쪽 실패를 문장으로 가르는 방식이 고칠 때마다 새 틈을 내므로, 별도 F02 변경에서 약속의 전제를 다시 정한다. F02 서버 구현은 아직 시작 전이다(사용자 확인)"
-      }
-    }
-  ],
+  "findings": [],
   "not_applicable": {
+    "access": [
+      "바뀐 곳은 서버와 결제사 사이 요청의 기한·일시 오류 분류만 다룬다. 새 호출 주체·엔드포인트·응답 필드가 없고 F02-SCN-033에서 구매자가 보는 길은 주인 확인(3번)이 취소 멱등 키 확인(4번)보다 앞선다"
+    ],
+    "traceability": [
+      "요구 14개와 완료 기준 7개에 모두 시나리오가 있고 시나리오 33개가 모두 요구나 완료 기준을 가리킨다. F02-SCN-033은 F02-FR-007·011, F02-SC-005에 걸린다",
+      "일시 오류 면제 규칙은 약속을 빼는 규칙이라 시나리오 대상이 아니다"
+    ],
     "domain": [
-      "N9 확인: 다시 보낸 취소가 결제사에서 늦게 성립하면 조건이 참이라, 서버가 일찍 다시 확인해 다시 보낼 수 있음을 받아도 약속이 빠지지 않는다. 그 뒤 다시 보내기를 미루면 약속을 어긴 것으로 판정된다",
-      "N10 확인: F02-FR-007 끝 문장이 '확정되지 않은 환불은 진행 중으로 남고, 열린 때부터 15일 안에 확정되지 않으면 F02-FR-008을 따른다'로 바뀌어 refund.md 15일 전이·Clarifications와 맞는다",
-      "N11 확인: glossary.md와 refund.md의 '결제사 답'이 '서버가 보낸 취소의 답과 그 취소를 다시 확인한 결과'로 좁혀졌고, 용어집 '다시 확인'의 '취소의 답은 domain/refund.md의 결제사 답'과 맞는다",
-      "예전에 약속 안이던 경우(첫 답이 성립·확실한 거절, 다시 보낸 취소가 받아들여짐, 다시 보낸 취소의 응답만 끊김, 처리가 늦은 취소, '이미 취소된 결제' 뒤 다시 확인이 성립·확실한 거절)는 새 조건에서도 약속 안이다. 처리가 늦은 취소의 기한은 N12, 일시적 거절 한 번의 되풀이는 N13",
-      "결제사 서버 오류·일시적 거절이 되풀이되면 다시 보낸 취소가 성립하지도 확실히 거절되지도 않아 약속 밖이다",
-      "상태 전이가 닫혀 있다: 들어가는 길은 구매자 취소와 F01-FR-016 환불 접수다. READY·IN_PROGRESS·UNKNOWN은 결제사 답이나 15일 규칙으로 나가고, 다시 확인 답이 판단할 수 없음이면 UNKNOWN에 남는다. MANUAL_REVIEW는 운영자 기록으로 SUCCEEDED가 되고 SUCCEEDED는 끝이다. 다시 보낼 수 있음은 다시 확인한 결과로만 나와 IN_PROGRESS에서 빠진 전이가 없다",
-      "F02가 F01을 가리키는 문장(범위·F02-FR-010·refund.md의 환불 접수 = F01-FR-016, 가정의 '받아들일 수 있는 승인', 관련 엔티티의 승인 금액·결제 키·돌려줄 금액, F02-SC-006의 '그 승인 금액 전부', F02-SCN-015의 F01-FR-011과 결제 시작 표 8번 줄, F02-SCN-018의 '다시 확인')은 F01-v3에서도 같은 대상을 가리킨다",
-      "F01-v3 변경(PAYMENT_PG_UNAVAILABLE 503, 이유 없는 거절의 다시 확인, 그런 결제가 없다는 답의 10분 규칙, 거절 사유 규칙, 웹이 승인 요청을 저절로 다시 보내지 않음, 가상계좌를 받지 않음)은 승인 쪽이라 F02가 기대는 곳이 없다. F01-v3에서 뜻이 바뀐 결제 대기·승인 요청 시각·다시 보내기·결제 조회는 F02 문서에 나오지 않는다. 가상계좌 입금 대기를 서버가 결제사에서 취소하던 길이 빠져 refund.md 불변식과 부딪히던 곳이 없어졌다",
-      "범위 제외에서 결제수단 줄을 지운 것은 F01-FR-002와 맞다. 그런 결제의 취소를 결제사가 받을 수 없으면 확실한 거절로 사람이 처리로 넘어가고, F02-SC-006·F02-SCN-022의 '확실히 거절하지 않으면'이 그 경우를 뺀다",
-      "취소 멱등 키 규칙은 F02-v2와 같고 F01-v3이 바꾼 이름에 기대지 않는다",
-      "위험영역 시나리오는 F02-SCN-026(F02-FR-012, 위험영역 없음, 유동)을 빼고 모두 불변이다",
-      "결제사 오류 코드를 네 분류로 나누는 방법, 다시 확인의 횟수·간격, 운영자가 처리를 끝냈다고 기록하는 방법, 받아들이지 않음 결제 시도를 취소할 결제 키를 서버가 어디에 두는지: 구현 저장소 몫. 웹의 동작이 이 결정에 달려 있지 않다",
-      "계약, step·AC: 검사 범위 밖"
+      "상태 전이는 바뀌지 않았고 닫혀 있다. 결제사 답 네 분류는 '서버가 요청을 고치면 받아들여질 수 있는가'로 확실한 거절과 판단할 수 없음이 갈리고 판단할 수 없음이 그 밖의 모든 답이라 빈틈이 없다. 위험영역 시나리오는 모두 불변이다. 결제사 오류 코드를 네 분류에 넣는 표는 구현 저장소 몫이다"
+    ],
+    "concurrency": [
+      "같은 결제의 겹친 취소에 오는 처리 중 답과 인증 실패는 판단할 수 없음이고 일시 오류도 아니어서 결과가 하나로 정해진다. 결제사에서 한 번만 취소된다는 요구와 불변식이 그대로다. 15일 뒤 늦게 성립한 결제사 취소와 운영자 수동 환불의 겹침은 서버 안의 운영 절차라 구현 저장소 몫이다"
+    ],
+    "rules": [
+      "Clarifications 2026-12-04는 결정 요지만 적고 판정 기준은 domain/refund.md 식별을 가리켜 정본이 한 곳이다. 바뀐 곳에 플랫폼 내부·웹 요구가 없고 관찰 지점이 로그·DB뿐인 시나리오가 없다"
+    ],
+    "clarity": [
+      "남은 마커 없음. 확실한 거절과 판단할 수 없음의 경계는 서버가 요청을 고치면 받아들여질 수 있는가로 갈리고, 일시 오류(약속 축)와 결제사 답 분류(전이 축)가 서로 충돌하지 않는다"
     ]
   },
-  "coverage": [],
-  "round": 6,
-  "note": "F02-v2의 첫 검사에서 spec과 계약의 범위를 함께 봤다. 계약은 Contract Review에서 다시 봤다",
-  "closed_at": "2026-12-03T22:31:59.656570+09:00",
-  "fingerprint": {
-    "spec.md": "fed52945b65e",
-    "scenarios.md": "d5a1d8c21904",
-    "/glossary.md": "d718f20caf4f",
-    "/domain/README.md": "5c98a7767b39",
-    "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
-    "/domain/order.md": "d970b3d09a83",
-    "/domain/payment.md": "b120a553b02e",
-    "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "088ef877ec64",
-    "/domain/stock.md": "d781c7a257f7"
-  },
-  "edited_after_review": {
-    "files": [
-      "/glossary.md"
-    ],
-    "reason": "main 반영으로 F06-v3의 장바구니 거부 이름 두 줄이 glossary.md에 들어왔다. F02가 쓰는 줄은 그대로다(사용자 확인)",
-    "at": "2026-12-03T22:31:59.656412+09:00"
-  },
+  "coverage": [
+    {
+      "key": "F02-FR-001",
+      "scenarios": [
+        "F02-SCN-001",
+        "F02-SCN-002",
+        "F02-SCN-003",
+        "F02-SCN-004",
+        "F02-SCN-005"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-002",
+      "scenarios": [
+        "F02-SCN-003",
+        "F02-SCN-021",
+        "F02-SCN-023",
+        "F02-SCN-024",
+        "F02-SCN-025",
+        "F02-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-003",
+      "scenarios": [
+        "F02-SCN-006",
+        "F02-SCN-007",
+        "F02-SCN-008",
+        "F02-SCN-009",
+        "F02-SCN-010",
+        "F02-SCN-029",
+        "F02-SCN-031"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-004",
+      "scenarios": [
+        "F02-SCN-011",
+        "F02-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-005",
+      "scenarios": [
+        "F02-SCN-012",
+        "F02-SCN-013",
+        "F02-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-006",
+      "scenarios": [
+        "F02-SCN-001",
+        "F02-SCN-004",
+        "F02-SCN-014",
+        "F02-SCN-015"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-007",
+      "scenarios": [
+        "F02-SCN-001",
+        "F02-SCN-002",
+        "F02-SCN-016",
+        "F02-SCN-017",
+        "F02-SCN-018",
+        "F02-SCN-020",
+        "F02-SCN-025",
+        "F02-SCN-032",
+        "F02-SCN-033"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-008",
+      "scenarios": [
+        "F02-SCN-019",
+        "F02-SCN-020"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-009",
+      "scenarios": [
+        "F02-SCN-018",
+        "F02-SCN-019",
+        "F02-SCN-021"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-010",
+      "scenarios": [
+        "F02-SCN-022",
+        "F02-SCN-023"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-011",
+      "scenarios": [
+        "F02-SCN-007",
+        "F02-SCN-016",
+        "F02-SCN-024",
+        "F02-SCN-025",
+        "F02-SCN-032",
+        "F02-SCN-033"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-012",
+      "scenarios": [
+        "F02-SCN-026"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-013",
+      "scenarios": [
+        "F02-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-FR-014",
+      "scenarios": [
+        "F02-SCN-028",
+        "F02-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-001",
+      "scenarios": [
+        "F02-SCN-001",
+        "F02-SCN-002",
+        "F02-SCN-014"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-002",
+      "scenarios": [
+        "F02-SCN-003",
+        "F02-SCN-004",
+        "F02-SCN-025"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-003",
+      "scenarios": [
+        "F02-SCN-006",
+        "F02-SCN-007",
+        "F02-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-004",
+      "scenarios": [
+        "F02-SCN-024",
+        "F02-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-005",
+      "scenarios": [
+        "F02-SCN-016",
+        "F02-SCN-017",
+        "F02-SCN-025",
+        "F02-SCN-032",
+        "F02-SCN-033"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-006",
+      "scenarios": [
+        "F02-SCN-022"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F02-SC-007",
+      "scenarios": [
+        "F02-SCN-027",
+        "F02-SCN-028",
+        "F02-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "round": 13,
+  "note": "F02-v4 Spec Review 일곱 번째 검사. 앞 회차 발견을 낸 도메인 검사관으로 확인했고 새 발견이 없다. 명료성·동시성은 앞 회차, 저장소 규칙은 그 앞 두 회차에 발견이 없었고 이번 수정(확실한 거절 정의의 원인 조건 삭제와 예 추가)이 그 관점을 바꾸지 않는다",
   "previous_rounds": [
     {
       "round": 1,
@@ -510,11 +653,632 @@
           }
         }
       ]
+    },
+    {
+      "round": 6,
+      "findings": [
+        {
+          "id": "N12",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "'결제사가 응답한다'의 덧붙인 조건이 서버가 다시 보낸 취소가 언제까지 성립하거나 확실히 거절돼야 하는지 정하지 않아, 서버가 늦게 보내 약속을 피하거나 결제사가 늦게 처리해도 약속이 남는 두 가지로 읽힌다",
+          "scenario": "10:00에 환불이 열리고 첫 취소가 결제사에 닿기 전에 끊긴다. 서버가 다시 확인을 미루다 10:59:50에 다시 보낼 수 있음을 받고 10:59:58에 다시 보낸 취소가 결제사에서 11:00:03에 성립한다. '1시간 동안'이 둘째 절까지 덮는다고 읽으면 조건이 거짓이 되어 F02-SCN-016의 약속이 빠지므로 서버는 다시 보내기를 1시간 끝에 몰아서 약속을 피한다. 기한이 없다고 읽으면 결제사가 다시 보낸 취소를 3시간 뒤에 처리해도 조건이 참이라 서버가 지킬 수 없는 약속이 된다. 같은 기록을 두고 약속을 어겼는지 판정이 갈린다",
+          "evidence": "domain/refund.md 식별 '결제사가 응답한다': '환불이 열린 때부터 1시간 동안, … 돌아오고, 서버가 다시 보낸 취소는 결제사에서 이 환불의 취소로 성립하거나 확실히 거절된다'. 둘째 절에 기한이 없다",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-017",
+            "F02-SCN-022",
+            "F02-SCN-025",
+            "F02-SCN-032",
+            "spec.md Clarifications '진행 중인 환불은 언제까지 확정돼야 하나'"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "둘째 절을 '서버가 다시 보낸 취소는 보낸 때부터 <정한 시간> 안에 결제사에서 이 환불의 취소로 성립하거나 확실히 거절된다'처럼 서버가 보낸 때부터 재는 결제사 쪽 기한으로 써서, 서버가 늦게 보낸 탓은 약속 안에 두고 결제사가 그보다 늦게 처리한 경우만 약속 밖으로 둔다. 서버 저장소가 테스트용 결제사의 처리 지연으로 확인한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1시간 약속의 전제('결제사가 응답한다')는 F02-v2부터 있던 정의의 문제이고 의존 버전 정리와 무관하다. 결제사 쪽 실패를 문장으로 가르는 방식이 고칠 때마다 새 틈을 내므로, 별도 F02 변경에서 약속의 전제를 다시 정한다. F02 서버 구현은 아직 시작 전이다(사용자 확인)"
+          }
+        },
+        {
+          "id": "N13",
+          "category": "약속 조건이 서버 선택에 달림",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#전이",
+          "summary": "서버가 같은 취소라는 표시로 다시 보내면 결제사가 첫 취소의 일시적 거절을 되돌려줘서, 일시 오류가 한 번뿐인 정상 결제사에서도 1시간 약속이 빠지고 환불이 15일까지 진행 중으로 남는다",
+          "scenario": "10:00 첫 취소가 카드사 일시 오류로 거절돼 판단할 수 없음이 되고 환불은 UNKNOWN이 된다. 10:01 다시 확인하면 다시 보낼 수 있음이다. 서버가 가정과 전이 문장대로 같은 Idempotency-Key로 다시 보내면 토스페이먼츠는 처리하지 않고 첫 응답(일시적 거절)을 돌려준다. 다시 보낸 취소가 성립하지도 확실히 거절되지도 않아 '결제사가 응답한다'가 거짓이 되고 F02-SC-005·006, F02-SCN-016·022의 약속이 빠진다. 이 반복은 15일 전이로 MANUAL_REVIEW가 될 때까지 이어져, 구매자는 일시 오류 한 번 때문에 15일 넘게 진행 중을 본다. 새 표시로 다시 보내는 서버는 몇 분 안에 완료해 같은 spec에서 결과가 갈린다",
+          "evidence": "refund.md 전이 UNKNOWN→IN_PROGRESS '같은 환불을 결제사에서 한 번만 취소되게 다시 보낸다'; spec.md 가정 '결제사는 같은 취소 요청이라고 표시해 다시 보낸 취소를 다시 처리하지 않고 처음 결과를 돌려준다 … 15일간'; 토스페이먼츠 '멱등키 헤더' 문서 '같은 요청이 두 번 일어나도 실제로 요청이 이루어지지 않고 첫 번째 요청 응답과 같은 응답'; 다시 보낼 때의 표시 방법이 구현 저장소 몫으로 남아 있다",
+          "same_kind": [
+            "refund.md 식별 '이 환불의 결제사 취소'의 '가르는 방법은 서버가 정한다': 서버가 가를 수 없게 보내면 F02-SCN-025의 다시 확인 답이 판단할 수 없음이 되어 약속이 빠진다"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "refund.md에 서버의 의무로 '다시 보낸 취소는 결제사가 앞 취소의 끝난 답을 되돌려주지 않고 새로 처리하게 보내고, 같은 취소라는 표시는 앞 취소가 결제사에서 끝났는지 모를 때만 쓴다', '서버는 다시 확인한 답에서 이 환불의 취소를 가를 수 있게 보낸다'를 적어, 약속의 조건이 서버가 고르는 보내는 방법에 달리지 않게 한다. 서버가 지키고, 테스트용 결제사로 첫 취소만 일시적으로 한 번 거절되게 해 1시간 안에 완료되고 결제사 상점관리자에 취소가 하나만 있는지 확인하는 시나리오를 더한다",
+          "origin": "changed",
+          "carried_disposition": null,
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "disposition": {
+            "kind": "rejected",
+            "reason": "1시간 약속의 전제('결제사가 응답한다')는 F02-v2부터 있던 정의의 문제이고 의존 버전 정리와 무관하다. 결제사 쪽 실패를 문장으로 가르는 방식이 고칠 때마다 새 틈을 내므로, 별도 F02 변경에서 약속의 전제를 다시 정한다. F02 서버 구현은 아직 시작 전이다(사용자 확인)"
+          }
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "findings": [
+        {
+          "id": "V1",
+          "category": "식별 정의 불명확",
+          "severity": "HIGH",
+          "location": "domain/refund.md#식별",
+          "summary": "'일시 오류'에 결제사 서버 오류·알 수 없는 답이 드는지 정하지 않아, 결제사 쪽 실패가 1시간 약속 안에 남거나 구현마다 판정이 갈린다",
+          "scenario": "받아들이지 않음 결제 시도의 환불이 10:00에 열리고 결제사 취소 API가 2시간 동안 매번 2초 안에 500을 돌려준다. 500을 일시 오류가 아니라고 읽으면 F02-SC-006·F02-SCN-022가 11:00까지 결제사 상점관리자의 취소를 요구해 서버가 지킬 수 없다",
+          "evidence": "refund.md 식별 판단할 수 없음 '결제사 서버 오류, 알 수 없는 답, 다시 확인하기 전의 일시적인 거절'; 일시 오류 '지금은 처리하지 못한다고 답한 것'",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-017",
+            "F02-SCN-022",
+            "F02-SCN-025",
+            "F02-SCN-032",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "일시 오류를 결제사·결제 기관 쪽 사정으로 처리하지 못했다는 답으로 정하고 결제사 서버 오류·일시적인 거절·알 수 없는 답을 넣는다(알 수 없는 답은 사용자 결정)",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "HIGH"
+            },
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "V2",
+          "category": "약속 조건이 서버 선택에 달림",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "'서버가 보내는 방식 때문에 생긴 답은 결제사 탓이 아니다'가 정의에 '앞 요청이 처리 중' 예시 하나로만 적혀, 겹친 요청·요청 과다 답으로 서버가 약속을 빠져나갈 수 있다",
+          "scenario": "두 탭에서 같은 주문을 동시에 부분취소해 서버가 같은 결제에 취소 둘을 겹쳐 보내고, 결제사가 뒤 취소에 요청 과다 거절을 준다. 문장 그대로는 일시 오류라 서버 탓인데 1시간 약속에서 빠진다",
+          "evidence": "refund.md 식별 '앞 요청이 아직 처리 중이라는 답은 일시 오류로 치지 않는다'; spec.md Clarifications 2026-12-04 '… 답처럼 서버가 보내는 방식 때문에 생긴 답'",
+          "same_kind": [
+            "F02-SCN-024",
+            "F02-SCN-030"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "같은 환불이든 같은 결제의 다른 환불이든 서버가 보낸 요청이 겹치거나 너무 많아서 생긴 답은 일시 오류가 아니라고 적고 처리 중·요청 과다를 예로 든다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "V3",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "'결제사가 답을 돌려준다'가 결제사가 내보낸 것인지 서버가 받은 것인지 정하지 않고, '닿은' 취소를 무엇으로 가르는지 없다",
+          "scenario": "첫 취소를 결제사가 1초 만에 처리했는데 응답이 끊긴다. '서버가 받아야 한다'로 읽으면 F02-SCN-016의 '처리한 뒤 끊긴 경우'·F02-SCN-025·033이 약속에서 빠진다",
+          "evidence": "refund.md 식별 '60초 안에 일시 오류가 아닌 답을 돌려준다', '취소는 결제사에 닿은 것만 따진다'; Clarifications '답이 오면'",
+          "same_kind": [
+            "F02-SCN-016",
+            "F02-SCN-025",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "결제사가 60초 안에 답을 내보냈는가로 보고 서버가 받았는지는 따지지 않는다고 적는다. 닿았는지는 결제사 쪽 사실로 판정한다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "V4",
+          "category": "정의와 결정 기록 불일치",
+          "severity": "LOW",
+          "location": "domain/refund.md#식별",
+          "summary": "결제사에 닿지 못한 다시 확인을 결제사 탓으로 셈하는데 Clarifications는 '늦은 것만 결제사 탓'이라고 적었다",
+          "scenario": "서버 쪽 프록시 장애로 다시 확인이 결제사에 닿지 못하면 정의로는 약속이 빠지고 기록으로는 남는다",
+          "evidence": "refund.md '다시 확인은 모두 이래야'; Clarifications 2026-12-04 '그보다 늦은 것만 결제사 탓이다'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "정의의 '모두'를 두고 닿지 않은 다시 확인도 따진다고 적으며 기록은 정의를 가리키게 한다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "V5",
+          "category": "규칙 반복(정본 한 곳)",
+          "severity": "MEDIUM",
+          "location": "features/F02-card-refund/spec.md#Clarifications",
+          "summary": "Clarifications 2026-12-04가 '결제사가 응답한다'의 판정 기준을 정본을 가리키지 않고 다시 적어 결과가 정본과 다르다",
+          "scenario": "첫 취소가 결제사에 닿기 전에 끊기면 Clarifications대로는 결제사 탓이라 약속에서 빠지고, refund.md대로는 약속이 남는다",
+          "evidence": "spec.md Clarifications 2026-12-04 두 답; refund.md 식별; CLAUDE.md '정본은 한 곳에 두고 나머지는 그곳을 가리킨다'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "결정 요지만 남기고 판정 기준은 domain/refund.md 식별 '결제사가 응답한다'를 가리키게 한다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "findings": [
+        {
+          "id": "W1",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "'결제사가 보낸 때부터 60초'의 기준 시각 주체가 서버와 결제사 둘로 읽힌다",
+          "scenario": "구현자마다 60초를 서버가 보낸 때와 결제사가 받은 때로 다르게 재 같은 기록에서 판정이 갈린다",
+          "evidence": "refund.md 식별 '결제사가 보낸 때부터 60초 안에'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "'서버가 보낸 때부터 60초 안에 결제사가 … 내보낸다'로 주어를 하나로 쓴다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "W2",
+          "category": "약속 조건이 서버 선택에 달림",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "다른 결제의 요청 때문에 생긴 요청 과다 거절이 일시 오류인지 정해지지 않았다",
+          "scenario": "구매자 300명이 1분 안에 각자 다른 주문을 취소해 결제사가 상점 단위 한도로 일부를 거절하면, 각 환불에게는 자기 결제의 첫 요청이라 서버 탓인지 결제사 탓인지 갈린다",
+          "evidence": "refund.md 식별 '같은 환불이든 같은 결제의 다른 환불이든, 서버가 보낸 요청이 겹치거나 너무 많아서 생긴 답은 일시 오류가 아니다'",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-SCN-016",
+            "F02-SCN-022",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "사용자 결정: 어느 결제의 요청 때문이든 요청 과다 거절은 서버 쪽 사정으로 일시 오류가 아니다(동시성 권고 채택, 명료성의 '같은 결제로 좁힘' 권고는 채택하지 않음)",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "W3",
+          "category": "약속 조건이 서버 선택에 달림",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "일시 오류에 넣은 '알 수 없는 답'을 누구 기준으로 모르는지 정하지 않아 서버가 분류하지 않은 인증 실패 같은 답으로 약속에서 빠질 수 있다",
+          "scenario": "시크릿 키 설정 실수로 결제사가 모든 취소에 문서에 적힌 인증 실패를 돌려주면 서버 분류에 없어 알 수 없는 답이 되어 1시간 약속에서 빠진다",
+          "evidence": "refund.md 식별 '알 수 없는 답이 여기에 든다'",
+          "same_kind": [
+            "spec.md Clarifications 2026-12-04 알 수 없는 답"
+          ],
+          "recommendation_kind": "add",
+          "recommendation": "'결제사 문서에 없는 답'으로 적고, 인증 실패·잘못된 요청을 서버 쪽 사정의 예로 든다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "W4",
+          "category": "용어 불일치",
+          "severity": "LOW",
+          "location": "features/F02-card-refund/scenarios.md#F02-SCN-018",
+          "summary": "정의어 '결제사가 응답한다'와 일반 뜻 '응답하지 않는'이 섞인다",
+          "scenario": "SCN-018 테스트 작성자가 무응답만 만들지 일시 오류도 만들지 갈린다",
+          "evidence": "scenarios.md F02-SCN-018 '결제사가 취소와 다시 확인에 응답하지 않는 동안'",
+          "same_kind": [
+            "interview.md 9행(입력 기록이라 두었다)"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "'결제사가 취소와 다시 확인에 답을 주지 않거나 일시 오류만 주는 동안'으로 쓴다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "findings": [
+        {
+          "id": "X1",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "일시 오류를 답의 모양(문서에 없는 답)으로 넣는 줄과 원인(서버 쪽 사정)으로 빼는 줄이 같은 답에 겹칠 때 어느 쪽이 이기는지 없다",
+          "scenario": "서버 설정 실수로 취소 요청 주소가 틀려 결제사가 문서에 없는 404를 돌려주면 모양으로는 일시 오류, 원인으로는 서버 쪽 사정이라 1시간 약속 판정이 갈린다. 취소 API 문서에 없는 429도 같다",
+          "evidence": "refund.md 식별 '결제사 문서에 없는 답이 여기에 든다'와 '서버 쪽 사정으로 생긴 답은 일시 오류가 아니다'",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-022",
+            "F02-SCN-033",
+            "spec.md Clarifications 2026-12-04"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "사용자 결정: 원인을 따지지 않고 결제사 문서가 그 답에 적은 뜻으로 가르고, 문서에 없는 답은 HTTP 상태 코드가 5xx일 때만 일시 오류로 본다. 문서에 없는 답을 모두 결제사 쪽 사정으로 보던 앞 결정은 서버 실수를 결제사에 떠넘길 수 있어 바꿨다(도메인 권고의 '문서 뜻으로 가름'을 채택하되 문서에 없는 답 처리는 HTTP 코드로 정함, 동시성의 '원인 우선' 권고는 원인을 답만으로 가를 수 없어 채택하지 않음)",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "X2",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "판단할 수 없음 목록의 '알 수 없는 답'과 일시 오류의 '결제사 문서에 없는 답'이 같은 답을 다른 이름으로 부른다",
+          "scenario": "구현자마다 '알 수 없는 답'을 자기 분류표에 없는 답으로, '문서에 없는 답'을 결제사 문서 기준으로 읽어 판정이 갈린다",
+          "evidence": "refund.md 식별 판단할 수 없음 '알 수 없는 답'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "판단할 수 없음 목록도 '결제사 문서에 없는 답'으로 맞춘다",
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "X3",
+          "category": "측정 기준 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "1시간 끝 가까이 보낸 요청의 60초 응답 기한이 1시간을 넘는 구간의 결과가 정해지지 않았다",
+          "scenario": "10:00에 열린 환불의 취소를 10:59:50에 보내고 결제사가 11:00:40에 성립시키면 전제는 참인데 완료가 1시간을 넘는다",
+          "evidence": "refund.md 식별 '1시간 안에 서버가 … 보낸 요청마다, 서버가 보낸 때부터 60초 안에'; F02-SC-005",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-022",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "요청 범위와 응답 기한을 맞추거나 약속을 1시간+60초로 쓴다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "rejected",
+            "reason": "전제는 결제사가 60초 안에 답한다는 조건일 뿐 약속 기한을 늘리지 않는다. 전제가 참이고 완료가 1시간을 넘으면 서버가 늦게 보낸 탓으로 약속을 어긴 것이며, 지금 문장으로 그렇게 읽힌다. 사용자에게 이 판단을 알렸고 이견이 없었다"
+          }
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "findings": [
+        {
+          "id": "Z1",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "처리 중·요청 과다 답을 문서 뜻 규칙의 예로만 적어, 요청 과다 거절이 문서에 없는 5xx로 오면 정의와 결정 기록의 판정이 갈린다",
+          "scenario": "결제사가 취소를 문서에 없는 503 '요청이 너무 많다'로 거절하면 정의로는 문서에 없는 5xx라 일시 오류, Clarifications로는 요청 과다라 일시 오류가 아니다",
+          "evidence": "refund.md 식별 '문서에 없는 답은 HTTP 상태 코드가 5xx일 때만 일시 오류다'와 '예: … 요청이 너무 많다는 거절'; spec.md Clarifications '어느 결제의 요청 때문이든 서버 쪽 사정'",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-022",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "사용자 결정: 결제사 문서가 처리 중·요청 과다라고 적은 답과 HTTP 429만 요청 과다로 보고 일시 오류에서 먼저 뺀다. 문서에 없는 5xx는 문구와 상관없이 일시 오류다(동시성 권고 채택, 문구로 알아보는 길은 판정 기준이 없어 채택하지 않음)",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "concurrency",
+              "severity": "MEDIUM"
+            },
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z2",
+          "category": "용어 불일치",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "결제사 답의 '일시적인 거절'과 '일시 오류'가 같은 개념인지 정해지지 않았다",
+          "scenario": "결제사가 점검 중이라며 4xx로 답하면 다시 보낼 수 있음의 일시적인 거절로도, 문서에 없는 4xx라 일시 오류가 아닌 답으로도 읽힌다",
+          "evidence": "refund.md 식별 결제사 답 '일시적으로 거절된 경우', 판단할 수 없음 '일시적인 거절'; 일시 오류 정의",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "일시 오류 판정 순서가 결제사 답의 일시적인 거절에도 같다고 적는다",
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "clarity",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z3",
+          "category": "식별 정의 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "결제사 문서가 일시적인 오류라고만 적고 어느 쪽 사정인지 밝히지 않은 답이 일시 오류인지 정해지지 않았다",
+          "scenario": "결제사가 '일시적인 오류가 발생했습니다. 잠시 후 다시 시도해주세요'로만 적힌 500을 1시간 동안 주면 약속에 남는지 빠지는지 갈린다",
+          "evidence": "refund.md 식별 '결제사 문서가 그 답에 적은 뜻으로 가르고'와 '요청 쪽 문제라고 적은 답은 일시 오류가 아니다'",
+          "same_kind": [
+            "F02-SC-005",
+            "F02-SC-006",
+            "F02-FR-008의 1시간",
+            "F02-SCN-016",
+            "F02-SCN-022",
+            "F02-SCN-033"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "문서가 어느 쪽 사정인지 적지 않은 답은 문서에 없는 답과 같이 HTTP 5xx일 때만 일시 오류로 본다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        },
+        {
+          "id": "Z4",
+          "category": "규칙 반복(정본 한 곳)",
+          "severity": "MEDIUM",
+          "location": "features/F02-card-refund/spec.md#Clarifications",
+          "summary": "Clarifications 2026-12-04가 판정 기준을 정본을 가리키지 않고 다시 적어, 정본을 고친 뒤 요청 과다 줄의 결과가 갈라졌다",
+          "scenario": "결제사가 문서에 없는 503 요청 과다를 주면 정본과 Clarifications의 판정이 다르다",
+          "evidence": "spec.md Clarifications 2026-12-04 판정 기준 줄과 요청 과다 줄; CLAUDE.md '정본은 한 곳에 두고 나머지는 그곳을 가리킨다'",
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "Clarifications 줄은 결정 요지만 남기고 판정 기준은 domain/refund.md 식별 '결제사가 응답한다'를 가리킨다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "rules",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "findings": [
+        {
+          "id": "A1",
+          "category": "되돌릴 수 없는 전이의 진입 조건 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "인증 실패처럼 서버가 요청을 고치면 받아들여질 수 있는 거절을 확실한 거절로 읽을 수 있어, 같은 기록에서 F02-SC-006 판정과 되돌릴 수 없는 MANUAL_REVIEW 진입이 구현마다 갈린다",
+          "scenario": "시크릿 키가 10분간 틀려 받아들이지 않음 환불 200건의 취소가 모두 인증 실패를 받으면, 확실한 거절로 읽은 서버는 200건을 1시간 안에 MANUAL_REVIEW로 보내 약속을 지킨 것으로 판정되고 키를 고친 뒤에도 운영자가 손으로 돌려줘야 한다. 판단할 수 없음으로 읽은 서버는 키를 고친 뒤 자동 완료되지만 1시간을 넘기면 약속 위반이다",
+          "evidence": "refund.md 식별 '확실한 거절: 다시 보내도 이 환불의 취소가 받아들여질 수 없다'; 전이 확실한 거절→MANUAL_REVIEW; spec.md F02-SC-006 '그 취소를 확실히 거절하지 않으면'",
+          "same_kind": [
+            "F02-SCN-022",
+            "F02-FR-008의 1시간"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "사용자 결정: 확실한 거절을 결제나 그 취소 내역 때문에 어떤 요청으로도 받아들여질 수 없는 답으로 좁히고, 인증 실패·잘못된 요청처럼 서버가 요청을 고치면 받아들여질 수 있는 거절은 판단할 수 없음으로 둔다",
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "findings": [
+        {
+          "id": "B1",
+          "category": "되돌릴 수 없는 전이의 진입 조건 불명확",
+          "severity": "MEDIUM",
+          "location": "domain/refund.md#식별",
+          "summary": "확실한 거절에 '결제나 그 취소 내역 때문에'라는 원인 조건을 붙여, 결제 탓인지 알 수 없고 서버가 고칠 수도 없는 영구 거절이 판단할 수 없음으로 밀려나 1시간 약속을 지킬 길이 없고 MANUAL_REVIEW 진입 시점이 1시간과 15일로 갈린다",
+          "scenario": "받아들이지 않음 결제 시도의 환불 취소에 결제사가 400 REFUND_REJECTED('환불이 거절됐습니다. 결제사에 문의 부탁드립니다')를 주면, 판단할 수 없음으로 읽은 서버는 15일 동안 다시 확인·다시 보내기를 되풀이해 F02-SC-006을 어기고, 넓게 읽은 서버는 1시간 안에 MANUAL_REVIEW로 보낸다",
+          "evidence": "refund.md 식별 확실한 거절 '결제나 그 취소 내역 때문에 어떤 요청으로도'; 판단할 수 없음 '그 밖의 모든 답'; 토스페이먼츠 오류 코드 목록의 400 REFUND_REJECTED(메인이 확인)",
+          "same_kind": [
+            "F02-SC-006",
+            "F02-SCN-022",
+            "F02-FR-008의 1시간"
+          ],
+          "recommendation_kind": "weaken",
+          "recommendation": "원인 조건을 빼고 '서버가 요청을 고쳐도 이 환불의 취소가 받아들여질 수 없다'로 쓰고 결제사에 문의하라는 환불 거절을 예로 든다. 서버가 요청을 고치면 받아들여질 수 있는 거절을 판단할 수 없음으로 둔 사용자 결정을 그대로 옮긴 것이다",
+          "origin": "changed",
+          "reported_by": [
+            {
+              "inspector": "domain",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed"
+          }
+        }
+      ]
     }
   ],
   "resolved": [
-    "N9",
-    "N10",
-    "N11"
-  ]
+    "B1"
+  ],
+  "closed_at": "2026-12-04T16:48:43.408646+09:00",
+  "fingerprint": {
+    "spec.md": "47af839297f0",
+    "scenarios.md": "88bacd2368b1",
+    "/glossary.md": "e43231bae34b",
+    "/domain/README.md": "5c98a7767b39",
+    "/domain/cart.md": "5651c3e8f4cd",
+    "/domain/member.md": "6a6aa1397d5f",
+    "/domain/order.md": "d970b3d09a83",
+    "/domain/payment.md": "b120a553b02e",
+    "/domain/product.md": "abb4f510b64a",
+    "/domain/refund.md": "a7d4064ba0e4",
+    "/domain/stock.md": "d781c7a257f7"
+  }
 }
