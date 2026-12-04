@@ -65,7 +65,7 @@ flowchart TD
 | 2. 기능 나누기 | PRD 항목을 기능에 대응시키고 기능 사이의 경계를 정한다 | `features/index.md` | `/spec-harness:feature` |
 | 3. 기능 spec 확정 | 요구·시나리오·계약을 쓰고 검사한다 | `features/F01-<slug>/`, `domain/`, `glossary.md`, `api/openapi.yaml`, `adr/` | `/spec-harness:feature` |
 | 4. 동결 | 확정한 기능 spec에 태그를 붙인다 | 태그 `F01-v1`, `CHANGELOG.md` | `/spec-harness:feature` |
-| 5. 변경 | 요구·계약·불변 시나리오가 바뀌면 major(`F01-v2`), 그 밖은 minor(`F01-v1.1`)로 올린다 | 새 태그 | `/spec-harness:feature` |
+| 5. 변경 | 요구·계약·불변 시나리오가 바뀌면 major(`F01-v2`), 그 밖은 minor(`F01-v1.1`)로 올린다. 의존 기능이나 용어집·`domain/`·openapi가 바뀌면 다시 맞춰 보고, 고칠 문장이 없으면 의존 줄만 고쳐 minor로 올린다 | 새 태그 | `/spec-harness:feature` |
 
 단계마다 사람이 개입하는 지점은 `/spec-harness:guide`로 볼 수 있다.
 
@@ -79,7 +79,7 @@ Claude Code 플러그인은 `.claude/settings.json`에 등록돼 있다. 설치�
 | --- | --- | --- | --- |
 | `pm-execution` | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | `/pm-execution:create-prd`, `/pm-execution:strategy-red-team`, `/pm-execution:pre-mortem` | PRD 작성과 점검 |
 | `humanize-korean` | [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) | `/humanize-korean:humanize-korean` | PRD처럼 사람이 읽는 긴 문서 다듬기 |
-| `spec-harness` | [KimYeonWook511/spec-harness-plugin](https://github.com/KimYeonWook511/spec-harness-plugin) | `/spec-harness:feature`, `/spec-harness:guide` | 기능 spec 작성·검사·동결 |
+| `spec-harness` | [KimYeonWook511/spec-harness-plugin](https://github.com/KimYeonWook511/spec-harness-plugin) | `/spec-harness:feature`, `/spec-harness:guide`, `/spec-harness:update` | 기능 spec 작성·검사·동결, 플러그인을 업데이트한 뒤 저장소 맞추기 |
 
 ---
 
