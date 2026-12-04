@@ -1,215 +1,437 @@
 {
-  "generated_at": "2026-12-04T03:59:10.339868+09:00",
+  "generated_at": "2026-12-05T00:14:07+09:00",
+  "version": "F07-v5.1",
+  "scope": "spec-harness 10.1.0 업데이트: scenarios.md 머리말의 불변/유동 기준",
   "inspectors": [
-    "traceability"
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
   ],
-  "findings": [],
+  "round": 1,
+  "findings": [
+    {
+      "id": "CL1",
+      "category": "용어 겹침",
+      "severity": "MEDIUM",
+      "location": "features/F07-order-creation/spec.md#F07-FR-011, features/F07-order-creation/scenarios.md#F07-SCN-021",
+      "summary": "10분 안 취소 보장의 예외 '처리에 오류나 중단이 없으면'의 중단이 결제 시도 상태 중단(EXPIRED)과 같은 말이라 두 해석이 가능하다",
+      "scenario": "새 결제 시작을 여러 번 보내 앞 시도가 중단 상태가 된 주문이 만료됐을 때, 한쪽은 10분 보장을 적용하고 다른 쪽은 중단 상태 시도가 있으니 보장 밖으로 둔다",
+      "evidence": "F07-FR-011, F07-SCN-021 '처리에 오류나 중단이 없으면'; glossary.md '중단 EXPIRED'",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "예외를 '처리 작업의 오류나 멈춤'처럼 결제 시도 상태 중단과 겹치지 않는 말로 적거나 오류만 적는다",
+      "external": null,
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "disposition": {
+        "kind": "deferred"
+      },
+      "disposition_note": "업데이트 범위 밖이라 미룬다(사용자 결정: 이번 작업은 플러그인 10.1.0에 맞추는 것만 한다)"
+    },
+    {
+      "id": "CL2",
+      "category": "범위 문구 겹침",
+      "severity": "LOW",
+      "location": "features/F07-order-creation/spec.md#범위, features/F07-order-creation/spec.md#F07-FR-008",
+      "summary": "제외 범위의 '회원이 주문할 수 있는 수량의 제한'이 F07-FR-008의 상품당 수량 1~99와 같은 말로 읽힌다",
+      "scenario": "서버가 수량 제한은 범위 밖이라고 읽고 1~99 검증을 생략하면 수량 100짜리 주문이 만들어진다",
+      "evidence": "범위 제외 '회원이 주문할 수 있는 수량의 제한'; F07-FR-008; F07-SCN-019",
+      "same_kind": [],
+      "recommendation_kind": "weaken",
+      "recommendation": "제외 문장을 회원의 누적·기간별 주문 수량 제한처럼 좁힌다",
+      "external": null,
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "LOW"
+        }
+      ],
+      "disposition": {
+        "kind": "deferred"
+      },
+      "disposition_note": "업데이트 범위 밖이라 미룬다(사용자 결정: 이번 작업은 플러그인 10.1.0에 맞추는 것만 한다)"
+    }
+  ],
   "not_applicable": {
     "traceability": [
-      "glossary의 장바구니 거부 두 줄 변경은 F07 spec·scenarios가 쓰지 않는 이름이라 영향이 없다",
-      "F07이 쓰는 ORDER_*·PAYMENT_RESULT_PENDING 거부 이름은 glossary에 그대로 있다",
-      "F04-v3에서 v4로 바뀐 것은 의존 표기와 태그뿐이라 F07-FR-003·004가 기대는 상품·판매 상태·재고·품절 의미는 같다",
-      "F07-FR-001~019와 F07-SC-001~011 모두 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
-      "보이지 않는 상품의 재고 확인 방법은 구현 저장소 몫"
+      "FR-001~019, SC-001~011 모두 시나리오가 있고 51개 시나리오 모두 요구에 걸린다",
+      "SCN-035는 결번이라 추적성 발견이 아니다",
+      "이번 변경(안내문)은 대응에 닿지 않는다",
+      "step·AC는 범위 밖"
+    ],
+    "domain": [
+      "주문 상태 전이가 닫혀 있고 되돌릴 수 없는 전이에 진입 조건이 있다",
+      "유동 시나리오가 없고 불변 51개 모두 새 기준으로도 불변이다",
+      "이번 변경(안내문)은 엔티티와 전이를 바꾸지 않는다"
+    ],
+    "concurrency": [
+      "같은 주문 멱등 키·동시 주문·만료·포기·승인 요청의 겹침 결과가 모두 정해져 있다",
+      "외부 호출은 F01 몫이다",
+      "이번 변경(안내문)은 경합 규칙에 닿지 않는다"
+    ],
+    "access": [
+      "주문 생성·조회·포기는 로그인한 회원만, 로그인 안 하면 UNAUTHORIZED(F07-FR-015)",
+      "남의 주문 멱등 키·주문 번호로는 정보를 얻지 못한다(F07-SCN-031, F07-SCN-047)",
+      "주문 만료는 서버 내부 전이라 바깥 경로가 없다",
+      "이번 변경(안내문)은 접근 제어를 바꾸지 않는다"
+    ],
+    "rules": [
+      "플랫폼 내부 표현과 로그·DB뿐인 관찰 지점이 없다",
+      "주문 멱등 키·주문 경로는 요청에 싣는 값의 규칙이다",
+      "안내문 문장과 머리말 동결 태그는 사용자 결정이다"
+    ],
+    "clarity": [
+      "남은 마커·측정 기준·용어 문제 없음",
+      "이번 변경(안내문)은 두 해석이 갈리지 않는다"
     ]
   },
-  "coverage": [],
-  "round": 1,
-  "closed_at": "2026-12-04T03:59:10.401931+09:00",
+  "coverage": [
+    {
+      "key": "F07-FR-001",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-049",
+        "F07-SCN-050",
+        "F07-SCN-052"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-002",
+      "scenarios": [
+        "F07-SCN-002",
+        "F07-SCN-003"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-003",
+      "scenarios": [
+        "F07-SCN-004",
+        "F07-SCN-005",
+        "F07-SCN-006",
+        "F07-SCN-036"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-004",
+      "scenarios": [
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-009"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-005",
+      "scenarios": [
+        "F07-SCN-010",
+        "F07-SCN-011",
+        "F07-SCN-012"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-006",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-003",
+        "F07-SCN-013"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-007",
+      "scenarios": [
+        "F07-SCN-014",
+        "F07-SCN-015",
+        "F07-SCN-016",
+        "F07-SCN-017",
+        "F07-SCN-018",
+        "F07-SCN-031",
+        "F07-SCN-032",
+        "F07-SCN-034"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-008",
+      "scenarios": [
+        "F07-SCN-019"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-009",
+      "scenarios": [
+        "F07-SCN-005",
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-010",
+        "F07-SCN-017",
+        "F07-SCN-019",
+        "F07-SCN-028",
+        "F07-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-010",
+      "scenarios": [
+        "F07-SCN-020"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-011",
+      "scenarios": [
+        "F07-SCN-021",
+        "F07-SCN-023",
+        "F07-SCN-024",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-012",
+      "scenarios": [
+        "F07-SCN-022",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027",
+        "F07-SCN-036",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-013",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-037",
+        "F07-SCN-048"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-014",
+      "scenarios": [
+        "F07-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-015",
+      "scenarios": [
+        "F07-SCN-030",
+        "F07-SCN-031",
+        "F07-SCN-047"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-016",
+      "scenarios": [
+        "F07-SCN-038"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-017",
+      "scenarios": [
+        "F07-SCN-033",
+        "F07-SCN-039",
+        "F07-SCN-044"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-018",
+      "scenarios": [
+        "F07-SCN-040",
+        "F07-SCN-041",
+        "F07-SCN-042",
+        "F07-SCN-043",
+        "F07-SCN-045",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-019",
+      "scenarios": [
+        "F07-SCN-049",
+        "F07-SCN-050",
+        "F07-SCN-051"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-001",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-002",
+        "F07-SCN-004"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-002",
+      "scenarios": [
+        "F07-SCN-006"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-003",
+      "scenarios": [
+        "F07-SCN-005",
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-010"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-004",
+      "scenarios": [
+        "F07-SCN-014",
+        "F07-SCN-016",
+        "F07-SCN-032"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-005",
+      "scenarios": [
+        "F07-SCN-020",
+        "F07-SCN-021",
+        "F07-SCN-022",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-006",
+      "scenarios": [
+        "F07-SCN-023",
+        "F07-SCN-024",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-007",
+      "scenarios": [
+        "F07-SCN-030",
+        "F07-SCN-031",
+        "F07-SCN-047"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-008",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-033",
+        "F07-SCN-037"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-009",
+      "scenarios": [
+        "F07-SCN-040",
+        "F07-SCN-041",
+        "F07-SCN-045"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-010",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-043",
+        "F07-SCN-044",
+        "F07-SCN-045"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-SC-011",
+      "scenarios": [
+        "F07-SCN-049",
+        "F07-SCN-050",
+        "F07-SCN-051"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "previous_rounds": [],
+  "previous_version_result": "git show F07-v5:features/F07-order-creation/review-1.json",
+  "polish": {
+    "by": "doc-polisher",
+    "target": "scenarios.md 3~6행",
+    "result": "건너뜀: F01-v3.1 검사에서 같은 템플릿 문장을 다듬기에 넘겨 고칠 문장이 없었고 그대로 두기로 했다"
+  },
+  "closed_at": "2026-12-05T00:14:11.463931+09:00",
   "fingerprint": {
-    "spec.md": "6704861edd2c",
-    "scenarios.md": "5e9a07ae18e6",
-    "/glossary.md": "eb688a98443e",
+    "spec.md": "398af24d638f",
+    "scenarios.md": "b64b763305c1",
+    "/glossary.md": "76a3b3ce3b7d",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/refund.md": "a7d4064ba0e4",
     "/domain/stock.md": "d781c7a257f7"
-  },
-  "edited_after_review": null,
-  "previous_rounds": [
-    {
-      "round": 1,
-      "findings": [
-        {
-          "id": "C1",
-          "category": "없어진 동작 잔존",
-          "severity": "CRITICAL",
-          "location": "domain/order.md#식별, scenarios.md#F07-SCN-051",
-          "summary": "새 Clarification이 결제 화면에서 결제할 수 없게 된 주문을 다시 주문할 때의 주문 경로를 domain/order.md·F07-SCN-051과 반대로 적었다",
-          "scenario": "결제 화면에서 결제할 수 없게 된 장바구니 주문을 다시 주문할 때 Clarification과 SCN-051이 다른 주문 경로를 요구한다",
-          "evidence": "spec.md 106행, domain/order.md 23행, SCN-051",
-          "same_kind": [
-            "contract 58행"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "동작을 지우거나 Clarification을 고친다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "CRITICAL",
-              "inspector_id": "R1"
-            },
-            {
-              "inspector": "domain",
-              "severity": "HIGH",
-              "inspector_id": "D1"
-            },
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "H1",
-          "category": "요구 문장 미확인",
-          "severity": "HIGH",
-          "location": "spec.md#F07-FR-003",
-          "summary": "F07-FR-003의 '재고가 줄거나 돌아와도 판매 상태는 바뀌지 않는다'를 확인하는 시나리오가 없다",
-          "scenario": "재고 0에 품절 상태로 바꾸는 구현이 잡히지 않는다",
-          "evidence": "FR-003, SCN-006·036",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "SCN-036에 판매 상태 확인을 더하거나 문장을 F04로 넘긴다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "HIGH",
-              "inspector_id": "T1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M1",
-          "category": "용어 불일치",
-          "severity": "MEDIUM",
-          "location": "glossary.md 146·171, spec.md F07-FR-004",
-          "summary": "거부 이름 정리가 덜 됐다: F06과의 연결, 두 재고 거부의 경계, SCN-045의 줄임말, F01과 부딪히는 쓰지 않는 말, 넓은 정의",
-          "scenario": "담기와 주문에서 다른 사유로 읽혀 웹 안내가 갈린다",
-          "evidence": "glossary 146·171, domain/product.md",
-          "same_kind": [
-            "살 수 있는지의 넓은 뜻"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "F06 이름에 맞추거나 양방향 연결",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C1"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C2"
-            },
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R2"
-            },
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D2"
-            },
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R3"
-            },
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D3"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "findings": [
-        {
-          "id": "M1",
-          "category": "규칙 분산·범위 흐림",
-          "severity": "MEDIUM",
-          "location": "spec.md#F07-FR-019, Clarifications, domain/order.md 주문 경로",
-          "summary": "주문 경로 규칙이 FR-019·Clarification·domain/order.md 세 곳에 나뉘고 '다시 주문하려고 연 주문서'의 범위(결제 결과 화면, 새로 하기)가 흐리다",
-          "scenario": "FR-019만 읽은 웹이 DIRECT를 싣거나, 새로 하기에서 앞 주문의 CART를 따를지 갈린다",
-          "evidence": "FR-019, Clarification, order.md 23행, SCN-051",
-          "same_kind": [
-            "SCN-049·050·051"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "order.md 한 곳에 모으고 범위를 결제 화면의 다시 주문으로 좁힌다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "CL1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "L1",
-          "category": "식별 범위 문구",
-          "severity": "LOW",
-          "location": "glossary.md 진행 중인 주문이 있다는 거부",
-          "summary": "진행 중인 주문이 있다는 거부의 glossary 정의에 '이 회원의'가 빠졌다",
-          "scenario": "다른 회원 주문에 묶인 키를 기준으로 비교하는 구현",
-          "evidence": "glossary, order.md 3행·18행",
-          "same_kind": [],
-          "recommendation_kind": "weaken",
-          "recommendation": "'이 회원의 어느 주문에도 묶이지 않은'으로 고친다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "LOW",
-              "inspector_id": "D1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "findings": []
-    },
-    {
-      "round": 1,
-      "findings": []
-    }
-  ],
-  "resolved": []
+  }
 }

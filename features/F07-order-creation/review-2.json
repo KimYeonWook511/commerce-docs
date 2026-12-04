@@ -1,289 +1,329 @@
 {
-  "generated_at": "2026-12-04T04:01:17.249971+09:00",
+  "generated_at": "2026-12-05T00:20:11+09:00",
+  "version": "F07-v5.1",
+  "scope": "spec-harness 10.1.0 업데이트: scenarios.md 머리말의 불변/유동 기준",
   "inspectors": [
-    "traceability"
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
   ],
-  "findings": [],
+  "round": 1,
+  "findings": [
+    {
+      "id": "C1",
+      "category": "웹이 할 일 누락",
+      "severity": "MEDIUM",
+      "location": "features/F07-order-creation/contract.md#요청 규칙 (결제로 이어 가기, 결제할 수 없는 주문)",
+      "summary": "주문서 화면에서 주문 생성 응답이 CANCELED이거나 만료된 INIT이거나 결제 시작이 ORDER_NOT_PAYABLE을 받을 때 웹이 할 일이 정해지지 않았다",
+      "scenario": "구매자가 응답을 못 받은 채 만료 시점이 지난 뒤 같은 주문서 화면에서 다시 누르면 주문 생성이 CANCELED나 만료된 INIT을 돌려준다. 웹마다 결제 시작을 보내 멈추거나, 새 주문 멱등 키로 다시 주문하거나, 이미 결제된 주문처럼 보여 동작이 갈린다",
+      "evidence": "contract.md '결제로 이어 가기'는 INIT·PAID만 다룬다. '결제할 수 없는 주문' 행은 결제 화면·결제 결과 화면으로 한정돼 있다. F07-SCN-034가 결과만 확인한다",
+      "same_kind": [
+        "주문서 화면에서 결제 시작이 ORDER_NOT_PAYABLE을 받을 때"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "결제로 이어 가기를 INIT(만료 전)·INIT(만료 뒤)·PAID·CANCELED로 나누고 결제할 수 없는 주문이라는 응답을 받은 화면이 어디든 웹이 할 일을 하나로 적는다",
+      "external": null,
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "clarity",
+          "severity": "MEDIUM"
+        }
+      ],
+      "disposition": {
+        "kind": "deferred"
+      },
+      "disposition_note": "업데이트 범위 밖이라 미룬다(사용자 결정: 이번 작업은 플러그인 10.1.0에 맞추는 것만 한다)"
+    },
+    {
+      "id": "CC1",
+      "category": "반영 지연 누락",
+      "severity": "MEDIUM",
+      "location": "features/F07-order-creation/contract.md#요청 규칙",
+      "summary": "주문 생성·기존 주문 포기의 결과가 진행 중인 주문 조회에 언제 보이는지 반영 지연 규칙에 없다",
+      "scenario": "서버가 진행 중인 주문 조회를 늦게 따라오는 사본에서 읽으면, 탭 A에서 주문을 만든 직후 탭 B가 ORDER_IN_PROGRESS를 받고 조회하지만 없다는 답을 받아 다시 주문하고 또 거부되는 일이 되풀이된다",
+      "evidence": "contract.md 요청 규칙 '반영 지연' 행은 재고만 적는다. SCN-033·SCN-038·SCN-040은 곧바로 보이기를 요구한다",
+      "same_kind": [
+        "확인 중이던 결제가 실패로 확정된 뒤 조회에서 결제 번호가 사라지는 때(SCN-044)"
+      ],
+      "recommendation_kind": "add",
+      "recommendation": "반영 지연에 '주문 생성·기존 주문 포기의 결과와 결제 시도 확정은 그 뒤의 진행 중인 주문 조회와 주문 생성 판정에 곧바로 보인다'를 더한다",
+      "external": null,
+      "origin": "unchanged",
+      "carried_disposition": null,
+      "reported_by": [
+        {
+          "inspector": "concurrency",
+          "severity": "MEDIUM"
+        }
+      ],
+      "disposition": {
+        "kind": "deferred"
+      },
+      "disposition_note": "업데이트 범위 밖이라 미룬다(사용자 결정: 이번 작업은 플러그인 10.1.0에 맞추는 것만 한다)"
+    }
+  ],
   "not_applicable": {
     "traceability": [
-      "F04-v3에서 v4로 바뀐 것은 의존 표기와 태그뿐이라 F07 계약이 가리키는 판매 상태·삭제 규칙은 그대로다",
-      "F07 계약은 바뀐 장바구니 거부 이름을 쓰지 않고, ORDER_PRODUCT_NOT_ORDERABLE·ORDER_OUT_OF_STOCK의 glossary 줄은 계약과 같다",
-      "spec의 거절·상태가 계약에 모두 있고 요구 없는 계약 요소가 없다",
-      "contract.md와 openapi.yaml이 같다",
-      "재고 차감·복구 내부 처리, 주문 만료 처리 주기, 오류 때 화면 세부는 구현 저장소 몫"
+      "spec의 거절·상태가 모두 계약 오류 코드·상태값으로 있다",
+      "요구 없는 계약 요소가 없다. openapi enum의 ORDER_NOT_PAYABLE은 F01 소관이다",
+      "contract.md와 openapi.yaml의 경로·응답 코드·입력 제약·enum이 같다",
+      "완료 기준은 시나리오의 완료 기준 칸으로 확인하며 계약 대조 대상이 아니다"
+    ],
+    "domain": [
+      "INIT·PAID·CANCELED가 domain/order.md·openapi와 같고 값의 뜻이 전이 조건과 맞는다",
+      "되돌릴 수 없는 INIT→CANCELED는 확인 중인 결제 시도가 없을 때만이고 계약 오류가 판정을 전한다"
+    ],
+    "concurrency": [
+      "동시에 두 번 오는 시나리오(SCN-006·016·031·032·037·042·045·046·027)의 결과를 계약과 domain/order.md 판정 순서가 하나로 정한다",
+      "F07 엔드포인트와 주문 만료는 결제사를 부르지 않는다",
+      "같은 주문 멱등 키 요청 사이의 순서 맞추기와 재고 차감·키 묶기를 한 번에 처리하는 방식은 구현 저장소 몫"
+    ],
+    "access": [
+      "세 엔드포인트 모두 로그인한 회원이고 주문 멱등 키·진행 중인 주문은 회원 단위다",
+      "기존 주문 포기는 남의 주문을 상태와 상관없이 ORDER_NOT_FOUND로 받는다"
+    ],
+    "rules": [
+      "계약에 플랫폼 내부가 없다",
+      "웹이 할 일은 모두 서버가 따로 막는다(platform-boundary.md 규칙 2~4)",
+      "scenarios.md 안내문은 플러그인 템플릿과 같다"
+    ],
+    "clarity": [
+      "오류 코드 이름이 contract·openapi·glossary에서 같다",
+      "주문 경로 용어가 spec·contract·domain·glossary·openapi에서 같다",
+      "Spec Review에서 미룬 CL1·CL2는 새 발견으로 올리지 않았다"
     ]
   },
-  "coverage": [],
-  "round": 1,
-  "closed_at": "2026-12-04T04:01:19.783728+09:00",
+  "coverage": [
+    {
+      "key": "F07-FR-001",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-049",
+        "F07-SCN-050",
+        "F07-SCN-051",
+        "F07-SCN-052"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-002",
+      "scenarios": [
+        "F07-SCN-002",
+        "F07-SCN-003"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-003",
+      "scenarios": [
+        "F07-SCN-004",
+        "F07-SCN-005",
+        "F07-SCN-006",
+        "F07-SCN-036"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-004",
+      "scenarios": [
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-009"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-005",
+      "scenarios": [
+        "F07-SCN-010",
+        "F07-SCN-011",
+        "F07-SCN-012"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-006",
+      "scenarios": [
+        "F07-SCN-001",
+        "F07-SCN-003",
+        "F07-SCN-013"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-007",
+      "scenarios": [
+        "F07-SCN-014",
+        "F07-SCN-015",
+        "F07-SCN-016",
+        "F07-SCN-017",
+        "F07-SCN-018",
+        "F07-SCN-031",
+        "F07-SCN-032",
+        "F07-SCN-034"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-008",
+      "scenarios": [
+        "F07-SCN-019"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-009",
+      "scenarios": [
+        "F07-SCN-005",
+        "F07-SCN-007",
+        "F07-SCN-008",
+        "F07-SCN-010",
+        "F07-SCN-017",
+        "F07-SCN-019",
+        "F07-SCN-028",
+        "F07-SCN-030"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-010",
+      "scenarios": [
+        "F07-SCN-020"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-011",
+      "scenarios": [
+        "F07-SCN-021",
+        "F07-SCN-023",
+        "F07-SCN-024",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-012",
+      "scenarios": [
+        "F07-SCN-022",
+        "F07-SCN-025",
+        "F07-SCN-026",
+        "F07-SCN-027",
+        "F07-SCN-036",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-013",
+      "scenarios": [
+        "F07-SCN-028",
+        "F07-SCN-037",
+        "F07-SCN-048"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-014",
+      "scenarios": [
+        "F07-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-015",
+      "scenarios": [
+        "F07-SCN-030",
+        "F07-SCN-031",
+        "F07-SCN-047"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-016",
+      "scenarios": [
+        "F07-SCN-038"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-017",
+      "scenarios": [
+        "F07-SCN-033",
+        "F07-SCN-039",
+        "F07-SCN-044"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-018",
+      "scenarios": [
+        "F07-SCN-040",
+        "F07-SCN-041",
+        "F07-SCN-042",
+        "F07-SCN-043",
+        "F07-SCN-045",
+        "F07-SCN-046"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F07-FR-019",
+      "scenarios": [
+        "F07-SCN-049",
+        "F07-SCN-050",
+        "F07-SCN-051"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "previous_rounds": [],
+  "previous_version_result": "git show F07-v5:features/F07-order-creation/review-2.json",
+  "polish": {
+    "by": "doc-polisher",
+    "target": "scenarios.md 3~6행",
+    "result": "건너뜀: F01-v3.1 검사에서 같은 템플릿 문장을 다듬기에 넘겨 고칠 문장이 없었고 그대로 두기로 했다"
+  },
+  "closed_at": "2026-12-05T00:20:11.741259+09:00",
   "fingerprint": {
-    "spec.md": "6704861edd2c",
-    "scenarios.md": "5e9a07ae18e6",
+    "spec.md": "398af24d638f",
+    "scenarios.md": "b64b763305c1",
     "contract.md": "1d41d9f2fc32",
-    "/glossary.md": "2619d75f02cf",
+    "/glossary.md": "76a3b3ce3b7d",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "088ef877ec64",
+    "/domain/refund.md": "a7d4064ba0e4",
     "/domain/stock.md": "d781c7a257f7",
     "/api/openapi.yaml": "f1409d22aff3"
-  },
-  "edited_after_review": {
-    "files": [
-      "/domain/refund.md",
-      "/glossary.md"
-    ],
-    "reason": "main 반영으로 F02-v3의 결제사 답·취소 멱등 키 줄이 glossary.md와 domain/refund.md에 들어왔다. F07이 쓰는 줄은 그대로다(사용자가 이번 작업은 추천대로 진행하라고 함)",
-    "at": "2026-12-04T04:01:19.783275+09:00"
-  },
-  "previous_rounds": [
-    {
-      "round": 1,
-      "findings": [
-        {
-          "id": "H1",
-          "category": "읽을 길이 없는 값",
-          "severity": "HIGH",
-          "location": "contract.md 요청 규칙, domain/order.md 식별",
-          "summary": "결제할 수 없게 된 주문을 다시 주문할 때 따를 그 주문의 주문 경로를 웹이 어디서 아는지 정해지지 않았다",
-          "scenario": "새로고침 뒤 웹이 경로를 잃어 장바구니 결과가 틀린다",
-          "evidence": "order.md 23행, contract 58행, openapi orderSource",
-          "same_kind": [
-            "결제 결과 화면 새로고침"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "읽을 응답을 정하거나 요구를 약하게 한다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "HIGH",
-              "inspector_id": "T1"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "HIGH",
-              "inspector_id": "C1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M1",
-          "category": "웹이 할 일 누락",
-          "severity": "MEDIUM",
-          "location": "contract.md 요청 규칙",
-          "summary": "주문 생성 응답 PAID, 다시 보낼 때의 주문 멱등 키, ORDER_IN_PROGRESS의 언제, PAYMENT_RESULT_PENDING 뒤 할 일이 계약에 분명하지 않다",
-          "scenario": "웹마다 결제 시작·결과 화면·오류로 갈린다",
-          "evidence": "결제로 이어 가기, 결제할 수 없는 주문",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "INIT·PAID·CANCELED 표",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C2"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C3"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C4"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "LOW",
-              "inspector_id": "C5"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "오류-시나리오 대응 누락",
-          "severity": "MEDIUM",
-          "location": "contract.md ORDER_OUT_OF_STOCK",
-          "summary": "ORDER_OUT_OF_STOCK 행의 관련 시나리오와 SCN-051의 결제 결과 화면이 빠졌다",
-          "scenario": "확인 범위가 좁아진다",
-          "evidence": "contract 41행, SCN-016·018",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "SCN-016·018을 더한다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T2"
-            },
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T3"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M3",
-          "category": "규칙 반복",
-          "severity": "MEDIUM",
-          "location": "glossary.md 170~176행",
-          "summary": "glossary 거부 줄이 domain/order.md 판정 순서를 다시 적고 ORDER_IDEMPOTENCY_KEY_CONFLICT만 이름이 없다",
-          "scenario": "순서표만 바뀌면 glossary가 옛 규칙으로 남는다",
-          "evidence": "CLAUDE.md, glossary 3행, 170·171·173행",
-          "same_kind": [
-            "172·174·175·176행"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "이름과 한 줄 뜻만 두고 domain/order.md를 가리킨다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R1"
-            },
-            {
-              "inspector": "rules",
-              "severity": "LOW",
-              "inspector_id": "R2"
-            },
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "findings": [
-        {
-          "id": "M1",
-          "category": "웹이 할 일 누락",
-          "severity": "MEDIUM",
-          "location": "contract.md PAYMENT_RESULT_PENDING",
-          "summary": "PAYMENT_RESULT_PENDING 뒤 다시 조회해 진행 중인 주문이 없을 때 웹이 할 일이 빠졌다",
-          "scenario": "결제 확정 뒤 order null에 구현이 갈린다",
-          "evidence": "PAYMENT_RESULT_PENDING 행, v2 문구",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "'조회해 보니 없으면 다시 주문할 수 있게 한다'를 되돌린다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "문장 해석 여지",
-          "severity": "MEDIUM",
-          "location": "domain/order.md 주문 경로",
-          "summary": "다시 채운 주문서의 주문 경로·수량 범위가 흐리고 Clarifications가 그 규칙을 다른 조건으로 다시 적는다",
-          "scenario": "포기 후 새로 하기에서 CART·DIRECT가 갈리고 수량을 1로 채운다",
-          "evidence": "order.md 23행, Clarifications",
-          "same_kind": [
-            "처음 열린 때"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "'그 주문서의 주문 경로'로 쓰고 다시 채운 주문서가 앞 주문 경로를 가진다고 한 번 적으며 상품·수량으로 바꾼다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C1"
-            },
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M3",
-          "category": "규칙 반복",
-          "severity": "MEDIUM",
-          "location": "glossary.md 171행",
-          "summary": "glossary 동등 관계 반복, SCN-031의 '키' 줄임, 계약의 겹친 참조 문장",
-          "scenario": "한 줄만 고치면 틀린 '같다'가 남는다",
-          "evidence": "glossary 146·171행",
-          "same_kind": [
-            "146행"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "한 줄에만 둔다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R2"
-            },
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R3"
-            },
-            {
-              "inspector": "rules",
-              "severity": "LOW",
-              "inspector_id": "R4"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "findings": []
-    },
-    {
-      "round": 1,
-      "findings": []
-    }
-  ],
-  "resolved": []
+  }
 }
