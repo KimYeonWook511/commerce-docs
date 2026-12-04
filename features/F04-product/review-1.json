@@ -1,596 +1,259 @@
 {
-  "generated_at": "2026-12-04T03:56:38.347586+09:00",
-  "closed_at": "2026-12-04T03:56:38.403528+09:00",
+  "generated_at": "2026-12-05T00:14:03+09:00",
+  "version": "F04-v4.1",
+  "scope": "spec-harness 10.1.0 업데이트: scenarios.md 머리말의 불변/유동 기준, 의존 줄을 최신 major로",
   "inspectors": [
-    "traceability"
+    "traceability",
+    "domain",
+    "concurrency",
+    "access",
+    "rules",
+    "clarity"
   ],
+  "round": 1,
   "findings": [],
   "not_applicable": {
     "traceability": [
-      "F04가 F03을 가리키는 곳(F04-FR-013의 F03-FR-012, F04-SCN-026, 범위의 '로그인과 운영자인지는 F03이 정한다', 로그인이 필요 없는 요청 F03-FR-016)은 F03-v4에서 그대로다",
-      "F03-v4의 10초 판정 변경은 F04 spec·scenarios에 나오지 않는다. 오차로 운영자 로그인이 끝나 관리자 요청이 로그인 필요 응답을 받아도 F04-SCN-026이 기대하는 결과와 같다",
-      "F04-FR-001~013과 F04-SC-001~005 모두 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
-      "10초 오차의 폭은 구현 저장소 몫"
+      "FR-001~013, SC-001~005 모두 시나리오가 있고 요구에 걸리지 않는 시나리오가 없다",
+      "이번 변경(안내문·의존 줄)은 대응에 닿지 않는다",
+      "step·AC는 범위 밖"
+    ],
+    "domain": [
+      "상품 상태 전이는 닫혀 있고 삭제는 일부러 둔 끝 상태다",
+      "유동 F04-SCN-002는 API 필드를 F04-SCN-001(불변)이 고정해 바뀌어도 구현이 틀려지지 않는다",
+      "불변 중 새 기준으로 유동이어야 할 것은 없다(F04-SCN-012·014는 서버와 웹이 함께 지키는 약속)",
+      "이번 변경은 상태·식별·전이를 바꾸지 않는다"
+    ],
+    "concurrency": [
+      "등록 두 번·수정·삭제 겹침의 결과가 Edge Cases와 F04-SCN-027·028에 정해져 있다(이전 H1 fixed 유지)",
+      "외부 호출이 없다",
+      "이번 변경(안내문·의존 줄)은 상태를 바꾸는 흐름이 아니다"
+    ],
+    "access": [
+      "구매자 상품 조회는 PRD대로 공개이고 숨긴 상품은 없는 번호와 같은 응답을 받는다(F04-FR-005, F04-SCN-011)",
+      "관리자 기능은 F03-FR-012를 따르고 F03-v5에서도 뜻이 같다",
+      "운영자가 아닌 회원은 같은 거절을 받고 상품이 바뀌지 않는다(F04-SCN-026)",
+      "소유자 확인은 해당 없다",
+      "이번 변경(안내문·의존 줄)은 호출 주체·보이는 범위를 바꾸지 않는다"
+    ],
+    "rules": [
+      "플랫폼 내부 표현과 로그·DB뿐인 관찰 지점이 없다",
+      "공통 처리 맡김 줄이 common-handling.md 형식을 지킨다",
+      "안내문을 모든 기능에 두는 것과 머리말 동결 태그는 사용자 결정이다"
+    ],
+    "clarity": [
+      "측정 기준·마커·용어 모두 문제 없다",
+      "이번 변경(안내문·의존 줄)은 해석 갈림을 만들지 않는다",
+      "머리말 동결 태그 표기는 사용자 결정대로 둔다",
+      "계약·step·AC는 범위 밖"
     ]
   },
-  "coverage": [],
+  "coverage": [
+    {
+      "key": "F04-FR-001",
+      "scenarios": [
+        "F04-SCN-001",
+        "F04-SCN-002"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-002",
+      "scenarios": [
+        "F04-SCN-003",
+        "F04-SCN-004",
+        "F04-SCN-005",
+        "F04-SCN-008"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-003",
+      "scenarios": [
+        "F04-SCN-006",
+        "F04-SCN-008",
+        "F04-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-004",
+      "scenarios": [
+        "F04-SCN-007",
+        "F04-SCN-008",
+        "F04-SCN-009",
+        "F04-SCN-029"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-005",
+      "scenarios": [
+        "F04-SCN-010",
+        "F04-SCN-011",
+        "F04-SCN-012"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-006",
+      "scenarios": [
+        "F04-SCN-013",
+        "F04-SCN-014",
+        "F04-SCN-015",
+        "F04-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-007",
+      "scenarios": [
+        "F04-SCN-017"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-008",
+      "scenarios": [
+        "F04-SCN-015",
+        "F04-SCN-018",
+        "F04-SCN-019",
+        "F04-SCN-028"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-009",
+      "scenarios": [
+        "F04-SCN-017",
+        "F04-SCN-019",
+        "F04-SCN-020",
+        "F04-SCN-021",
+        "F04-SCN-022",
+        "F04-SCN-027"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-010",
+      "scenarios": [
+        "F04-SCN-011",
+        "F04-SCN-023",
+        "F04-SCN-027",
+        "F04-SCN-028"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-011",
+      "scenarios": [
+        "F04-SCN-022",
+        "F04-SCN-024",
+        "F04-SCN-025"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-012",
+      "scenarios": [
+        "F04-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-FR-013",
+      "scenarios": [
+        "F04-SCN-026"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-SC-001",
+      "scenarios": [
+        "F04-SCN-001",
+        "F04-SCN-002",
+        "F04-SCN-003",
+        "F04-SCN-006",
+        "F04-SCN-007",
+        "F04-SCN-008"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-SC-002",
+      "scenarios": [
+        "F04-SCN-013",
+        "F04-SCN-014",
+        "F04-SCN-015",
+        "F04-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-SC-003",
+      "scenarios": [
+        "F04-SCN-001",
+        "F04-SCN-011",
+        "F04-SCN-022",
+        "F04-SCN-024"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-SC-004",
+      "scenarios": [
+        "F04-SCN-001",
+        "F04-SCN-011",
+        "F04-SCN-023"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F04-SC-005",
+      "scenarios": [
+        "F04-SCN-017",
+        "F04-SCN-018"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "previous_rounds": [],
+  "previous_version_result": "git show F04-v4:features/F04-product/review-1.json",
+  "polish": {
+    "by": "doc-polisher",
+    "target": "scenarios.md 3~6행",
+    "result": "건너뜀: F01-v3.1 검사에서 같은 템플릿 문장을 다듬기에 넘겨 고칠 문장이 없었고 그대로 두기로 했다"
+  },
+  "closed_at": "2026-12-05T00:14:11.285297+09:00",
   "fingerprint": {
-    "spec.md": "196a9aacfe66",
-    "scenarios.md": "b9feba3dacf5",
-    "/glossary.md": "eb688a98443e",
+    "spec.md": "9a6d4bdec98b",
+    "scenarios.md": "fd0629d70ad8",
+    "/glossary.md": "76a3b3ce3b7d",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "4f013f7cf1a7",
+    "/domain/refund.md": "a7d4064ba0e4",
     "/domain/stock.md": "d781c7a257f7"
-  },
-  "previous_rounds": [
-    {
-      "round": 1,
-      "findings": [
-        {
-          "id": "H1",
-          "category": "멱등성",
-          "severity": "HIGH",
-          "location": "features/F04-product/spec.md#F04-FR-008, #F04-FR-010",
-          "summary": "같은 상품 등록이 두 번 오면 상품이 둘 생기는지, 겹친 삭제의 두 번째 응답이 무엇인지 정해지지 않았다",
-          "scenario": "운영자가 등록을 누르고 응답 전에 끊겨 다시 누르면 같은 상품이 둘 생긴다. spec이 이를 받아들일지 멱등 키를 둘지 정하지 않아 서버와 웹이 다르게 만든다",
-          "recommendation": "등록과 겹친 삭제에 같은 요청이 두 번 올 때의 결과를 적는다",
-          "reported_by": [
-            {
-              "inspector": "concurrency",
-              "severity": "HIGH"
-            }
-          ],
-          "same_kind": [
-            "겹친 삭제 요청의 두 번째 응답"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "H2",
-          "category": "불변식 충돌",
-          "severity": "HIGH",
-          "location": "domain/product.md#불변식, features/F04-product/spec.md#Edge Cases",
-          "summary": "값의 규칙이 늘 지켜진다는 불변식과, 규칙 전에 등록한 상품은 어겨도 된다는 Edge Case가 어긋난다",
-          "scenario": "상한이 없던 서버로 3,000만 원 상품이 이미 있고 구매자에게 보이면 상한을 둔 이유를 넘는 주문이 생기고, 서버 구현자는 기존 데이터를 고칠지 정할 수 없어 멈춘다",
-          "recommendation": "Edge Case 문장을 빼고 규칙이 저장된 모든 상품에 성립하게 한다",
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "HIGH"
-            }
-          ],
-          "same_kind": [
-            "옛 상품의 50자 넘는 이름·https 아닌 주소가 그대로 내려감",
-            "이름이 긴 옛 상품은 판매 상태만 바꾸려 해도 거부됨"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "H3",
-          "category": "기능 간 어긋남",
-          "severity": "HIGH",
-          "location": "features/F04-product/spec.md#F04-FR-009, domain/product.md#상태",
-          "summary": "주문 안의 상품 정보를 F08과 다르게 말한다(이미 만든 주문은 바뀌지 않는다 vs 조회할 때의 이름, 이름만 vs 상품 번호도)",
-          "scenario": "서버가 F04-FR-009만 보고 주문에 상품 이름을 복사해 두면 운영자가 이름을 바꿔도 주문 내역에 옛 이름이 보여 F08-FR-006을 어긴다",
-          "recommendation": "주문에 관한 문장을 domain/order.md와 F08을 가리키는 참조로 좁힌다",
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "HIGH"
-            }
-          ],
-          "same_kind": [
-            "F04-FR-010",
-            "F04-SCN-021",
-            "F04-SCN-023"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M1",
-          "category": "용어 불일치",
-          "severity": "MEDIUM",
-          "location": "glossary.md, domain/product.md#상태, features/F04-product/spec.md, scenarios.md",
-          "summary": "'품절'이 판매 상태 값과 '품절로 보인다' 두 뜻이고, 용어집에 상품 용어가 없으며 '이름'은 회원 이름이고, '판매 상태 바꾸기'와 '수정'이 갈린다",
-          "scenario": "웹이 판매 상태가 품절일 때만 품절로 보이면 재고 0인 판매 중 상품이 품절이 아닌 것처럼 보인다",
-          "recommendation": "용어집에 상품 용어와 판매 상태 코드 식별자를 더하고 상품 이름·회원 이름을 가르며, '판매 상태가 품절'과 '품절로 보인다'를 갈라 쓰고 판매 상태 바꾸기를 수정으로 통일한다",
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            },
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [
-            "SCN-001",
-            "SCN-014",
-            "F04-SC-002",
-            "spec 관련 엔티티의 '판매 상태 바꾸기'"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "대상 불명확",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/spec.md#F04-FR-001, #F04-FR-005, #F04-FR-009",
-          "summary": "값이 없는 설명·대표 사진 주소의 모양과 빈 문자열의 뜻이 정해지지 않았다",
-          "scenario": "사진 없는 상품을 서버는 필드 생략으로, 웹은 null로 기대하면 화면이 깨진다",
-          "recommendation": "선택 값이 없으면 비어 있고 빈 문자열이나 공백뿐인 값은 없는 것과 같다고 domain에 적는다",
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [
-            "FR-011",
-            "SCN-018",
-            "SCN-020"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M3",
-          "category": "측정 기준 없음",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/spec.md#F04-FR-002, #F04-FR-008",
-          "summary": "거부에 실을 내용과 검색어의 글자 수 기준이 정해지지 않았다",
-          "scenario": "이모지가 든 검색어를 서버와 웹이 다르게 센다",
-          "recommendation": "검색어도 domain의 글자 수 기준을 따른다고 적고, 거부에 실을 내용은 계약에서 F03과 같은 방식으로 정한다",
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [
-            "FR-009",
-            "SCN-005",
-            "SCN-019"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M4",
-          "category": "미해소 표시",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/interview.md",
-          "summary": "interview의 남은 미확정이 열린 것처럼 남고 드러난 가정이 spec과 맞지 않는다",
-          "scenario": "나중에 읽는 사람이 이미 정한 것을 다시 묻거나 멈춘다",
-          "recommendation": "해소된 미확정을 해소 위치로 바꾸고 가정을 spec과 맞춘다",
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M5",
-          "category": "위험영역 시나리오 구분",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/scenarios.md#F04-SCN-002, #F04-SCN-014",
-          "summary": "목록 화면의 품절 표시는 유동 시나리오에만 있고, 목록에서 주문·담기를 막는지는 시나리오가 없다",
-          "scenario": "웹이 목록 카드에서 품절 표시를 빼거나 담기를 막지 않아도 불변 시나리오 위반이 아니다",
-          "recommendation": "목록의 품절 표시를 불변 시나리오로 떼고 담기 진입점이 있으면 목록에서도 막는다",
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM"
-            },
-            {
-              "inspector": "traceability",
-              "severity": "LOW"
-            }
-          ],
-          "same_kind": [],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M6",
-          "category": "플랫폼 내부 노출",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/spec.md#Clarifications",
-          "summary": "가격 상한의 근거가 서버의 숫자 범위를 전제하고, 주문 금액에서는 성립하지 않는다",
-          "scenario": "1,000만 원 상품 셋을 99개씩 담으면 주문 금액 29.7억이라 이 근거를 믿은 구현은 넘친다",
-          "recommendation": "근거 구절을 뺀다. 자료형은 구현 저장소가, 주문 금액 상한은 F07이 정한다",
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M7",
-          "category": "시나리오 누락",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/scenarios.md#F04-SCN-006",
-          "summary": "등록 시각이 같은 상품의 순서를 확인하는 시나리오가 없다",
-          "scenario": "같은 시각에 등록한 두 상품의 순서가 서버마다 달라 페이지 경계에서 겹치거나 빠진다. 도메인 검사관은 이 순서를 구현 저장소 몫으로 봤다",
-          "recommendation": "SCN-006에 등록 시각이 같을 때를 더한다",
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM"
-            }
-          ],
-          "same_kind": [],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "L1",
-          "category": "플랫폼 내부 노출",
-          "severity": "LOW",
-          "location": "domain/product.md#상태",
-          "summary": "삭제를 '판매 상태와 따로 기록되고'라는 저장 방식으로 적었다",
-          "scenario": "웹 개발자가 판매 상태에 삭제 값이 올 수 있다고 읽는다",
-          "recommendation": "'삭제는 판매 상태의 값이 아니다'처럼 API에서 보이는 뜻으로 쓴다. '재고 정보가 없는'은 동결된 F07과 같은 말이라 둔다",
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "LOW"
-            }
-          ],
-          "same_kind": [
-            "SCN-013 '재고 정보가 없으면'"
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "findings": [
-        {
-          "id": "L1",
-          "category": "난해한 표현",
-          "severity": "LOW",
-          "location": "spec.md#F04-FR-003, Clarifications, scenarios.md#F04-SCN-006",
-          "summary": "같은 때 등록한 상품의 순서가 '같은 시각이면 나중에 등록한 것'이라는 순환 표현이다",
-          "scenario": "등록 시각이 같은 상품의 순서 기준을 서버마다 달리 읽어 페이지 경계에서 상품이 겹치거나 빠진다",
-          "evidence": "FR-003 '등록한 순서는 상품마다 달라 같은 조건이면 늘 같은 순서로 온다'",
-          "same_kind": [
-            "SCN-006"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "순서 기준을 하나로 풀어 쓰거나, 순서는 정하지 않고 조회마다 같다는 것만 요구한다고 쓴다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "LOW"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "C3"
-        },
-        {
-          "id": "L2",
-          "category": "측정 기준·용어",
-          "severity": "LOW",
-          "location": "domain/product.md#불변식, spec.md#F04-SC-005, scenarios.md#F04-SCN-017, glossary.md",
-          "summary": "가격이 원 단위 정수인지 정해지지 않았고, '대표 사진'이 용어집에 없어 '대표 사진 주소'와 섞여 쓰인다",
-          "scenario": "웹이 가격 1500.5를 보내면 서버마다 받거나 거부한다. '대표 사진을 바꾼다'를 파일 올리기로 읽을 수 있다",
-          "evidence": "domain '가격은 1원 이상 1,000만 원 이하다'. SC-005·SCN-017 '대표 사진'. glossary '대표 사진 주소'",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "가격은 원 단위 정수라고 적고, 바꾸는 대상은 glossary의 '대표 사진 주소'로 쓴다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "LOW"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "C4",
-          "dissent": "domain 검사관은 가격이 정수인지를 계약의 입력 제약 몫으로 봤다"
-        },
-        {
-          "id": "L3",
-          "category": "덧붙임 절",
-          "severity": "LOW",
-          "location": "domain/product.md#불변식",
-          "summary": "'규칙이 생기기 전에 등록한 상품도 같다'는 '모든 상품'에 이미 들어 있고 동결 뒤에는 시점을 알 수 없다",
-          "scenario": "동결 뒤 읽는 사람이 '규칙이 생기기 전'이 언제인지 찾다가 멈추고, 서버 구현자는 데이터 이전 방식 지시로 읽는다",
-          "evidence": "domain 불변식 '모든 상품의 값은 … 맞는다. 규칙이 생기기 전에 등록한 상품도 같다'. CLAUDE.md '지워도 뜻이 통하는 덧붙임 절… 쓰지 않는다'",
-          "same_kind": [],
-          "recommendation_kind": "remove",
-          "recommendation": "둘째 문장을 뺀다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "LOW"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "R2"
-        },
-        {
-          "id": "M1",
-          "category": "충돌하는 표현",
-          "severity": "MEDIUM",
-          "location": "domain/product.md#불변식",
-          "summary": "삭제한 상품의 이름을 누가 읽는지 불변식에 없어 '아무에게도 보이지 않는다'와 부딪힌다",
-          "scenario": "서버 구현자가 불변식을 보고 관리자 상세가 삭제한 상품의 이름을 돌려주게 만들면 SCN-025와 FR-010이 깨진다",
-          "evidence": "불변식 '삭제한 상품도 상품 이름은 읽을 수 있다' vs 상태 표 '아무에게도 보이지 않는다. … 주문 내역 … F08을 따른다'",
-          "same_kind": [],
-          "recommendation_kind": "weaken",
-          "recommendation": "불변식을 '삭제한 상품의 이름은 주문 내역에서만 읽힌다(F08)'로 좁히거나 상태 표가 같은 말이므로 뺀다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "C1",
-          "dissent": "domain·rules 검사관은 상태 표가 F08로 가르므로 잘못 읽을 경우가 없다고 봤다"
-        },
-        {
-          "id": "M2",
-          "category": "대상·측정 기준 없음",
-          "severity": "MEDIUM",
-          "location": "spec.md#F04-FR-003, #F04-FR-004, scenarios.md#F04-SCN-007",
-          "summary": "페이지 번호의 시작과 0·음수·숫자가 아닌 값, 세 가지 밖의 정렬 값의 결과가 정해지지 않았다",
-          "scenario": "웹이 첫 페이지로 0을 보내고 서버는 1부터 센다고 읽어 거부하거나 1로 바꾸는 식으로 서버마다 다르게 만든다",
-          "evidence": "FR-004 '페이지 번호마다 20개씩 … 상품이 없는 페이지를 요청하면 빈 목록'. 1부터 시작한다는 말은 SCN-007 예에만 있다",
-          "same_kind": [
-            "정렬 값이 세 가지 밖일 때(FR-003)",
-            "페이지를 정하지 않았을 때의 기본값(FR-004)"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "페이지 번호는 1부터이고 정하지 않으면 1이라고 적고, 1 미만이거나 세 가지 밖의 정렬 값은 잘못된 요청이라고 적은 뒤 시나리오 하나를 더한다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "C2"
-        },
-        {
-          "id": "M3",
-          "category": "저장 값 미정",
-          "severity": "MEDIUM",
-          "location": "domain/product.md#식별, features/F04-product/scenarios.md#F04-SCN-018",
-          "summary": "상품 이름의 앞뒤 공백을 떼어 저장하고 응답하는지, 길이를 셀 때만 떼는지 정해지지 않았다",
-          "scenario": "운영자가 상품 이름을 '  셔츠  '로 등록한다 → 서버 A는 다듬어 '셔츠'로 저장하고, 서버 B는 넣은 그대로 저장한다 → 등록 응답(SCN-018 '넣은 값을 받는다')이 구현마다 달라지고 목록과 주문 내역에 앞 공백이 보인다",
-          "evidence": "domain/product.md 식별 '상품 이름: 앞뒤 공백을 떼고 1~50자다'는 길이 조건으로만 읽힌다. domain/member.md 이메일은 '응답에는 다듬은 값이 담긴다'를 따로 적었다",
-          "same_kind": [
-            "대표 사진 주소 앞뒤에 공백이 붙어 오면 떼고 받을지, https://로 시작하지 않는다며 거부할지(SCN-019)"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "상품 이름과 대표 사진 주소는 앞뒤 공백을 떼어 저장하고 응답에도 뗀 값이 담긴다고 적고 SCN-018의 '넣은 값'을 '다듬은 값'으로 바꾼다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "D1"
-        },
-        {
-          "id": "M4",
-          "category": "정본 중복",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/spec.md#F04-FR-012, domain/product.md#불변식",
-          "summary": "판매 상태가 바뀌는 때를 spec의 F04-FR-012와 domain 불변식 두 곳에 같은 내용으로 적었다",
-          "scenario": "나중 기능 spec이 domain/product.md 불변식을 고치면 F04-v1에 동결된 F04-FR-012는 옛 규칙을 말해 서버 구현자가 어느 쪽을 따를지 정할 수 없다",
-          "evidence": "F04-FR-012와 domain 불변식이 같은 내용. CLAUDE.md '같은 규칙을 여러 곳에 반복하지 않는다', glossary 머리말 '전이 규칙의 정본은 domain'",
-          "same_kind": [
-            "F04-FR-010의 '되돌릴 수 없다'·'바꾸거나 다시 삭제할 수 없으며'"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "domain에 정본이 있는 상태·전이 규칙은 spec에서 domain/product.md를 따른다는 참조로만 적고 F04-FR-012 ID는 남긴다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          },
-          "inspector_id": "R1"
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "findings": [
-        {
-          "id": "L1",
-          "category": "대상 불명확",
-          "severity": "LOW",
-          "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-029",
-          "summary": "페이지 번호가 소수이거나 아주 큰 수일 때의 결과가 정해지지 않았다",
-          "scenario": "웹이 페이지 번호로 1.5를 보내면 서버 A는 내림해 받고 서버 B는 거부한다",
-          "evidence": "F04-SCN-029 '0이거나 음수이거나 숫자가 아니면' - 1.5와 자료형 범위를 넘는 수는 어느 쪽인지 없다",
-          "same_kind": [],
-          "recommendation_kind": "weaken",
-          "recommendation": "'1 이상의 정수가 아니면 잘못된 요청'으로 좁히거나 계약의 입력 제약으로 넘긴다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "LOW"
-            }
-          ],
-          "inspector_id": "C6",
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "L2",
-          "category": "불변식 범위",
-          "severity": "LOW",
-          "location": "domain/product.md#불변식",
-          "summary": "'삭제한 상품은 다시 보이거나 바뀌지 않는다'가 재고(F07-FR-012)와 주문 내역 이름(F08-FR-006)까지 덮는 것처럼 넓게 쓰였다",
-          "scenario": "서버 개발자가 이 문장을 글자 그대로 읽고 삭제한 상품에 든 주문이 만료돼도 재고를 돌려주지 않게 만들면 F07-FR-012를 어긴다. 다만 API로 관찰되는 차이는 없다",
-          "evidence": "domain/product.md 불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다'. spec 관련 엔티티는 재고를 '읽기만 한다'로 상품과 가르지만 이 문장에는 그 경계가 없다",
-          "same_kind": [
-            "주문 내역에 삭제한 상품의 이름이 보이는 것(F08-FR-006, F04-SCN-023)을 '다시 보인다'로 읽는 경우"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "'삭제한 상품은 목록·상세에 다시 보이지 않고 운영자가 바꿀 수 없다'로 좁힌다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "LOW"
-            }
-          ],
-          "inspector_id": "D2",
-          "disposition": {
-            "kind": "fixed"
-          },
-          "conflicts_with": [],
-          "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
-        },
-        {
-          "id": "M1",
-          "category": "측정 기준 없음",
-          "severity": "MEDIUM",
-          "location": "features/F04-product/spec.md#F04-FR-004, features/F04-product/scenarios.md#F04-SCN-007",
-          "summary": "상품이 하나도 없을 때의 페이지 수가 정해지지 않았다",
-          "scenario": "구매자가 검색한 결과가 0개일 때 서버 A는 페이지 수 0, 서버 B는 1을 줘 웹의 페이지 표시가 구현마다 달라진다",
-          "evidence": "F04-FR-004 '전체 상품 수와 페이지 수를 받는다', F04-SCN-007 예는 45개뿐이고 0개일 때의 값은 어디에도 없다",
-          "same_kind": [
-            "관리자 목록(F04-FR-011이 F04-FR-004 참조)",
-            "F04-SCN-008의 검색 결과 0개"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "페이지 수는 전체 상품 수를 20으로 나눠 올림한 값이고 상품이 없으면 0이라고 적고, F04-SCN-007에 0개 예를 더한다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM"
-            }
-          ],
-          "inspector_id": "C5",
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "정본 중복",
-          "severity": "MEDIUM",
-          "location": "domain/product.md#불변식, domain/product.md#식별",
-          "summary": "domain/product.md 안에서 삭제한 상품이 보이는지와 상품 이름의 공백 떼기를 두 곳에 적었고, 불변식 쪽에는 상태 표의 F08 예외가 빠졌다",
-          "scenario": "다음 버전에서 삭제 되돌리기를 더하며 상태 표만 고치면 불변식이 남아 서버 구현자가 어느 쪽을 따를지 못 정한다. 불변식만 읽은 구현자는 주문 내역에서 삭제한 상품의 이름을 숨겨 F04-SCN-023을 깬다",
-          "evidence": "불변식 '삭제한 상품은 다시 보이거나 바뀌지 않는다' vs 상태 표 삭제 줄. CLAUDE.md '같은 규칙을 여러 곳에 반복하지 않는다'",
-          "same_kind": [
-            "식별 '상품 이름: 앞뒤 공백을 떼고 1~50자다'와 '다듬기' 줄"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "불변식의 삭제 문장을 빼고 상품 이름 줄의 '앞뒤 공백을 떼고'를 뺀다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM"
-            }
-          ],
-          "inspector_id": "R3",
-          "disposition": {
-            "kind": "fixed"
-          },
-          "conflicts_with": [],
-          "note": "M2(rules)와 L2(domain)는 같은 불변식 문장을 가리킨다"
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "findings": []
-    },
-    {
-      "round": 1,
-      "findings": []
-    }
-  ],
-  "edited_after_review": null,
-  "round": 1,
-  "resolved": []
+  }
 }
