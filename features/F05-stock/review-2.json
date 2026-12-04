@@ -1,641 +1,228 @@
 {
+  "generated_at": "2026-12-05T00:19:42+09:00",
+  "version": "F05-v3.1",
+  "scope": "spec-harness 10.1.0 업데이트: scenarios.md 머리말의 불변/유동 기준, 의존 줄을 최신 major로",
   "inspectors": [
-    "rules",
-    "domain",
     "traceability",
+    "domain",
+    "concurrency",
     "access",
-    "clarity",
-    "concurrency"
+    "rules",
+    "clarity"
   ],
+  "round": 1,
   "findings": [],
   "not_applicable": {
-    "rules": [
-      "rules: 장바구니 참조 — contract.md와 openapi의 재고 경로·Stock* 스키마에 장바구니·F06을 가리키는 곳이 없다. F04 계약 '상태값'의 soldOut 설명에 장바구니 담기가 나오지만 F04 쪽 웹이 할 일이고, F05 계약은 soldOut의 뜻만 가리킨다",
-      "rules: 의존 참조 — F03-FR-012와 F03 계약의 UNAUTHORIZED·FORBIDDEN 줄, F04 계약 '상태값'과 '요청 규칙'의 나눠 보기, F04-FR-004·F04-FR-007, domain/stock.md 사유 표의 F07-FR-003·F07-FR-012·F07-FR-018·F02-FR-006이 F03-v4·F04-v4·F07-v5·F02-v3에서도 같은 대상을 같은 뜻으로 가리킨다. CHANGELOG의 해당 버전 항목에 이 줄들의 뜻을 바꾼 것이 없다",
-      "rules: 반영 지연 줄 'F05-FR-010을 따른다' — 고친 FR-010(상품 상세는 F04-FR-007)과 맞고, 주문으로 재고가 돌아오는 시간(F07-FR-012, F02-FR-006)은 재고 변경이 일어나는 때의 규칙이라 이 줄과 겹치지 않는다",
-      "rules: 용어 — 계약·openapi의 거부 이름과 코드, 재고 멱등 키, 바뀐 뒤 재고 수량, 전체 이력 수가 glossary.md와 같다. '이 버전'이 남은 곳이 없다",
-      "rules: 공통 처리에 맡기기 — 맡긴 것은 재고 조회·이력 조회 실패 때의 화면과 다시 시도뿐이다. Edge Cases에 서식대로 적혔고 common-handling 조건 1~4를 만족한다. 늘리기·줄이기 실패는 맡기지 않았다",
-      "rules: 플랫폼 내부 — 계약에 락·트랜잭션·저장 방식·캐시가 없고 결과(응답, 웹이 할 일)로만 적혔다",
-      "rules: 구현 저장소 몫 — 웹이 재고 멱등 키 기억을 어디에 두는지, 조회 실패 화면의 문구와 다시 시도 간격",
-      "rules: contract.md·openapi.yaml은 이번 버전에서 바뀌지 않았다(git diff로 확인)",
-      "rules: 구현 설계·step·AC — 검사 범위 밖"
+    "traceability": [
+      "spec의 거부 일곱 가지와 INTERNAL_ERROR가 계약 오류 표와 openapi enum에 있다",
+      "사유 7개가 계약·domain/stock.md·openapi StockReason에서 같다",
+      "의존 줄 변경 뒤에도 계약이 가리키는 F03-FR-012, F04 상태값·요청 규칙 번호가 그대로다"
     ],
     "domain": [
-      "domain: 상태값과 사유: contract.md 상태값 7개 = domain/stock.md 사유 표 7줄 = openapi StockReason = glossary 주문 사유·운영자 사유. 늘리기·줄이기 요청 enum이 사유 표의 '쓰는 곳'과 같다. F05-v2 뒤 contract·openapi·domain 문서가 바뀌지 않았다",
-      "domain: 재고 상태: domain/stock.md 상태는 '해당 없음'이고 계약의 soldOut은 지금 F04 계약 '상태값'을 가리켜 따로 상태를 만들지 않는다",
-      "domain: 전이가 닫혀 있는지: domain/stock.md 전이 네 줄과 domain/order.md에서 재고가 움직이는 전이(INIT 생성, 만료·포기로 CANCELED, 구매자 취소·부분취소)가 사유 넷으로 하나씩 맞는다. 근거 요구 F07-FR-003·012·018과 F02-FR-006은 F07-v5·F02-v3에서도 뜻이 같다",
-      "domain: 의존 계약을 가리키는 곳: F03 계약 UNAUTHORIZED·FORBIDDEN 줄과 F03-FR-012, F04 계약 '상태값'(soldOut)과 '요청 규칙' 나눠 보기·반영 지연이 지금도 같은 대상을 가리킨다. F03-v3·v4, F04-v3·v4, F07-v4·v5는 CHANGELOG상 F05가 기대는 문장을 바꾸지 않았다",
-      "domain: 오류 표와 받을 때 순서: domain/stock.md '늘리기·줄이기를 받을 때' 1~6번 줄이 계약 오류 코드와 하나씩 맞고 모두 openapi ErrorEnvelope enum에 있다. 경로 상품 번호를 4번 줄로 보는 문장도 그대로 맞다",
-      "domain: 바뀐 spec 문구와 계약: F05-SC-005를 좁힌 것, F05-FR-006·F05-SCN-017의 'F05를 처음 내보내기 전/뒤', F05-FR-010에서 장바구니를 뺀 것, F05-SCN-012·009의 이름 변경은 계약 문장이 기대지 않는다. contract.md와 openapi F05 경로·스키마에 장바구니를 가리키는 곳이 없고 '전체 이력 수'는 openapi totalCount 설명과 같다",
-      "domain: F04 계약 '상태값'의 '장바구니 담기를 막는' 문구: 구매자 웹이 soldOut을 쓰는 방식에 관한 F04의 문장이다. F05 계약은 soldOut의 뜻만 가리켜 F05가 장바구니에 기대는 곳이 아니다",
-      "domain: 주문으로 돌아오는 재고의 지연(F07-FR-012, F02-FR-006의 5분)과 계약 '반영 지연: 없다': 계약의 반영 지연은 재고 변경이 일어난 뒤 재고·이력 조회에 보이는 때를 정하고, 주문 쪽 지연은 재고 변경이 일어나기까지의 일이라 F07·F02 계약이 맡는다. 서로 어긋나지 않는다",
-      "domain: 구현 설계: 검사 범위 밖"
-    ],
-    "traceability": [
-      "의존 F03-v2→v4: 바뀐 곳은 재발급으로 로그인을 끝내는 10초 규칙(domain/member.md 전이·불변식, F03 계약 REFRESH_TOKEN_REJECTED 줄·쿠키·반영 지연 문구)뿐이다. F05 계약이 가리키는 F03-FR-012, UNAUTHORIZED·FORBIDDEN 줄, domain/member.md 식별(메모의 공백·글자 수)은 그대로다",
-      "의존 F04-v2→v4: F04 계약 '상태값'의 soldOut 문장과 '요청 규칙'의 나눠 보기 줄, F04-FR-004, F04-FR-007이 그대로라 F05 계약의 참조가 맞는다. F04 계약 반영 지연이 '다음 조회'를 성공 응답 뒤로 정해 F05 계약 '반영 지연: 없다'와 바뀐 F05-FR-010이 어긋나지 않는다",
-      "의존 F07-v2→v5, F02-v2→v3: domain/stock.md 사유 표가 가리키는 F07-FR-003·012·018과 F02-FR-006이 같은 재고 전이를 말한다. F07 계약 ORDER_OUT_OF_STOCK과 용어집 '주문 수량만큼 살 수 없다는 거부'가 같아 F05-SCN-012를 가리키는 STOCK_NOT_ENOUGH 줄에 고칠 문구가 없다. F02 계약 변경(취소 멱등 키)은 F05 계약이 가리키지 않는다",
-      "F05-SC-005 좁힘: 네 경로 모두 계약 401·403과 openapi '401'·'403'이 있고 F05-SCN-016이 확인한다",
-      "장바구니: contract.md와 openapi F05 경로·스키마에 장바구니·F06을 가리키는 곳이 없다. F04 계약 soldOut 문장의 '장바구니 담기'는 F04의 웹 규칙이고 F05 계약은 soldOut의 뜻만 가리킨다",
-      "용어: '전체 이력 수'(openapi StockHistoryPage.totalCount 설명), 세 재고 거부 이름과 코드, 사유 일곱 개가 용어집·domain/stock.md·spec·contract·openapi에서 같다",
-      "contract.md와 openapi.yaml: F05-v2 태그 뒤로 둘 다 바뀌지 않았고 경로 넷의 응답 코드가 계약 오류 표와 맞는다(조회 계열 401/403/404/500, 이력 조회 400 추가, 늘리기·줄이기 400/401/403/404/409/500). 사유 enum이 늘리기 [INBOUND, ADJUSTMENT], 줄이기 [DISPOSAL, ADJUSTMENT]로 사유 표의 '쓰는 곳'과 같다",
-      "재고 경로의 코드 없는 503·게이트웨이 5xx: 이전 처리(review-2 동시성 검사관 '게이트웨이 5xx는 공통 관례')를 이어받는다. F02-v3이 F02 계약에 '계약에 없는 응답'을 정한 것은 F02 안의 일이고, F05는 기억이 남아 같은 재고 멱등 키로 가므로 결과가 같다",
-      "구현 설계: 검사 범위 밖"
-    ],
-    "access": [
-      "access: 네 엔드포인트 모두 계약 '누가'가 운영자이고 'F03-FR-012를 따른다'로 묶였다. openapi 네 경로에 bearerAuth와 401·403이 있고 계약 오류 표의 UNAUTHORIZED·FORBIDDEN 줄과 맞는다",
-      "access: 판정 순서. 늘리기·줄이기는 domain/stock.md 받을 때 1번 줄, 조회 둘은 계약 '로그인과 권한, 없는 상품, 페이지 번호 순'으로 권한을 먼저 따진다. 양의 정수가 아닌 상품 번호도 4번 줄로 가서, 운영자가 아닌 회원이 상품이 있는지나 재고 멱등 키가 묶였는지를 알아낼 수 없다(F05-SCN-016)",
-      "access: 재고 멱등 키는 운영자마다 따로라(domain/stock.md 식별, F05-SCN-018) 다른 운영자의 키를 다시 보내도 그 사람의 처음 응답을 받지 않는다. 운영자에서 내려간 회원의 다시 보내기는 1번 줄에서 FORBIDDEN을 받는다",
-      "access: 운영자가 아닌 회원에게 재고 수량이 보이는 곳은 F04 상품 상세(누구나, F04-FR-005)와 F06 장바구니이고 각 기능이 정한 것이다. F05-SC-005를 네 API로 좁혀 어긋남이 없어졌고, 옛 문구 '재고를 보거나 바꿀 수 없다'는 계약에 남아 있지 않다",
-      "access: 운영자가 아닌 쪽이 재고를 바꾸는 것은 주문 생성·주문 만료·기존 주문 포기·주문 취소뿐이고 domain/stock.md 전이 표에 '서버'로 F07·F02를 가리킨다. 상품 등록·수정 요청(ProductWriteRequest)에는 재고 수량이 없어 재고가 이력 없이 바뀌는 길이 없다",
-      "access: 역할이 바뀐 뒤 앞서 받은 access token을 쓸 수 있는 기간은 F03-FR-012가 정하고 F05는 그것을 따른다. F03-v3·v4는 refresh token 10초 규칙만 바꿔 이 줄과 UNAUTHORIZED·FORBIDDEN 줄이 그대로다",
-      "access: 로그인 필요 응답 뒤 다시 보내던 늘리기·줄이기가 다른 회원의 것으로 처리되지 않는 것은 F03-FR-011이 막고, 계약 UNAUTHORIZED 줄 'F03 계약을 따른다'로 이어진다",
-      "access: 의존 F04-v3·v4, F07-v3~v5, F02-v3는 F05 계약이 가리키는 F04 '상태값'·'요청 규칙' 나눠 보기, F04-FR-004·F04-FR-007을 바꾸지 않았다. F05 계약은 F07·F02를 직접 가리키지 않는다",
-      "access: F05의 계약·spec·시나리오·domain/stock.md에 장바구니나 F06을 가리키는 곳이 남아 있지 않다",
-      "access: 이전 결과 review-2.json의 발견은 모두 fixed라 resolved에 적을 id가 없다",
-      "access: 구현 설계는 검사 범위 밖이다"
-    ],
-    "clarity": [
-      "contract: F05 계약·openapi 재고 경로와 스키마·domain/stock.md·domain/product.md·domain/order.md는 F05-v2 태그 뒤 바뀌지 않았다. glossary.md의 바뀐 네 줄(취소 멱등 키, 결제사 답, CART_PRODUCT_NOT_FOR_SALE·CART_QUANTITY_OUT_OF_RANGE 이름)은 F05 계약이 쓰지 않는다",
-      "contract: 로그인 필요·권한 없음: F03-FR-012 문장과 F03 계약 UNAUTHORIZED('먼저 재발급을 보내고 F03-FR-009대로')·FORBIDDEN('권한이 없다고 보인다') 줄이 F03-v4에서도 같다. F03-v3·v4는 재발급 규칙만 바꿨다",
-      "contract: F04 계약 '상태값'의 soldOut, '요청 규칙'의 나눠 보기, F04-FR-004·F04-FR-007이 F04-v4에서도 같은 대상을 가리킨다. F04-v3·v4는 의존 번호만 올렸다",
-      "contract: 반영 지연 '없다. F05-FR-010을 따른다': 바뀐 F05-FR-010은 상품 상세를 F04-FR-007로 넘기고, F04 계약 반영 지연이 '다음 조회'를 성공 응답 기준으로 정해 측정 기준이 끊기지 않는다",
-      "contract: 주문 사유: domain/stock.md 사유·전이 표가 가리키는 F07-FR-003·F07-FR-012·F07-FR-018·F02-FR-006이 F07-v5·F02-v3에서도 재고가 줄거나 돌아오는 요구다",
-      "contract: 장바구니: 계약·openapi 재고 경로에 장바구니·F06을 가리키는 곳이 없다",
-      "contract: 용어: 전체 이력 수(SCN-009)가 glossary·openapi StockHistoryPage.totalCount 설명과 같고, SCN-012의 '주문 수량만큼 살 수 없다는 거부'는 glossary ORDER_OUT_OF_STOCK 이름이다. '처음 내보내기'는 features/index.md의 '운영에 내보낸다'와 같은 말이고 계약은 이를 다시 적지 않는다",
-      "contract: spec의 거부 일곱 가지가 계약 오류 표에 모두 있고 openapi 응답 코드(400·401·403·404·409·500)와 맞는다",
-      "contract: 남은 마커: 계약·spec·scenarios에 [NEEDS CLARIFICATION]·TODO가 없다(spec 13행은 작성 규칙 설명)",
-      "contract: INTERNAL_ERROR 줄의 '응답을 받지 못한 것'을 몇 초 뒤로 판정할지: 웹만 정하고 서버 동작이 기대지 않아 구현 저장소 몫",
-      "contract: 구현 설계: 검사 범위 밖"
+      "사유 값 일곱이 계약·domain/stock.md·openapi·glossary에서 같다",
+      "재고가 바뀌는 길이 전이 표와 domain/order.md로 닫혀 있다",
+      "F02-v4·F03-v5에서 F05가 기대는 F02-FR-006·F03-FR-012 문장이 그대로다"
     ],
     "concurrency": [
-      "이전 결과 review-2.json(F05-v2)의 발견 CR-K1은 이미 고쳐졌고(fixed) 열린 발견이 없어 resolved에 적을 id가 없다",
-      "F05 계약·openapi·domain/stock.md는 F05-v2 태그 이후 바뀌지 않았다(git diff 없음). 그래서 이번 발견은 모두 의존 문서가 바뀐 데서 나와야 하는데, 해당하는 것이 없었다",
-      "같은 재고 멱등 키의 재전송·동시 요청·다른 내용: 계약 요청 규칙의 '다시 온 요청'과 domain/stock.md 식별(차례대로 판정, 거부된 키는 묶이지 않음, 만료 없음)이 결과를 정하고 F05-SCN-006·F05-SCN-007이 확인한다",
-      "서로 다른 요청이 겹칠 때: domain/stock.md의 '처리된 차례'가 정하고 F05-SCN-012(주문 생성과 폐기)·F05-SCN-019(주문 취소로 돌아오는 재고와 입고)가 확인한다. F07-FR-003·F07-FR-012·F07-FR-018·F02-FR-006의 재고 문장과 domain/order.md의 재고 전이는 의존 버전 사이에 바뀌지 않았다",
-      "F02-v3이 정한 '계약에 없는 응답 뒤에도 같은 취소 멱등 키'는 F05에 필요 없다: domain/stock.md에서 웹은 응답을 받기 전부터 변경을 기억하고 성공 응답이나 관리자 상세 다시 열기에만 지우므로, 게이트웨이 5xx·본문 없는 응답·없는 code를 무엇으로 보든 같은 재고 멱등 키가 간다. 이전 처리 '게이트웨이 5xx는 공통 관례'(review-2 동시성 검사관)를 이어받는다",
-      "F02 계약의 재고 반영 지연(취소 응답 뒤 5분)·F07의 만료 재고 복구: 주문 쪽 재고 변경이 언제 일어나는지는 F02·F07이 정하고, F05 계약의 '반영 지연 없다'는 일어난 재고 변경이 조회에 보이는 때를 F05-FR-010으로 말한다. 웹은 서버가 준 값을 보이기만 해 다른 플랫폼의 동작이 이 결정에 달려 있지 않다",
-      "F05 계약의 반영 지연 '없다, F05-FR-010을 따른다': 바뀐 F05-FR-010이 가리키는 F04-FR-007과 F04 계약 반영 지연('다음 조회'는 성공 응답을 받은 뒤 보낸 조회)이 같은 기준이고, F04 계약은 F04-v2부터 F04-v4까지 바뀌지 않았다. F05-SCN-013에서 장바구니 확인을 뺐고 F05 계약·openapi의 F05 재고 경로에는 장바구니를 가리키는 곳이 없다",
-      "F03-v3·F03-v4: 재발급으로 바뀌기 전의 refresh token으로 로그인을 끝내는 10초 판정과 그 측정 오차만 바뀌었고 F03-FR-009·F03-FR-012와 UNAUTHORIZED·FORBIDDEN 줄의 웹이 할 일은 그대로다. 재발급이 REFRESH_TOKEN_REJECTED로 끝나 다시 로그인한 뒤 관리자 상세로 돌아올 때 기억이 지워져 새 재고 멱등 키로 가는 경우는 이미 정한 '관리자 상세를 다시 열면 새 변경'(F05-SCN-015)과 결과가 같다. '다시 열기'를 어떻게 판정할지는 이전 처리(review-1 3회차 '다시 열기 판정은 구현 저장소 몫')를 이어받는다",
-      "같은 브라우저에서 다른 운영자가 로그인해 앞 운영자의 기억된 재고 멱등 키로 보내는 경우: spec 가정 '운영자는 한 명이다'로 범위 밖이다",
-      "역할이 바뀐 뒤 앞서 받은 access token으로 늘리기·줄이기를 보내는 경우: 계약 '네 요청 모두 F03-FR-012를 따른다'가 F03 계약의 반영 지연으로 정하고, F03-FR-012는 F03-v2부터 F03-v4까지 바뀌지 않았다. F05-SC-005 문구를 그 지연에 맞출지는 기능 spec 검사(Spec Review) 몫",
-      "구현 설계: 검사 범위 밖"
+      "재고 멱등, 다시 온 요청, 다시 보낸 변경의 거부, 반영 지연이 시나리오의 동시성 결과를 모두 덮는다",
+      "F02-v4의 F02-FR-006과 재고 반영 지연 뜻이 그대로라 F05-SCN-019 규칙도 그대로다",
+      "같은 브라우저에서 다른 운영자가 앞 운영자의 키로 보내는 경우는 spec 가정 '운영자는 한 명이다'로 범위 밖"
+    ],
+    "access": [
+      "네 엔드포인트 모두 운영자이고 F05-FR-012·openapi bearerAuth와 같다",
+      "권한을 먼저 따져 상품 존재나 재고 멱등 키 사용 여부가 새지 않는다",
+      "F03-v5에서 F03-FR-011·F03-FR-012와 F03 계약 UNAUTHORIZED·FORBIDDEN 줄이 그대로다"
+    ],
+    "rules": [
+      "계약에 락·트랜잭션·저장 방식이 없다",
+      "웹이 기억한 재고 멱등 키를 다시 쓰는 규칙은 platform-boundary.md '요청에 싣는 값의 규칙'에 든다",
+      "의존 F02-v4·F03-v5가 최신 major와 맞다"
+    ],
+    "clarity": [
+      "계약 오류 8개 모두 웹이 할 일이 있고 용어가 spec·domain·계약에서 같다",
+      "UNAUTHORIZED·FORBIDDEN이 가리키는 F03 계약 줄이 그대로다",
+      "Spec Review의 C1(운영자 한 명 가정)은 미룬 처리 그대로이고 계약 범위에서 새 실패 시나리오가 없다"
     ]
   },
-  "closed_at": "2026-12-04T04:15:46.935541+09:00",
-  "coverage": [],
+  "coverage": [
+    {
+      "key": "F05-FR-001",
+      "scenarios": [
+        "F05-SCN-001"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-002",
+      "scenarios": [
+        "F05-SCN-002",
+        "F05-SCN-004"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-003",
+      "scenarios": [
+        "F05-SCN-003"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-004",
+      "scenarios": [
+        "F05-SCN-005"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-005",
+      "scenarios": [
+        "F05-SCN-006",
+        "F05-SCN-007",
+        "F05-SCN-015",
+        "F05-SCN-018"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-006",
+      "scenarios": [
+        "F05-SCN-008",
+        "F05-SCN-017"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-007",
+      "scenarios": [
+        "F05-SCN-008",
+        "F05-SCN-009",
+        "F05-SCN-010"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-008",
+      "scenarios": [
+        "F05-SCN-001",
+        "F05-SCN-011"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-009",
+      "scenarios": [
+        "F05-SCN-012",
+        "F05-SCN-019"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-010",
+      "scenarios": [
+        "F05-SCN-002",
+        "F05-SCN-013"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-011",
+      "scenarios": [
+        "F05-SCN-014",
+        "F05-SCN-015"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-FR-012",
+      "scenarios": [
+        "F05-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-SC-001",
+      "scenarios": [
+        "F05-SCN-001",
+        "F05-SCN-002",
+        "F05-SCN-003",
+        "F05-SCN-013",
+        "F05-SCN-014"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-SC-002",
+      "scenarios": [
+        "F05-SCN-008",
+        "F05-SCN-009"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-SC-003",
+      "scenarios": [
+        "F05-SCN-006",
+        "F05-SCN-015"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-SC-004",
+      "scenarios": [
+        "F05-SCN-003",
+        "F05-SCN-004",
+        "F05-SCN-012",
+        "F05-SCN-019"
+      ],
+      "steps": [],
+      "note": ""
+    },
+    {
+      "key": "F05-SC-005",
+      "scenarios": [
+        "F05-SCN-016"
+      ],
+      "steps": [],
+      "note": ""
+    }
+  ],
+  "previous_rounds": [],
+  "previous_version_result": "git show F05-v3:features/F05-stock/review-2.json",
+  "polish": {
+    "by": "doc-polisher",
+    "target": "scenarios.md 3~6행",
+    "result": "건너뜀: F01-v3.1 검사에서 같은 템플릿 문장을 다듬기에 넘겨 고칠 문장이 없었고 그대로 두기로 했다"
+  },
+  "closed_at": "2026-12-05T00:19:42.857302+09:00",
   "fingerprint": {
-    "spec.md": "da1b4b9552b5",
-    "scenarios.md": "d9f42e110106",
+    "spec.md": "26c425c8c60a",
+    "scenarios.md": "9f2b4abbb858",
     "contract.md": "535f09e7422f",
-    "/glossary.md": "e43231bae34b",
+    "/glossary.md": "76a3b3ce3b7d",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "088ef877ec64",
+    "/domain/refund.md": "a7d4064ba0e4",
     "/domain/stock.md": "d781c7a257f7",
     "/api/openapi.yaml": "f1409d22aff3"
-  },
-  "previous_rounds": [
-    {
-      "round": 1,
-      "findings": [
-        {
-          "id": "H1",
-          "category": "멱등 키 범위",
-          "severity": "HIGH",
-          "location": "api/openapi.yaml#IdempotencyKey",
-          "summary": "openapi 공용 Idempotency-Key 설명이 엔드포인트마다 따로라 해서 늘리기·줄이기가 재고 멱등 키 하나를 함께 쓴다는 규칙과 어긋난다",
-          "scenario": "바지 폐기가 받아들여져 SCN-007이 깨진다",
-          "evidence": "openapi 설명, stock.md, SCN-007",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "범위는 계약을 따르게 하고 F05 계약에 함께 쓴다고 적는다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "HIGH",
-              "inspector_id": "D1"
-            },
-            {
-              "inspector": "concurrency",
-              "severity": "HIGH",
-              "inspector_id": "Q2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "H2",
-          "category": "실패 뒤 재전송",
-          "severity": "HIGH",
-          "location": "contract.md#오류 INTERNAL_ERROR",
-          "summary": "늘리기·줄이기의 서버 오류·응답 없음 뒤 반영됐는지 모른다고 알리고 재고를 다시 조회하는 규칙이 없고, 다시 보내는 주체가 정해지지 않았다",
-          "scenario": "반영 뒤 500, 화면은 5 그대로, 운영자가 내용을 고쳐 새 키로 보내 재고가 25가 된다",
-          "evidence": "INTERNAL_ERROR 행, stock.md 새 키 규칙",
-          "same_kind": [
-            "응답 없음"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "반영됐는지 모른다고 보이고 재조회, 같은 키로 다시 보내게 한다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "concurrency",
-              "severity": "HIGH",
-              "inspector_id": "Q1"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C3"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M1",
-          "category": "멱등 키 묶임",
-          "severity": "MEDIUM",
-          "location": "contract.md#요청 규칙",
-          "summary": "같은 재고 멱등 키에 다른 내용 둘이 동시에 올 때를 '나머지는 CONFLICT'로 적어 거부된 키는 묶이지 않는다는 규칙과 맞지 않는다",
-          "scenario": "줄이기 5가 STOCK_NOT_ENOUGH를 받는다",
-          "evidence": "요청 규칙, stock.md",
-          "same_kind": [
-            "SCN-007"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "앞선 요청이 받아들여졌을 때만 CONFLICT",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D2"
-            },
-            {
-              "inspector": "concurrency",
-              "severity": "MEDIUM",
-              "inspector_id": "Q3"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "웹 할 일 모호",
-          "severity": "MEDIUM",
-          "location": "contract.md#오류 INVALID_REQUEST",
-          "summary": "웹이 만든 값의 INVALID_REQUEST와 다시 온 요청의 바뀐 뒤 재고 수량을 웹이 어떻게 다룰지 정해지지 않았다",
-          "scenario": "운영자가 입력하지 않은 헤더 오류를 그대로 보인다",
-          "evidence": "INVALID_REQUEST 행, F07 계약",
-          "same_kind": [
-            "사유"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "운영자 값과 웹 값을 나눠 쓴다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C2"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C4"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M3",
-          "category": "순서 모호",
-          "severity": "MEDIUM",
-          "location": "contract.md#오류, domain/stock.md#늘리기·줄이기를 받을 때",
-          "summary": "경로 상품 번호 오류와 입력 오류가 겹칠 때의 코드와, 묶인 키의 삭제 상품 재전송 예외가 오류 표에 없다",
-          "scenario": "abc 경로에 잘못된 사유를 실으면 순서표로는 400, 오류표로는 404",
-          "evidence": "PRODUCT_NOT_FOUND 행, 순서표 2·4번",
-          "same_kind": [
-            "이력 조회의 page와 없는 상품"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "경로 값 검사 순서를 한 줄로 정한다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C1"
-            },
-            {
-              "inspector": "traceability",
-              "severity": "LOW",
-              "inspector_id": "T2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M4",
-          "category": "코드 식별자 표기",
-          "severity": "MEDIUM",
-          "location": "contract.md#상태값",
-          "summary": "ORDER_CANCELLED 철자와 재고 코드 식별자가 glossary와 맞지 않는다",
-          "scenario": "웹 라벨 표가 어긋난다",
-          "evidence": "glossary CANCELED",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "ORDER_CANCELED로 맞춘다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D3"
-            },
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D4"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M5",
-          "category": "규칙 반복",
-          "severity": "MEDIUM",
-          "location": "contract.md#요청 규칙",
-          "summary": "계약·openapi·spec Edge Cases가 spec·domain 규칙을 다시 적고 openapi 설명이 정본을 한 번 거쳐 간다",
-          "scenario": "FR-005만 바꾸면 계약 복사본이 남아 플랫폼이 갈린다",
-          "evidence": "요청 규칙, FR-005, stock.md",
-          "same_kind": [
-            "Edge Cases 두 줄",
-            "입력 제약 사유",
-            "changeQuantity 설명"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "계약·openapi에는 없는 것만 남기고 가리킨다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R1"
-            },
-            {
-              "inspector": "rules",
-              "severity": "LOW",
-              "inspector_id": "R2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M6",
-          "category": "요구-엔드포인트 연결",
-          "severity": "MEDIUM",
-          "location": "contract.md#엔드포인트",
-          "summary": "화면 요구 F05-FR-011이 계약의 엔드포인트에 이어지지 않는다",
-          "scenario": "웹이 어떤 조회를 부를지 알 수 없다",
-          "evidence": "엔드포인트 표",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "화면이 쓰는 엔드포인트를 밝힌다",
-          "origin": null,
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "findings": [
-        {
-          "id": "H1",
-          "category": "실패 뒤 재전송",
-          "severity": "HIGH",
-          "location": "domain/stock.md#식별, contract.md#오류 INTERNAL_ERROR",
-          "summary": "서버 오류·응답 없음 뒤 같은 내용을 다시 넣을 때 어느 재고 멱등 키를 쓰는지 domain과 계약이 다르게 읽힌다",
-          "scenario": "같은 키면 진짜 입고가 사라지고, 새 키면 두 번 반영된다",
-          "evidence": "stock.md, Clarifications, INTERNAL_ERROR 행, glossary 다시 보내기",
-          "same_kind": [
-            "화면을 다시 연 뒤"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "domain 한 곳에 정하고 나머지는 가리킨다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "concurrency",
-              "severity": "HIGH",
-              "inspector_id": "Q1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M1",
-          "category": "식별 용어 범위",
-          "severity": "MEDIUM",
-          "location": "contract.md#요청 규칙",
-          "summary": "같은 재고 멱등 키 요청의 판정 범위가 넓거나 비었다: 다른 내용도 '다시 온 요청'으로 읽히고, 다른 상품끼리 동시 도착의 차례가 없다",
-          "scenario": "셔츠 키로 보낸 바지 폐기가 셔츠의 처음 응답을 받는다",
-          "evidence": "요청 규칙 다시 온 요청, stock.md 식별",
-          "same_kind": [
-            "openapi 200 설명"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "'같은 내용으로 다시 온 요청'으로 좁힌다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D1"
-            },
-            {
-              "inspector": "concurrency",
-              "severity": "MEDIUM",
-              "inspector_id": "Q2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "오류 판정 순서",
-          "severity": "MEDIUM",
-          "location": "contract.md#오류",
-          "summary": "이력 조회에서 페이지 번호 오류와 없는 상품이 겹칠 때의 코드가 정해지지 않았다",
-          "scenario": "삭제된 상품의 page=0이 구현마다 400·404로 갈린다",
-          "evidence": "오류 절 순서 문장",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "로그인·권한, 없는 상품, 페이지 번호 순으로 적고 시나리오에 더한다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM",
-              "inspector_id": "T1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M3",
-          "category": "규칙 반복",
-          "severity": "MEDIUM",
-          "location": "contract.md#엔드포인트, #요청 규칙, #오류; openapi StockChange, StockIdempotencyKey",
-          "summary": "바뀐 뒤 재고 수량·재전송·키 범위가 정본 밖에 다시 적혔고 재고 경로의 상품 번호 설명이 F04 계약을 가리킨다",
-          "scenario": "glossary·domain만 고치면 계약·openapi에 옛 뜻이 남는다",
-          "evidence": "glossary, contract 17행·받아들여진 뒤·INTERNAL_ERROR, openapi",
-          "same_kind": [
-            "INTERNAL_ERROR 같은 키",
-            "재고 멱등 함께 쓴다",
-            "200 설명"
-          ],
-          "recommendation_kind": "remove",
-          "recommendation": "정본(glossary, domain/stock.md)을 가리키고 웹 할 일과 HTTP만 남긴다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R1"
-            },
-            {
-              "inspector": "rules",
-              "severity": "MEDIUM",
-              "inspector_id": "R2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "L1",
-          "category": "웹 할 일 모호",
-          "severity": "LOW",
-          "location": "contract.md#오류 STOCK_IDEMPOTENCY_KEY_CONFLICT",
-          "summary": "충돌 거부 문구와 changeQuantity 설명이 달리 읽힌다",
-          "scenario": "앞선 입고로 100 늘었는데 그대로라고 보인다",
-          "evidence": "KEY_CONFLICT 행",
-          "same_kind": [],
-          "recommendation_kind": "weaken",
-          "recommendation": "'이 요청으로는 재고가 바뀌지 않았다'로 좁힌다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "LOW",
-              "inspector_id": "C1"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "LOW",
-              "inspector_id": "C2"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "findings": [
-        {
-          "id": "M1",
-          "category": "멱등 키 경계",
-          "severity": "MEDIUM",
-          "location": "domain/stock.md#식별",
-          "summary": "결과를 모르는 변경과 같은 내용을 다시 넣기 전에 다른 변경을 보냈을 때의 재고 멱등 키와, 재고 화면의 '다시 보내기'가 정해지지 않았다",
-          "scenario": "입고 10 응답 없음 → 폐기 2 성공 → 입고 10 다시 넣기에서 13 또는 23으로 갈린다",
-          "evidence": "stock.md 23행, SCN-015",
-          "same_kind": [
-            "응답 전 내용을 바꿨다 되돌려 누름"
-          ],
-          "recommendation_kind": "weaken",
-          "recommendation": "같은 내용의 비교 대상을 정한다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "concurrency",
-              "severity": "MEDIUM",
-              "inspector_id": "Q1"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "M2",
-          "category": "코드 식별자 표기",
-          "severity": "MEDIUM",
-          "location": "scenarios.md#F05-SCN-012",
-          "summary": "F05-SCN-012의 'F07의 품절이라는 거부'가 glossary에서 장바구니 오류를 가리킨다",
-          "scenario": "테스트가 주문 생성 409에 CART_PRODUCT_SOLD_OUT을 기대한다",
-          "evidence": "SCN-012, glossary 145행, F07 계약",
-          "same_kind": [],
-          "recommendation_kind": "add",
-          "recommendation": "'F07의 ORDER_OUT_OF_STOCK'으로 쓴다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "domain",
-              "severity": "MEDIUM",
-              "inspector_id": "D1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        },
-        {
-          "id": "L1",
-          "category": "설명 모호",
-          "severity": "LOW",
-          "location": "api/openapi.yaml#StockHistory.changeQuantity",
-          "summary": "changeQuantity 설명이 두 가지로 읽히고 계약 엔드포인트 절이 응답 값을 다시 적는다",
-          "scenario": "부호를 빼거나 한 번 더 붙인다",
-          "evidence": "openapi 설명, glossary",
-          "same_kind": [],
-          "recommendation_kind": "weaken",
-          "recommendation": "'바뀐 수량. 뜻은 glossary.md'로 바꾼다",
-          "origin": "unchanged",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "clarity",
-              "severity": "MEDIUM",
-              "inspector_id": "C2"
-            },
-            {
-              "inspector": "rules",
-              "severity": "LOW",
-              "inspector_id": "R1"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed"
-          }
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "findings": []
-    },
-    {
-      "round": 2,
-      "findings": [
-        {
-          "id": "CR-K1",
-          "category": "오류의 웹이 할 일과 고친 규칙의 전제 어긋남",
-          "severity": "HIGH",
-          "location": "features/F05-stock/contract.md#오류",
-          "summary": "결과를 모르는 변경을 다시 보낸 것이 STOCK_NOT_ENOUGH·STOCK_LIMIT_EXCEEDED로 거부되면 계약은 '줄이지/늘리지 못했다'고 못박지만, Session 2026-12-03은 앞서 보낸 같은 변경이 그 뒤 받아들여질 수 있다고 본다",
-          "scenario": "재고 5에 폐기 5(k1)가 응답 없이 끝나고 처음 요청은 아직 판정 전 → 주문 생성으로 재고 4 → 같은 폐기를 다시 넣은 k1 요청이 먼저 판정돼 STOCK_NOT_ENOUGH → 웹은 '재고가 모자라 줄이지 못했다'고 보이고 4를 다시 불러옴 → 주문 만료로 5가 된 뒤 처음 요청이 받아들여져 0 → 운영자는 폐기가 안 됐다고 믿고 조정 줄이기 5를 새 재고 멱등 키로 넣어, 그사이 입고가 있었다면 재고가 실제보다 5 적어진다",
-          "evidence": "contract.md 오류 STOCK_NOT_ENOUGH '재고가 모자라 줄이지 못했다고 보이고', STOCK_LIMIT_EXCEEDED '재고 상한을 넘어 늘리지 못했다고 보이고' / spec.md Session 2026-12-03 '지우지 않는다. 앞서 보낸 같은 변경이 그 뒤 받아들여질 수 있다' / domain/stock.md '같은 재고 멱등 키로 보낸 요청끼리는 … 하나씩 차례로 판정한 것과 같다' / F05-SCN-015 새 문장은 재고 수량만 보고 거부 뒤 화면 표시는 확인하지 않는다",
-          "same_kind": [
-            "STOCK_LIMIT_EXCEEDED 줄: 다시 보낸 입고가 재고 상한 초과로 거부된 뒤 주문 생성으로 재고가 줄어 처음 입고가 받아들여지는 경우",
-            "UNAUTHORIZED·FORBIDDEN 줄: 'F03 계약을 따른다'로 F03-FR-018 '처리되지 않는다'와 '권한이 없다고 보인다'만 남고, 앞서 보낸 변경이 반영됐는지 모른다는 표시를 유지할지 정해지지 않았다"
-          ],
-          "recommendation_kind": "add",
-          "recommendation": "오류 표 아래에 '결과를 모르는 변경을 다시 보낸 늘리기·줄이기가 거부되면 웹은 그 거부를 보이되 앞서 보낸 변경은 반영됐는지 모른다고 함께 보인다'를 한 줄 더한다. 웹이 domain/stock.md의 기억으로 판별해 지키고, F05-SCN-015에 '다시 넣은 폐기가 재고가 모자라다는 거부를 받으면 반영됐는지 모른다는 표시가 남는다'를 화면 관찰로 더해 확인한다",
-          "origin": "changed",
-          "carried_disposition": null,
-          "reported_by": [
-            {
-              "inspector": "traceability",
-              "severity": "MEDIUM"
-            },
-            {
-              "inspector": "concurrency",
-              "severity": "HIGH"
-            },
-            {
-              "inspector": "clarity",
-              "severity": "HIGH"
-            }
-          ],
-          "disposition": {
-            "kind": "fixed",
-            "note": "요청 규칙에 '다시 보낸 변경의 거부' 줄을 더함. 시나리오는 고치지 않음(F05-SCN-015가 '반영됐는지 모른다고 보인다'를 확인)"
-          }
-        }
-      ]
-    }
-  ],
-  "edited_after_review": {
-    "files": [
-      "/glossary.md"
-    ],
-    "reason": "main 반영으로 F08-v2의 품목 수 줄이 glossary.md에 들어왔다. F05가 쓰는 줄은 그대로다(사용자가 이번 작업은 추천대로 진행하라고 함)",
-    "at": "2026-12-04T04:15:46.934955+09:00"
-  },
-  "round": 1,
-  "resolved": [
-    "CR-K1"
-  ],
-  "generated_at": "2026-12-04T04:12:47.519086+09:00"
+  }
 }
