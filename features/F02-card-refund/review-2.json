@@ -1,9 +1,28 @@
 {
-  "generated_at": "2026-12-04T03:59:58.486199+09:00",
+  "generated_at": "2026-12-04T17:42:07.231520+09:00",
   "inspectors": [
+    "traceability",
+    "domain",
+    "access",
+    "concurrency",
+    "rules",
     "clarity"
   ],
-  "findings": [],
+  "findings": [
+    {
+      "id": "R1",
+      "inspector": "rules",
+      "category": "정본 한 곳",
+      "severity": "MEDIUM",
+      "location": "glossary.md#일시 오류",
+      "summary": "용어집 '일시 오류' 줄이 1시간 약속에서 빠지는 조건을 따로 적었고 정본 domain/refund.md '결제사가 응답한다'와 다르다",
+      "recommendation_kind": "remove",
+      "recommendation": "용어집 줄에는 한 줄 뜻과 정본을 가리키는 말만 둔다",
+      "origin": "changed",
+      "disposition": "fixed",
+      "disposition_note": "glossary.md '일시 오류' 줄에서 '이런 답을 받은 환불은 1시간 약속에서 빠진다'를 지웠다"
+    }
+  ],
   "not_applicable": {
     "clarity": [
       "구매자가 앞 취소와 다른 품목을 고르고 싶을 때의 화면은 웹 구현 저장소 몫이다",
@@ -12,7 +31,7 @@
     ]
   },
   "coverage": [],
-  "round": 4,
+  "round": 5,
   "previous_rounds": [
     {
       "round": 1,
@@ -215,27 +234,38 @@
           }
         }
       ]
+    },
+    {
+      "round": 4,
+      "findings": []
     }
   ],
-  "closed_at": "2026-12-04T04:00:20.641729+09:00",
+  "resolved": [
+    "N1",
+    "M1"
+  ],
+  "note": "F02-v4 변경의 첫 Contract Review",
+  "closed_at": "2026-12-04T17:46:03.542173+09:00",
   "fingerprint": {
-    "spec.md": "fed52945b65e",
-    "scenarios.md": "d5a1d8c21904",
+    "spec.md": "47af839297f0",
+    "scenarios.md": "88bacd2368b1",
     "contract.md": "ceddd04ec0f2",
-    "/glossary.md": "2619d75f02cf",
+    "/glossary.md": "76a3b3ce3b7d",
     "/domain/README.md": "5c98a7767b39",
     "/domain/cart.md": "5651c3e8f4cd",
-    "/domain/member.md": "c2e090b36cbe",
+    "/domain/member.md": "6a6aa1397d5f",
     "/domain/order.md": "d970b3d09a83",
     "/domain/payment.md": "b120a553b02e",
     "/domain/product.md": "abb4f510b64a",
-    "/domain/refund.md": "088ef877ec64",
+    "/domain/refund.md": "a7d4064ba0e4",
     "/domain/stock.md": "d781c7a257f7",
     "/api/openapi.yaml": "f1409d22aff3"
   },
-  "resolved": [
-    "N5",
-    "N6"
-  ],
-  "edited_after_review": null
+  "edited_after_review": {
+    "files": [
+      "/glossary.md"
+    ],
+    "reason": "검사 지적(R1)대로 glossary.md '일시 오류' 줄에서 정본과 겹친 문장 하나를 지웠다. 사용자 확인 뒤 다시 검사 없이 닫는다",
+    "at": "2026-12-04T17:46:03.541254+09:00"
+  }
 }
