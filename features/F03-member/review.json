@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-05T11:25:14+09:00",
+  "closed_at": "2026-12-05T11:26:02.727274+09:00",
+  "inspectors": [
+    "feature-analyzer-traceability",
+    "feature-analyzer-promise",
+    "feature-analyzer-access",
+    "feature-analyzer-boundary"
+  ],
+  "findings": [],
+  "resolved_in_preclose": {
+    "feature-analyzer-boundary": [
+      "B1",
+      "B2"
+    ]
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "kind": "첫 회차",
+      "findings": [
+        {
+          "id": "T1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "화면 문구 시나리오 SCN-060~063의 근거가 요구에 없다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "FR-002·003·004·012의 거부 문장에 화면에 보이는 것을 더했다"
+          }
+        },
+        {
+          "id": "T2",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "FR-012 'API 요청으로 역할이 바뀌지 않는다'를 확인하는 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "SCN-003에 역할도 그대로이고 운영자 역할을 실어 보내도 같다를 더했다"
+          }
+        },
+        {
+          "id": "B1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "'웹이 할 일' 칸을 없애며 '응답을 받지 못한 것과 코드 없는 503'의 분류가 빠졌다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "오류 표 아래에 '응답을 받지 못한 것과 LOGIN_UNAVAILABLE 코드 없이 온 503은 INTERNAL_ERROR와 뜻이 같다'를 되살렸다. 응답 껍데기가 아닌 401·429 같은 더 넓은 경우는 직전 동결본에도 없던 것이라 미룸"
+          }
+        },
+        {
+          "id": "B2",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "interview.md '구현 저장소에 맡김' 줄이 맡긴 대상 대신 Clarifications의 정해진 웹 동작을 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "맡긴 대상(저절로 다시 보낼지와 횟수·간격, 돌아갈 화면)을 적고 사용자가 바란 것은 참고로 밝혔다"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
+  "not_applicable": {},
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "5119d5ac3156",
+    "scenarios.md": "195c0a05d33c",
+    "contract.md": "32fccd2c3b32"
+  },
+  "edited_after_review": {
+    "files": [
+      "contract.md",
+      "spec.md"
+    ],
+    "reason": "문장 다듬기",
+    "at": "2026-12-05T11:26:02.727130+09:00"
+  }
+}
