@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-12-05T13:50:01+09:00",
+  "inspectors": [
+    "feature-analyzer-traceability",
+    "feature-analyzer-promise",
+    "feature-analyzer-boundary",
+    "feature-analyzer-access"
+  ],
+  "findings": [],
+  "resolved_in_preclose": {
+    "feature-analyzer-promise": [
+      "PR1"
+    ]
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "kind": "첫 회차",
+      "findings": [
+        {
+          "id": "B1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "INTERNAL_ERROR 웹 할 일을 지우며 결과 약속이 늘리기만, 다시 조회로만 남았다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F05-SCN-015 첫 문장을 \"늘리기·줄이기 … 관리자 상세를 다시 열지 않아도 화면의 재고 수량과 이력이 서버와 같다\"로 고침"
+          }
+        },
+        {
+          "id": "P1",
+          "severity": "MEDIUM",
+          "origin": "unchanged",
+          "summary": "주문으로 바뀐 재고가 이력에 언제 보이는지, 재고 조회 수량과 이력 맨 위 줄이 맞는지가 정해지지 않았다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-promise",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "직전 동결본부터 같은 빈칸이고 약속을 더하는 일이라 이번 옮기기 범위 밖(deferred.md wave 3)"
+        },
+        {
+          "id": "T1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "이력은 바뀌거나 지워지지 않고 재고 수량은 두 길로만 바뀐다는 약속을 확인하는 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F05-SCN-008에 \"그 뒤 재고 변경 없이 다시 조회해도 같은 일곱 줄을 같은 값으로 받는다\"를 더함"
+          }
+        },
+        {
+          "id": "T2",
+          "severity": "MEDIUM",
+          "origin": "unchanged",
+          "summary": "양의 정수가 아닌 상품 번호는 없는 상품(404)이라는 규칙에 시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "직전 동결본부터 같은 빈칸이고 약속을 더하는 일이라 이번 옮기기 범위 밖(deferred.md wave 3)"
+        }
+      ]
+    }
+  ],
+  "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
+  "not_applicable": [
+    "닫기 전 회차: 요구·완료 기준 모두 시나리오 있음, 계약과 openapi 일치. T1은 SCN-008로 풀림, 미룬 T2 근거 그대로",
+    "닫기 전 회차: PR1(오류 뒤 화면 약속에 기준 시점 없음)은 SCN-015·023을 응답 시점에 묶어 풀림(이어 보기로 확인). 미룬 P1 근거 그대로",
+    "닫기 전 회차: 네 엔드포인트 모두 운영자, 권한을 먼저 따져 존재 여부가 새지 않음",
+    "닫기 전 회차: B1은 SCN-015를 결과 꼴로 고쳐 풀림, 웹이 할 일 문장 없음"
+  ],
+  "coverage": [],
+  "closed_at": "2026-12-05T13:50:01.853255+09:00",
+  "fingerprint": {
+    "spec.md": "595d78b9ab84",
+    "scenarios.md": "97d69ece5767",
+    "contract.md": "dd91a051f66b"
+  },
+  "edited_after_review": {
+    "files": [
+      "contract.md",
+      "scenarios.md"
+    ],
+    "reason": "마감 전 검사 지적 수정(이어 보기로 확인), 문장 다듬기",
+    "at": "2026-12-05T13:50:01.853085+09:00"
+  }
+}
