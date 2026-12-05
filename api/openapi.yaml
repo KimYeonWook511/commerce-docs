@@ -851,7 +851,7 @@ components:
     StockIdempotencyKey:
       name: Idempotency-Key
       in: header
-      description: 재고 멱등 키. 뜻은 F05 contract.md "요청 규칙"
+      description: 재고 멱등 키. 뜻은 F05 contract.md "식별"
       required: true
       schema:
         type: string
@@ -875,7 +875,7 @@ components:
       name: productId
       in: path
       required: true
-      description: 상품 번호. 양의 정수가 아닌 값은 F05 contract.md "오류"를 따른다
+      description: 상품 번호. 양의 정수가 아닌 값은 F05 contract.md "판정 순서"를 따른다
       schema:
         type: string
     ProductKeyword:
@@ -1797,7 +1797,7 @@ components:
         stockQuantity:
           type: integer
           minimum: 0
-          description: 재고 수량. 뜻은 domain/stock.md
+          description: 재고 수량. 뜻은 glossary.md "재고 수량"
         soldOut:
           type: boolean
           description: 품절로 보이는지. 뜻은 F04 contract.md "상태값"
@@ -1830,7 +1830,7 @@ components:
         changedAt:
           type: string
           format: date-time
-          description: 바뀐 때. 뜻은 domain/stock.md
+          description: 바뀐 때. 뜻은 F05 contract.md "식별"
         changeQuantity:
           type: integer
           description: 바뀐 수량. 뜻은 glossary.md
