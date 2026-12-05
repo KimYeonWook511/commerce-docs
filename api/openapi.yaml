@@ -803,7 +803,7 @@ paths:
         - name: productId
           in: path
           required: true
-          description: 상품 번호. 양의 정수가 아닌 값은 F06 contract.md "오류"를 따른다
+          description: 상품 번호. 양의 정수가 아닌 값은 F06 contract.md "판정 순서"를 따른다
           schema:
             type: string
       requestBody:
