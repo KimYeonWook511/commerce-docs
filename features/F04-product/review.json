@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-05T11:25:14+09:00",
+  "closed_at": "2026-12-05T11:26:02.783798+09:00",
+  "inspectors": [
+    "feature-analyzer-traceability",
+    "feature-analyzer-promise",
+    "feature-analyzer-access",
+    "feature-analyzer-boundary"
+  ],
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "HIGH",
+      "origin": "changed",
+      "summary": "삭제한 상품은 어디에도 보이지 않는다는 F04-SC-004가 장바구니 판매 종료 표시(F06)와 어긋나고, 이를 풀던 F06 예외가 domain/product.md에서 옮겨지지 않았다",
+      "reported_by": [
+        {
+          "inspector": "feature-analyzer-promise",
+          "severity": "HIGH"
+        }
+      ],
+      "carried_disposition": null,
+      "disposition": {
+        "kind": "fixed",
+        "decision": "범위 '다른 기능이 맡는 것'과 F04-FR-010에 장바구니 표시는 F06을 따른다를 되살리고 F04-SC-004를 목록·상세로 좁혔다"
+      }
+    }
+  ],
+  "resolved_in_preclose": {
+    "feature-analyzer-boundary": [
+      "B1"
+    ]
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "kind": "첫 회차",
+      "findings": [
+        {
+          "id": "T1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "계약 '식별'·'요청 규칙'으로 옮긴 약속(상품 번호 비재사용, 설명 다듬지 않음, 없는 값 null, 같은 수정 반복)에 요구·시나리오가 없다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "직전 동결본에서는 domain/product.md에 있었고 그때도 시나리오가 없었다. 이번은 자리를 옮기는 일이라 요구를 새로 걸지 않는다('모든 상품' 줄과 같은 근거). 다음 F04 변경 때 건다"
+        },
+        {
+          "id": "B1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "계약 '식별' '다듬기'에 '저장한다'는 서버 안의 처리 방법이 섞였다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "'따지고 저장하며 응답에도'를 '따지고 응답에는'으로 고쳤다"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
+  "not_applicable": {},
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "8d33ef4f9f40",
+    "scenarios.md": "0cec71ef5784",
+    "contract.md": "622ce1870fe6"
+  },
+  "edited_after_review": {
+    "files": [
+      "contract.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "마감 전 검사 지적 수정(이어 보기로 확인), 문장 다듬기",
+    "at": "2026-12-05T11:26:02.783629+09:00"
+  }
+}
