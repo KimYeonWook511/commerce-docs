@@ -1066,7 +1066,7 @@ components:
           $ref: '#/components/schemas/PaymentStatus'
         failureReason:
           type: string
-          description: domain/payment.md의 '거절 사유'가 있는 FAILED에만 있다. 구매자에게 보일 수 있는 거절 사유
+          description: F01 contract.md "거절 사유"가 있는 FAILED에만 있다. 구매자에게 보일 수 있는 거절 사유
         refundAmount:
           type: integer
           format: int64
