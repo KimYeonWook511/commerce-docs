@@ -1,28 +1,125 @@
 {
-  "generated_at": "2026-12-05T11:25:14+09:00",
-  "closed_at": "2026-12-05T11:26:02.669348+09:00",
+  "generated_at": "2026-12-05T15:13:54+09:00",
   "inspectors": [
-    "feature-analyzer-traceability",
-    "feature-analyzer-promise",
     "feature-analyzer-access",
-    "feature-analyzer-boundary"
+    "feature-analyzer-boundary",
+    "feature-analyzer-promise",
+    "feature-analyzer-traceability"
   ],
   "findings": [],
-  "resolved_in_preclose": {
-    "feature-analyzer-promise": [
-      "P1"
-    ]
-  },
+  "resolved_in_preclose": [],
   "previous_rounds": [
     {
       "round": 1,
       "kind": "첫 회차",
       "findings": [
         {
+          "id": "B4",
+          "severity": "HIGH",
+          "origin": "changed",
+          "summary": "동결된 F07 시나리오가 F01-v5에서 없어진 'F01-FR-019의 5분'에 기대 장바구니를 확인한다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "HIGH"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F07도 이번에 함께 고쳐 F07 시나리오 머리말이 F01의 시간을 가리키지 않게 했다(F07-v7)"
+          }
+        },
+        {
+          "id": "B5",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "운영자 알림을 F01의 약속으로 넣었지만 index.md와 F02-v6는 운영자 알림을 서버 안의 일로 둔다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "index.md의 운영자 알림 줄을 '알림 통로는 서버 안의 일, 무엇이 알려지는지는 F01·F02가 정한다'로 좁혔다"
+          }
+        },
+        {
+          "id": "B6",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "늦게 반영되는 장바구니 결과를 '구현 저장소가 정한 만큼' 기다린 뒤 확인한다는 문장의 구현 저장소가 서버인지 웹인지 갈린다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "시나리오 머리말을 '서버 구현 저장소가 구현 spec에 적은 시간만큼 기다린 뒤 확인한다'로 바꿨다"
+          }
+        },
+        {
+          "id": "B7",
+          "severity": "MEDIUM",
+          "origin": "unchanged",
+          "summary": "F02와 거절 사유는 결제사 답 분류를 서버로 넘겼는데 F01-FR-008에는 결제사 답 분류가 그대로 남았다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "사용자가 정한 대로 F01-FR-008의 결제사 답 분류를 빼고 돈의 약속만 남겼다. 분류 시나리오와 10분 가정을 지우고 인터뷰 기록 '구현 저장소에 맡김'에 적었다"
+          }
+        },
+        {
+          "id": "B8",
+          "severity": "LOW",
+          "origin": "changed",
+          "summary": "반영 지연 표 열 이름이 '보이기까지 최대'인데 두 줄 모두 '시간을 약속하지 않는다'다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "반영 지연 표 열 이름을 '약속'으로 바꿨다"
+          }
+        },
+        {
+          "id": "B9",
+          "severity": "LOW",
+          "origin": "changed",
+          "summary": "새 시간 약속 규칙이 F02 작업 공간의 platform-boundary.md에만 있다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "규칙 문서 변경을 F01 PR에 넣었다"
+          }
+        },
+        {
           "id": "P1",
           "severity": "MEDIUM",
           "origin": "changed",
-          "summary": "domain/payment.md의 'FAILED·EXPIRED는 REJECTED로만 바뀐다'가 옮겨지지 않았다",
+          "summary": "F01-FR-019에서 5분을 뺐는데 F07 동결본 시나리오 머리말이 'F01-FR-019의 5분이 지난 뒤 확인한다'로 남아 없어진 시간 약속을 확인 시점의 근거로 쓴다",
           "reported_by": [
             {
               "inspector": "feature-analyzer-promise",
@@ -32,14 +129,54 @@
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "F01-FR-016에 '실패와 중단인 시도는 받아들이지 않음으로만 바뀌며'를 더했다. 확인은 F01-SCN-027"
+            "decision": "F07도 이번에 함께 고쳐 F07 시나리오 머리말이 F01의 시간을 가리키지 않게 했다(F07-v7)"
           }
         },
         {
-          "id": "B1",
+          "id": "T1",
           "severity": "MEDIUM",
           "origin": "changed",
-          "summary": "장바구니 반영 5분 약속이 '처리에 오류가 없으면'이라는 서버 내부 조건에 걸려 있다",
+          "summary": "1시간 안에 확정되지 않으면 운영자에게 알려진다는 약속이 한 경우(결제사 무응답)에만 시나리오로 확인되고, 운영자 알림이 무엇인지 정해지지 않았다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F01-SCN-025를 1시간 안에 확정되지 않은 모든 확인 중 결제로 넓히고 계약 '반영 지연'에 걸었으며, 용어집에 '운영자 알림'을 정의했다"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "kind": "1회차를 고친 뒤 약속·경계 다시 검사",
+      "findings": [
+        {
+          "id": "P2",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "'결제사가 다시 확인에 응답하는 동안' 조건이 빠져 SC-002·SCN-024가 확인 중인 결제를 조건 없이 확정된다고 약속한다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-promise",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F01-SC-002·F01-SCN-024에 '승인됐거나 더는 승인될 수 없다는 것이 드러나면' 조건을 붙였다"
+          }
+        },
+        {
+          "id": "B10",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "새 규칙 '끝나는 시간을 약속하지 않는다'와 skill 계약 안내 '반영 지연의 상한을 적는다'가 어긋나는데 어느 쪽이 앞서는지 적혀 있지 않다",
           "reported_by": [
             {
               "inspector": "feature-analyzer-boundary",
@@ -48,32 +185,15 @@
           ],
           "carried_disposition": null,
           "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "계약 줄은 F01-FR-019의 직전 동결본 문장을 옮겨 적은 것이고 약속 자체는 바뀌지 않았다. 시간 약속의 조건을 바꾸는 것은 약속을 바꾸는 일이라 이번 옮기기 범위 밖이다"
+            "kind": "fixed",
+            "decision": "platform-boundary.md 규칙에 '계약의 반영 지연에도 상한 대신 이것을 적는다'를 붙였다"
+          }
         },
         {
-          "id": "B2",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "F01-FR-022가 승인 요청을 다시 보내는 계기를 정한다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "사용자가 정한 자동 재전송 금지(인터뷰 2026-12-01)이고 구매자에게 보이는 동작이다. 이번에는 '웹은'을 빼는 꼴만 바꿨고 뜻은 직전 동결본과 같다. 결과 꼴로 다시 쓰는 것은 다음 F01 변경 때 사용자와 정한다"
-        },
-        {
-          "id": "B3",
+          "id": "B11",
           "severity": "LOW",
-          "origin": "unchanged",
-          "summary": "F01-SCN-061이 다시 결제하는 화면을 못박는다",
+          "origin": "changed",
+          "summary": "용어집 거절 사유 줄이 출처를 계약이 정한다고 가리킨다",
           "reported_by": [
             {
               "inspector": "feature-analyzer-boundary",
@@ -82,20 +202,46 @@
           ],
           "carried_disposition": null,
           "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "직전 동결본과 같다"
+            "kind": "fixed",
+            "decision": "용어집 거절 사유 줄을 '뜻은 F01 contract.md의 거절 사유'로 바꿨다"
+          }
         }
       ]
     }
   ],
   "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
-  "not_applicable": {},
+  "not_applicable": [
+    "feature-analyzer-access: 엔드포인트별 '누가'와 F01-FR-017·018, openapi bearerAuth가 맞고 이번 diff가 건드리지 않음",
+    "feature-analyzer-access: 남의 것·없는 것은 같은 404, 비로그인은 401. 바뀐 것 없음",
+    "feature-analyzer-access: '거절 사유'는 '이 시도를 승인하지 않은 이유'로 한정돼 다른 결제의 사유가 보이지 않음(F01-SCN-067). 어느 답에서 가져오는지는 구현 저장소 몫",
+    "feature-analyzer-access: 운영자 알림의 받는 쪽은 운영자이고 새 엔드포인트 없음",
+    "feature-analyzer-access: 장바구니 빼기는 시간 약속만 바뀜",
+    "feature-analyzer-boundary: 직전 B2·B3 근거 그대로",
+    "feature-analyzer-boundary: 결제사 응답 전제·알림 채널·거절 사유 출처는 구현 저장소 몫",
+    "feature-analyzer-boundary: F06은 시간 없이 F01-FR-019를 가리킴",
+    "feature-analyzer-boundary: 1시간 알림·장바구니 결국은 밖에서 보이는 약속",
+    "feature-analyzer-boundary: 남은 결제사 답 언급은 돈의 약속",
+    "feature-analyzer-boundary: 구현 저장소 몫 세부",
+    "feature-analyzer-boundary: 직전 B2·B3 처리 그대로",
+    "feature-analyzer-promise: 확인 중 결제의 1시간 운영자 알림은 서버 혼자 지키고 PRD KR3와 같음",
+    "feature-analyzer-promise: 장바구니 빼기는 많아야 한 번·차례 처리·결제 완료 불변이 남음",
+    "feature-analyzer-promise: 운영자 알림 뒤 처리·채널, 결제사 답 분류는 구현 저장소 몫",
+    "feature-analyzer-promise: 거절 사유에서 빠진 두 줄은 표시 문구라 돈·데이터·권한에 닿지 않음. SCN-067은 '이 시도를' 정의로 남음",
+    "feature-analyzer-promise: 1시간 운영자 알림은 서버 혼자 지킴",
+    "feature-analyzer-promise: 실패 금지·늦은 승인 약속 유지",
+    "feature-analyzer-promise: 답 분류 시나리오 삭제는 구현 저장소 몫",
+    "feature-analyzer-promise: F02·F07과 충돌 없음",
+    "feature-analyzer-traceability: 직전 B1(5분 약속의 '처리에 오류가 없으면')은 문장이 없어져 풀림",
+    "feature-analyzer-traceability: B2·B3은 추적성 관점이 아니고 직전과 같음",
+    "feature-analyzer-traceability: 장바구니 시간 약속을 뺀 것은 사용자 원칙",
+    "feature-analyzer-traceability: 결제사 답 분류·거절 사유 출처는 구현 저장소 몫"
+  ],
   "coverage": [],
+  "closed_at": "2026-12-05T15:13:58.598745+09:00",
   "fingerprint": {
-    "spec.md": "f2bcde4128f2",
-    "scenarios.md": "a6de832b2bc5",
-    "contract.md": "15af952b2b96"
+    "spec.md": "7296ec34a9c0",
+    "scenarios.md": "58df67bf540e",
+    "contract.md": "7bb52fb1af4a"
   },
   "edited_after_review": {
     "files": [
@@ -103,7 +249,7 @@
       "scenarios.md",
       "spec.md"
     ],
-    "reason": "문장 다듬기",
-    "at": "2026-12-05T11:26:02.669180+09:00"
+    "reason": "검사 뒤 지적 반영과 사용자 결정(이중 환불 위험 가정, 환불 운영자 알림 약속), 문장 다듬기로 고쳤다. 사용자 확인 뒤 닫는다",
+    "at": "2026-12-05T15:13:58.598590+09:00"
   }
 }
