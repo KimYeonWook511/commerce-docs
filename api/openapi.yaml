@@ -1303,7 +1303,7 @@ components:
 
     RefundSummary:
       type: object
-      description: 환불 요약의 취소 환불이나 불성립 환불 하나. 합친 상태의 뜻은 F08 contract.md "상태값"
+      description: 환불 요약의 취소 환불이나 불성립 환불 하나. 금액의 뜻은 F08 contract.md "금액", 합친 상태의 뜻은 "상태값"
       required: [amount, status]
       properties:
         amount:
