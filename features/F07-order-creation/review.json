@@ -1,100 +1,23 @@
 {
-  "generated_at": "2026-12-05T13:28:56+09:00",
-  "closed_at": "2026-12-05T13:28:56.987719+09:00",
+  "generated_at": "2026-12-05T15:13:54+09:00",
   "inspectors": [
-    "feature-analyzer-traceability",
-    "feature-analyzer-promise",
     "feature-analyzer-access",
-    "feature-analyzer-boundary"
+    "feature-analyzer-boundary",
+    "feature-analyzer-promise",
+    "feature-analyzer-traceability"
   ],
   "findings": [],
-  "resolved_in_preclose": {
-    "feature-analyzer-promise": [
-      "P1"
-    ],
-    "feature-analyzer-boundary": [
-      "B1",
-      "B2"
-    ]
-  },
+  "resolved_in_preclose": [],
   "previous_rounds": [
     {
       "round": 1,
       "kind": "첫 회차",
       "findings": [
         {
-          "id": "T1",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "주문 생성의 판정 순서 중 5·6·7번이 함께 걸릴 때 어느 거부를 받는지 확인하는 시나리오가 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-traceability",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "판정 순서는 domain/order.md에 있던 표를 원문 그대로 옮겼고 직전 동결본에서도 겹침 시나리오는 SCN-014·028뿐이었다. 옮기기로 생긴 빈칸이 아니다"
-        },
-        {
-          "id": "T2",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "'식별'에 옮겨 온 멱등 키 종류 간 독립, 주문 멱등 키 비만료, 품목 순서 규칙에 요구도 시나리오도 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-traceability",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "domain/order.md 식별의 원문을 그대로 옮긴 것이고 직전 동결본에서도 시나리오가 없었다. 다음 F07 변경 때 정한다"
-        },
-        {
-          "id": "P1",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "화면 이동을 결과 약속으로 바꾸며 '이어서 하면 결제할 수 있다'에서 만료 시점 조건이 빠져 F07-SCN-020과 어긋난다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "F07-FR-017을 '이어서 하면 새 주문 없이 그 주문으로 결제를 이어 간다'로, F07-FR-018 첫 두 문장을 '새로 하기를 골라 기존 주문 포기가 받아들여지면 그 주문은 취소가 되고'로 합쳤다. 옛 문장(결제 화면으로 간다, 웹이 포기를 보낸다)과 같은 뜻이고 성공을 약속하지 않는다"
-          }
-        },
-        {
-          "id": "P2",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "진행 중인 주문 조회가 주문 생성 판정과 같은 상태를 곧바로 보인다는 약속이 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": "F07-v5.1 CC1 미룸",
-          "disposition": {
-            "kind": "deferred"
-          },
-          "deferred_reason": "F07-v5.1에서 같은 지적(CC1)을 업데이트 범위 밖으로 미뤘다. SCN-057·061은 옛 계약의 웹이 할 일을 그대로 옮긴 것이라 조회에 기대는 정도는 직전 동결본과 같다. 새 약속을 더하는 일이라 다음 F07 변경 때 정한다"
-        },
-        {
           "id": "B1",
           "severity": "CRITICAL",
           "origin": "changed",
-          "summary": "공통 처리에 맡긴 Edge Cases 줄이 F07-SCN-061과 F03-FR-009가 이미 정한 '보이는 화면'까지 구현 저장소에 맡긴다",
+          "summary": "F07-SCN-027이 이번에 지운 'F07-SCN-022의 시간'을 아직 가리켜 재고 복구 시점을 두 가지로 읽게 된다",
           "reported_by": [
             {
               "inspector": "feature-analyzer-boundary",
@@ -104,24 +27,41 @@
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "맡김 줄에서 '보이는 화면'을 빼고 F01과 같은 꼴로 '다시 보낼지와 횟수·간격'만 남겼다"
+            "decision": "F07-SCN-027의 'F07-SCN-022의 시간 안에'를 지웠다"
           }
         },
         {
-          "id": "B2",
+          "id": "P1",
           "severity": "MEDIUM",
-          "origin": "unchanged",
-          "summary": "화면 이동이 시나리오와 용어집에 남아 인터뷰에서 구현 저장소에 맡긴 '이어서 하기를 고른 뒤 가는 화면'과 부딪힌다",
+          "origin": "changed",
+          "summary": "주문 만료 재고의 시간 약속을 지웠는데 F07-SCN-027과 F07-FR-018이 아직 그 시간을 가리킨다",
           "reported_by": [
             {
-              "inspector": "feature-analyzer-boundary",
+              "inspector": "feature-analyzer-promise",
               "severity": "MEDIUM"
             }
           ],
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "F07-SCN-044를 '그 결제의 결과를 볼 수 있다'로, 용어집 '이어서 하기'를 '진행 중인 주문을 이어서 결제하거나 그 결제의 결과를 보는 것'으로 고쳤다. 이번에 만든 맡김 줄과 부딪혀 생긴 것이라 이번에 고친다"
+            "decision": "F07-SCN-027을 고치고 F07-FR-018을 '기존 주문 포기로 취소됐으면 이미 돌아와 있고, 주문 만료로 취소됐으면 F07-FR-012를 따른다'로 바꿨다"
+          }
+        },
+        {
+          "id": "T3",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "F07-SCN-027이 시간 문구를 뺀 F07-SCN-022의 시간을 가리킨다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F07-B1과 같이 고쳤다"
           }
         }
       ]
@@ -129,24 +69,37 @@
   ],
   "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
   "not_applicable": [
-    "닫기 전 회차: 요구·시나리오·계약 사슬 끊김 없음, openapi 일치. 미룬 T1·T2·P2 근거 그대로",
-    "닫기 전 회차: domain/order.md 불변식·전이 중 빠진 것 없음. P1은 FR-017 새 문장으로 풀림. P2 미룬 근거 유효",
-    "닫기 전 회차: 세 엔드포인트 로그인한 회원·자기 주문만, 판정 순서에서 주인 확인이 상태 판정보다 앞섬, 맡김 줄은 다시 보낼지만",
-    "닫기 전 회차: 맡김 줄은 다시 보낼지만, SCN-044·용어집 결과 꼴. SCN-039 결제 화면 표현은 MEDIUM 이하"
+    "feature-analyzer-access: 이번 변경은 호출 주체·소유 확인·응답 구분에 닿는 문장을 바꾸지 않았다",
+    "feature-analyzer-access: 세 엔드포인트의 누가가 F07-FR-015·openapi와 같다",
+    "feature-analyzer-access: 포기에서 남의 주문은 늘 ORDER_NOT_FOUND라 존재가 새지 않는다",
+    "feature-analyzer-access: 직전 미룬 T1·T2·P2는 접근 관점 밖",
+    "feature-analyzer-boundary: 머리말의 구현 spec 시간 대기는 나누는 선 5",
+    "feature-analyzer-boundary: '결국'에 기한 뒤 결과 없음은 사용자가 정함",
+    "feature-analyzer-boundary: F07-FR-018 '취소한 쪽의 시간'은 뜻이 통함(약속 검사는 고치기를 권함)",
+    "feature-analyzer-boundary: 직전 B1·B2 고친 상태 유지",
+    "feature-analyzer-boundary: 미룬 T1·T2·P2 관점 밖",
+    "feature-analyzer-promise: 만료 취소·재고 복구에 시간이 없는 것은 사용자가 정함",
+    "feature-analyzer-promise: 다른 플랫폼의 판정은 만료 시점에 묶여 혼자 지킬 수 있음",
+    "feature-analyzer-promise: 진입 조건·겹침 결과 그대로",
+    "feature-analyzer-promise: F01·F02와 충돌 없음",
+    "feature-analyzer-promise: 직전 P2 근거 그대로",
+    "feature-analyzer-traceability: 미룬 T1·T2 근거 그대로",
+    "feature-analyzer-traceability: 구현 저장소 몫 세부",
+    "feature-analyzer-traceability: F07-SCN-035 번호 공백"
   ],
   "coverage": [],
+  "closed_at": "2026-12-05T15:13:58.715463+09:00",
   "fingerprint": {
-    "spec.md": "99004922625a",
-    "scenarios.md": "4e2347c2a591",
-    "contract.md": "34969421c182"
+    "spec.md": "2386ca36f52e",
+    "scenarios.md": "81b1e524ea76",
+    "contract.md": "517cd24461ea"
   },
   "edited_after_review": {
     "files": [
-      "contract.md",
       "scenarios.md",
       "spec.md"
     ],
-    "reason": "마감 전 검사 지적 수정(이어 보기로 확인), 문장 다듬기",
-    "at": "2026-12-05T13:28:56.987558+09:00"
+    "reason": "검사 뒤 지적 반영과 사용자 결정(이중 환불 위험 가정, 환불 운영자 알림 약속), 문장 다듬기로 고쳤다. 사용자 확인 뒤 닫는다",
+    "at": "2026-12-05T15:13:58.715317+09:00"
   }
 }
