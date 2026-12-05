@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-05T11:25:14+09:00",
+  "closed_at": "2026-12-05T11:26:02.669348+09:00",
+  "inspectors": [
+    "feature-analyzer-traceability",
+    "feature-analyzer-promise",
+    "feature-analyzer-access",
+    "feature-analyzer-boundary"
+  ],
+  "findings": [],
+  "resolved_in_preclose": {
+    "feature-analyzer-promise": [
+      "P1"
+    ]
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "kind": "첫 회차",
+      "findings": [
+        {
+          "id": "P1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "domain/payment.md의 'FAILED·EXPIRED는 REJECTED로만 바뀐다'가 옮겨지지 않았다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-promise",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "F01-FR-016에 '실패와 중단인 시도는 받아들이지 않음으로만 바뀌며'를 더했다. 확인은 F01-SCN-027"
+          }
+        },
+        {
+          "id": "B1",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "장바구니 반영 5분 약속이 '처리에 오류가 없으면'이라는 서버 내부 조건에 걸려 있다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "계약 줄은 F01-FR-019의 직전 동결본 문장을 옮겨 적은 것이고 약속 자체는 바뀌지 않았다. 시간 약속의 조건을 바꾸는 것은 약속을 바꾸는 일이라 이번 옮기기 범위 밖이다"
+        },
+        {
+          "id": "B2",
+          "severity": "MEDIUM",
+          "origin": "changed",
+          "summary": "F01-FR-022가 승인 요청을 다시 보내는 계기를 정한다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "사용자가 정한 자동 재전송 금지(인터뷰 2026-12-01)이고 구매자에게 보이는 동작이다. 이번에는 '웹은'을 빼는 꼴만 바꿨고 뜻은 직전 동결본과 같다. 결과 꼴로 다시 쓰는 것은 다음 F01 변경 때 사용자와 정한다"
+        },
+        {
+          "id": "B3",
+          "severity": "LOW",
+          "origin": "unchanged",
+          "summary": "F01-SCN-061이 다시 결제하는 화면을 못박는다",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "deferred"
+          },
+          "deferred_reason": "직전 동결본과 같다"
+        }
+      ]
+    }
+  ],
+  "polish": "문장 다듬기에서 사용자가 고른 줄을 고쳤다(뜻은 바뀌지 않음)",
+  "not_applicable": {},
+  "coverage": [],
+  "fingerprint": {
+    "spec.md": "f2bcde4128f2",
+    "scenarios.md": "a6de832b2bc5",
+    "contract.md": "15af952b2b96"
+  },
+  "edited_after_review": {
+    "files": [
+      "contract.md",
+      "scenarios.md",
+      "spec.md"
+    ],
+    "reason": "문장 다듬기",
+    "at": "2026-12-05T11:26:02.669180+09:00"
+  }
+}
