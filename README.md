@@ -12,8 +12,6 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 | `prd/<영역>.md` | 영역 PRD. 예: `prd/purchase.md` 구매 |
 | `features/index.md` | 기능 목록, 기능 사이의 경계, 기능별 최신 버전 |
 | `features/F01-<slug>/` | 기능 spec 하나: 요구·시나리오·계약 |
-| `domain/` | 엔티티별 식별·상태·전이·불변식. 여러 기능이 함께 따른다 |
-| `domain/README.md` | 구현 저장소가 따를 규칙. 기능 spec을 가져갈 때 함께 복사된다 |
 | `glossary.md` | 용어집 |
 | `api/openapi.yaml` | API 형태 |
 | `adr/` | 여러 플랫폼에 걸친 결정. [adr/README.md](adr/README.md) 참고 |
@@ -26,7 +24,7 @@ commerce 쇼핑몰에서 **무엇을 만들지** 정하는 저장소다. PRD를 
 
 ## spec의 이름
 
-"spec"이라고만 쓰지 않고 아래 이름으로 가른다. 이 저장소에는 기능 spec만 있다. 구현 저장소에는 `domain/README.md`로 함께 전해진다.
+"spec"이라고만 쓰지 않고 아래 이름으로 가른다. 이 저장소에는 기능 spec만 있다.
 
 | 이름 | 어디에 | 정하는 것 | skill |
 | --- | --- | --- | --- |
@@ -45,11 +43,11 @@ flowchart TD
     subgraph SPEC["3. 기능 spec 확정 · features/F01-slug/"]
         subgraph S1["명세"]
             direction LR
-            A["인터뷰"] --> B["명세 작성"] --> C["모호함 해소"] --> D["시나리오"] --> E["기능 spec 검사"]
+            A["인터뷰"] --> B["명세 작성"] --> C["모호함 해소"] --> D["시나리오"]
         end
         subgraph S2["계약"]
             direction LR
-            G["도메인 확정"] --> H["계약 작성"] --> K["계약 검사"]
+            H["계약 작성"] --> K["검사"]
         end
         S1 --> S2
     end
@@ -63,7 +61,7 @@ flowchart TD
 | --- | --- | --- | --- |
 | 1. PRD | PRD를 쓰고 크게 고친 뒤에는 가정과 실패 위험을 점검한다 | `prd/` | `/pm-execution:create-prd`, `/pm-execution:strategy-red-team`, `/pm-execution:pre-mortem`, `/humanize-korean:humanize-korean` |
 | 2. 기능 나누기 | PRD 항목을 기능에 대응시키고 기능 사이의 경계를 정한다 | `features/index.md` | `/spec-harness:feature` |
-| 3. 기능 spec 확정 | 요구·시나리오·계약을 쓰고 검사한다 | `features/F01-<slug>/`, `domain/`, `glossary.md`, `api/openapi.yaml`, `adr/` | `/spec-harness:feature` |
+| 3. 기능 spec 확정 | 요구·시나리오·계약을 쓰고 검사한다 | `features/F01-<slug>/`, `glossary.md`, `api/openapi.yaml`, `adr/` | `/spec-harness:feature` |
 | 4. 동결 | 확정한 기능 spec에 태그를 붙인다 | 태그 `F01-v1`, `CHANGELOG.md` | `/spec-harness:feature` |
 | 5. 변경 | 동결한 기능 spec을 고쳐 새 버전으로 동결한다. major·minor를 가르는 규칙은 `/spec-harness:feature`가 정한다 | 새 태그, `CHANGELOG.md` | `/spec-harness:feature` |
 
