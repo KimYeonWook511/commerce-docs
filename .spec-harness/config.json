@@ -2,5 +2,5 @@
   "workspace": {
     "types": ["prd", "spec", "docs", "chore"]
   },
-  "plugin_version": "11.1.0"
+  "plugin_version": "11.2.0"
 }
