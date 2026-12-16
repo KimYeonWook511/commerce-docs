@@ -1,305 +1,166 @@
 {
-  "generated_at": "2026-12-15T01:04:48+09:00",
+  "generated_at": "2026-12-17T00:03:52+09:00",
+  "closed_at": "2026-12-17T00:09:16.871004+09:00",
   "inspectors": [
-    "feature-analyzer-access",
-    "feature-analyzer-boundary",
-    "feature-analyzer-promise",
-    "feature-analyzer-traceability"
+    "traceability",
+    "promise",
+    "access",
+    "boundary"
   ],
   "findings": [],
   "previous_rounds": [
     {
       "round": 1,
-      "kind": "첫 회차",
+      "kind": "첫 회차 + 이어 보기",
       "findings": [
         {
-          "id": "P1",
+          "id": "B1",
+          "category": "저장소 규칙(platform-boundary) + 나누는 선 5",
           "severity": "CRITICAL",
-          "origin": null,
-          "summary": "상점관리자에서 일부가 직접 취소된 돈이 다시 환불로 한 번 더 나가는 것을 막는 약속이 없다",
+          "location": "features/F02-card-refund/spec.md#F02-FR-016, F02-SC-008; scenarios.md#F02-SCN-039, F02-SCN-049, F02-SCN-050; contract.md '상태값' NOT_COMPLETED",
+          "summary": "결제사 회복 뒤 운영자 환불이 바로 완료되지 않는 드문 두 경우를 서버의 처리 방법(같은 취소 요청 표시로 다시 보내기, 답 기록 전 멈춤, 오류 답 분류, 서버가 정한 시간)째로 약속에 넣었다",
+          "scenario": "서버가 취소를 보내기 전에 보냈다는 기록을 먼저 남기도록 만들면 결제사 오류 답과 서버 멈춤이 겹친 환불의 첫 운영자 환불을 곧바로 완료할 수 있다. F02-FR-011·F02-SC-008은 지키지만 불변 F02-SCN-050의 '진행 중, 새 취소 없음' 테스트가 실패해, 서버는 기능 spec이 적은 내부 방법을 따르거나 F02 버전을 올려야 한다",
+          "conditions": 1,
+          "recommendation_kind": "weaken",
+          "recommendation": "단순한 약속 하나로 줄인다: 결제사 회복 뒤의 운영자 환불은 새 취소 없이 진행 중을 돌려줄 수 있고, 다시 운영자 환불하면 결국 완료되며 그 환불의 결제사 취소는 많아야 하나다. F02-SCN-049·050은 이 약속의 시나리오 하나로 합치고, 처리 방법·오류 답 분류·기다리는 시간은 구현 저장소에 맡긴다",
+          "same_kind": [
+            "F02-SCN-049·F02-SC-008의 '결제사가 오류로 답한'과 '서버가 정한 시간'",
+            "contract.md NOT_COMPLETED에 더한 경우",
+            "F02-SCN-039의 'F02-SCN-049·F02-SCN-050의 경우가 아니면'"
+          ],
+          "external": null,
+          "origin": "changed",
           "reported_by": [
             {
-              "inspector": "feature-analyzer-promise",
+              "inspector": "boundary",
               "severity": "CRITICAL"
             }
           ],
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "사용자가 정한 대로 그 결제에 서버가 보내지 않은 취소가 있으면 다시 환불이 취소를 보내지 않고 목록에 남긴다(F02-FR-016, F02-SCN-048). 서버가 처음 보내거나 1시간 안에 스스로 다시 보내는 취소는 받아들인 위험으로 가정에 적었다"
+            "decision": "사용자가 A를 골랐다: 약속을 '결제사 회복 뒤에도 운영자 환불은 진행 중일 수 있지만 되풀이하면 결국 완료되고 그 환불의 결제사 취소는 많아야 하나' 하나로 줄이고(F02-FR-016, F02-SC-008, F02-SCN-039), F02-SCN-049·050과 contract.md NOT_COMPLETED에 더한 경우를 뺐다. 처리 방법·기다리는 시간은 구현 저장소에 맡긴다. 이유: platform-boundary.md 14행"
           }
         },
         {
-          "id": "P2",
-          "severity": "HIGH",
-          "origin": null,
-          "summary": "거절이 풀린 환불을 다시 환불하면 완료된다는 약속과 시나리오가 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "HIGH"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "F02-SC-008과 F02-SCN-039의 조건을 장애나 거절로 넓혔다. 운영자가 결제사에 문의해 풀리면 다시 환불한다는 사용자의 결정을 따랐다"
-          }
-        },
-        {
-          "id": "P3",
-          "severity": "HIGH",
-          "origin": null,
-          "summary": "다시 환불 도중 서버가 멈춘 환불을 다시 환불할 수 있는지 정해지지 않았다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "HIGH"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "완료되지 않으면 목록에 남아 다시 요청할 수 있다는 사용자의 결정을 서버가 멈춘 때에도 적용해 F02-FR-016, 계약 요청 규칙, F02-SCN-047에 적었다. 겹친 요청은 마지막으로 정해진 이유를 받는다"
-          }
-        },
-        {
-          "id": "P4",
-          "severity": "HIGH",
-          "origin": null,
-          "summary": "다시 환불하기 전에 상점관리자에 새 취소가 생기지 않는다는 시나리오는 서버가 혼자 지킬 수 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "HIGH"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "F02-SCN-018과 F02-SCN-040을 서버가 취소를 보내지 않고 그 환불의 취소는 많아야 하나라는 것으로 낮췄다"
-          }
-        },
-        {
-          "id": "TR1",
-          "severity": "HIGH",
-          "origin": null,
-          "summary": "REFUND_NOT_FOUND와 REFUND_NOT_RETRYABLE이 openapi 오류 코드 목록에 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-traceability",
-              "severity": "HIGH"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "openapi의 오류 코드 목록에 두 코드를 더했다"
-          }
-        },
-        {
-          "id": "P5",
+          "id": "P1",
+          "category": "받는 쪽이 혼자 지킬 수 없는 약속",
           "severity": "MEDIUM",
-          "origin": null,
-          "summary": "결제사가 성립한 취소를 조회에 늦게 보이면 두 번 취소될 수 있다는 전제가 가정에 없다",
+          "location": "features/F02-card-refund/scenarios.md#F02-SCN-050",
+          "summary": "오류 답을 잃은 환불의 첫 운영자 환불이 반드시 진행 중이고 새 취소가 없다는 불변 약속이 결제사의 같은 취소 요청 처리(오류 응답 보관, 15일 기한)에 기댄다",
+          "scenario": "오류 답을 잃은 환불을 처음 요청한 날부터 15일이 지나 운영자 환불하면 결제사가 새 취소로 처리해 완료와 새 취소 하나가 보여 F02-SCN-050과 어긋난다. 돈은 한 번만 나간다",
+          "conditions": 2,
+          "recommendation_kind": "weaken",
+          "recommendation": "첫 운영자 환불의 결과는 약속하지 않고 서버가 F02-FR-011로 혼자 지키는 결과만 불변으로 둔다",
+          "same_kind": [
+            "F02-FR-016 '결제사가 그 오류를 다시 돌려줄 수 있다'",
+            "interview.md F02-v8 확정"
+          ],
+          "external": "가정",
+          "origin": "changed",
           "reported_by": [
             {
-              "inspector": "feature-analyzer-promise",
+              "inspector": "promise",
               "severity": "MEDIUM"
             }
           ],
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "받아들인 위험으로 가정에 적었다. 늦게 보이는지는 결제사 문서로 확인하지 못했다"
+            "decision": "사용자가 A를 골랐다: 약속을 '결제사 회복 뒤에도 운영자 환불은 진행 중일 수 있지만 되풀이하면 결국 완료되고 그 환불의 결제사 취소는 많아야 하나' 하나로 줄이고(F02-FR-016, F02-SC-008, F02-SCN-039), F02-SCN-049·050과 contract.md NOT_COMPLETED에 더한 경우를 뺐다. 처리 방법·기다리는 시간은 구현 저장소에 맡긴다. 이유: platform-boundary.md 14행"
           }
         },
         {
-          "id": "P6",
+          "id": "T1",
+          "category": "완료 기준이 요구보다 더 약속함",
           "severity": "MEDIUM",
-          "origin": null,
-          "summary": "이 환불의 취소인지 가를 수 없어 끝나지 않는 환불이 받아들인 한계에 없다",
+          "location": "features/F02-card-refund/spec.md#F02-FR-016, F02-SC-008; scenarios.md#F02-SCN-049, F02-SCN-050",
+          "summary": "시간이 지나 다시 운영자 환불하면 완료된다는 약속이 완료 기준과 시나리오에만 있고 F02-FR-016에는 없다",
+          "scenario": "오류 답을 잃은 환불을 시간이 지나 다시 운영자 환불해도 진행 중이면 F02-FR-016으로는 위반이 아니지만 F02-SC-008·F02-SCN-050으로는 실패다",
+          "conditions": 2,
+          "recommendation_kind": "add",
+          "recommendation": "F02-FR-016에 다시 운영자 환불하면 완료된다는 문장을 더한다",
+          "same_kind": [
+            "F02-SCN-049"
+          ],
+          "external": null,
+          "origin": "changed",
           "reported_by": [
             {
-              "inspector": "feature-analyzer-promise",
+              "inspector": "traceability",
               "severity": "MEDIUM"
             }
           ],
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "가정의 끝나지 않는 환불에 더했다"
+            "decision": "사용자가 A를 골랐다: 약속을 '결제사 회복 뒤에도 운영자 환불은 진행 중일 수 있지만 되풀이하면 결국 완료되고 그 환불의 결제사 취소는 많아야 하나' 하나로 줄이고(F02-FR-016, F02-SC-008, F02-SCN-039), F02-SCN-049·050과 contract.md NOT_COMPLETED에 더한 경우를 뺐다. 처리 방법·기다리는 시간은 구현 저장소에 맡긴다. 이유: platform-boundary.md 14행"
           }
         },
         {
-          "id": "B1",
-          "severity": "MEDIUM",
-          "origin": null,
-          "summary": "다시 환불하면 완료된다는 약속이 결제사가 답하지 않을 때의 결과와 부딪힌다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            },
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "LOW"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "F02-FR-007, 계약 반영 지연, 시나리오 머리말을 결제사의 취소가 성립한 것을 확인했을 때로 좁혔다(P7과 같은 지적)"
-          }
-        },
-        {
-          "id": "B2",
-          "severity": "MEDIUM",
-          "origin": null,
-          "summary": "다시 환불을 처리하는 동안 또 온 요청의 응답이 두 가지로 읽힌다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "계약 식별에 다시 환불을 처리하는 동안에도 사람이 처리해야 하는 환불이라고 적고 F02-SCN-041에 응답을 더했다"
-          }
-        },
-        {
-          "id": "B3",
-          "severity": "MEDIUM",
-          "origin": null,
-          "summary": "F02-FR-016이 서버의 처리 순서와 보내는 횟수를 정한다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "rejected",
-            "reason": "어떤 조건이면 취소가 나가지 않는지는 결제사 상점관리자에서 돈으로 드러나는 금지 약속이다. 먼저 확인하고 한 번만 보내는 것은 사용자가 정했다"
-          }
-        },
-        {
-          "id": "B4",
-          "severity": "MEDIUM",
-          "origin": null,
-          "summary": "끝나지 않는 환불을 받아들인 결정이 환불은 반드시 끝난다는 구매 PRD의 가정과 어긋난다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "사용자가 정한 대로 prd/purchase.md 5절의 가정을 이번에 함께 고쳤다"
-          }
-        },
-        {
-          "id": "B5",
+          "id": "T2",
+          "category": "지운 약속을 근거로 한 기록이 남음",
           "severity": "LOW",
-          "origin": null,
-          "summary": "사람이 처리 목록의 totalCount가 무엇을 센 값인지 없다",
+          "location": "features/F02-card-refund/interview.md#Session 2026-12-16",
+          "summary": "서버가 정한 시간 때문에 보내지 않은 경우의 이유를 NOT_COMPLETED로 정했다는 기록이 남았는데 그 경우가 계약에서 지워졌다",
+          "scenario": "다음 변경 담당자가 그 경우가 아직 약속인 줄 안다",
+          "conditions": 1,
+          "recommendation_kind": "remove",
+          "recommendation": "그 정한 것 기록을 지운다",
+          "same_kind": [],
+          "external": null,
+          "origin": "changed",
           "reported_by": [
             {
-              "inspector": "feature-analyzer-boundary",
+              "inspector": "traceability",
               "severity": "LOW"
             }
           ],
           "carried_disposition": null,
           "disposition": {
             "kind": "fixed",
-            "decision": "용어집에 전체 환불 수를 더하고 openapi 설명을 맞췄다"
+            "decision": "정한 것 기록을 지웠다. 저장소 규칙 '없어진 단계·옛 이름을 남기지 않는다'"
           }
         }
+      ],
+      "resolved": [
+        "B1",
+        "P1",
+        "T1"
       ]
     },
     {
       "round": 2,
-      "kind": "이어 보기",
-      "findings": [
-        {
-          "id": "P8",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "이 환불의 취소가 이미 성립했는데 상점관리자에서 직접 취소한 것도 있으면 완료인지 진행 중인지 어긋난다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-promise",
-              "severity": "MEDIUM"
-            },
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "이미 성립했는지를 먼저 본다는 사용자의 결정대로 F02-SCN-048과 가정을 이 환불의 취소가 성립하지 않은 경우로 좁히고, F02-SCN-039와 F02-SC-008에 서버가 보내지 않은 취소가 없는 결제라는 조건을 더했다(B6과 같은 지적)"
-          }
-        },
-        {
-          "id": "B7",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "환불 하나는 많아야 한 번 취소된다는 약속과 두 번 나갈 수 있다는 가정이 부딪힌다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "늦게 드러나는 위험을 결제사가 오류로 답했거나 15일이 지난 취소로 좁히고 F02-FR-011이 지켜지지 않을 수 있다고 적었다"
-          }
-        },
-        {
-          "id": "B8",
-          "severity": "MEDIUM",
-          "origin": "changed",
-          "summary": "서버가 취소를 보내지 않는다는 결과를 적힌 관찰 지점에서 확인할 수 없다",
-          "reported_by": [
-            {
-              "inspector": "feature-analyzer-boundary",
-              "severity": "MEDIUM"
-            }
-          ],
-          "carried_disposition": null,
-          "disposition": {
-            "kind": "fixed",
-            "decision": "F02-SCN-018과 F02-SCN-040에 취소가 결제사에 닿지 않았거나 거절됐으면 상점관리자에 새 취소가 생기지 않는다고 더했다"
-          }
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "kind": "닫기 전",
-      "findings": []
+      "kind": "닫기 전 회차",
+      "findings": [],
+      "resolved": []
     }
   ],
   "not_applicable": {
-    "feature-analyzer-access": [
-      "취소는 자기 주문만, 목록과 다시 환불은 운영자만으로 spec·계약·openapi가 같고 남의 환불이 드러나는 경로가 없다"
+    "access": [
+      "이번 변경은 호출 주체·판정 순서·오류 코드를 바꾸지 않는다. 운영자 판정이 환불 존재 판정보다 먼저라 권한 없는 호출에 환불이 있는지 새지 않는다(F02-SCN-044)"
+    ],
+    "traceability": [
+      "모든 요구·완료 기준에 시나리오가 있고 contract.md와 openapi가 같은 말을 한다"
+    ],
+    "promise": [
+      "같은 값을 바꾸는 F01·F05·F07과 부딪히지 않는다",
+      "기다리는 시간의 값은 구현 저장소 몫이고 돈은 F02-FR-011이 결과로 묶는다"
+    ],
+    "boundary": [
+      "이름 바꾸기는 필드·오류 코드·경로가 그대로라 경계의 모양이 바뀌지 않는다",
+      "상대 플랫폼의 동작을 요구하는 문장이 없다"
+    ],
+    "closing_round": [
+      "닫기 전 회차 검사관 넷(추적성·약속·접근·경계) 모두 CRITICAL·HIGH 없음"
     ]
   },
+  "clarify_decisions": [],
   "fingerprint": {
-    "spec.md": "6d4c0bb5da3b",
-    "scenarios.md": "ca6c128ec209",
-    "contract.md": "3547b763b2c3"
+    "spec.md": "6db75cb7a719",
+    "scenarios.md": "7ace1e4a7e40",
+    "contract.md": "a870e9eba9a5"
   },
-  "closed_at": "2026-12-15T01:04:48.698121+09:00",
   "edited_after_review": {
     "files": [
       "contract.md",
@@ -307,6 +168,6 @@
       "spec.md"
     ],
     "reason": "문장 다듬기",
-    "at": "2026-12-15T01:04:48.697932+09:00"
+    "at": "2026-12-17T00:09:16.865199+09:00"
   }
 }
