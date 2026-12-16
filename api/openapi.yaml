@@ -715,7 +715,7 @@ paths:
 
   /admin/refunds:
     get:
-      summary: 사람이 처리 목록
+      summary: 운영자 환불 대상 목록
       description: F02 contract.md "엔드포인트"
       operationId: getReviewRefunds
       security:
@@ -724,7 +724,7 @@ paths:
         - $ref: '#/components/parameters/ReviewRefundPageNumber'
       responses:
         '200':
-          description: 사람이 처리해야 하는 환불의 한 페이지. 환불이 열린 순서
+          description: 운영자 환불 대상의 한 페이지. 환불이 열린 순서
           content:
             application/json:
               schema:
@@ -740,7 +740,7 @@ paths:
 
   /admin/refunds/{refundId}/retry:
     post:
-      summary: 다시 환불
+      summary: 운영자 환불
       description: F02 contract.md "엔드포인트"
       operationId: retryRefund
       security:
@@ -756,7 +756,7 @@ paths:
             minimum: 1
       responses:
         '200':
-          description: 다시 환불한 결과. 완료되지 않았어도 200이다
+          description: 운영자 환불 요청의 결과. 완료되지 않았어도 200이다
           content:
             application/json:
               schema:
@@ -1368,7 +1368,7 @@ components:
 
     RefundReviewReason:
       type: string
-      description: 사람이 처리하는 이유. 뜻은 F02 contract.md "상태값"
+      description: 운영자 환불 대상인 이유. 뜻은 F02 contract.md "상태값"
       enum: [NOT_COMPLETED, PG_REJECTED]
 
     ReviewRefund:
@@ -1442,7 +1442,7 @@ components:
         refundStatus:
           $ref: '#/components/schemas/RefundStatus'
         reviewReason:
-          description: 사람이 처리하는 이유. 환불 완료면 null이다
+          description: 운영자 환불 대상인 이유. 환불 완료면 null이다
           oneOf:
             - type: 'null'
             - $ref: '#/components/schemas/RefundReviewReason'
