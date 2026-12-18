@@ -1,54 +1,345 @@
 {
-  "generated_at": "2026-12-15T01:13:02+09:00",
+  "generated_at": "2026-12-19T03:16:31+09:00",
   "inspectors": [
     "feature-analyzer-access",
     "feature-analyzer-boundary",
     "feature-analyzer-promise",
     "feature-analyzer-traceability"
   ],
-  "findings": [
+  "findings": [],
+  "not_applicable": {
+    "feature-analyzer-access": [
+      "호출 주체·판별 수단·남의 데이터 경로·목록 소유자 거르기·엔드포인트 '누가' 모두 해당 없음. 이번 이름 바꿈은 접근 경계에 영향 없음(RefundSummary는 금액과 상태만)"
+    ],
+    "feature-analyzer-promise": [
+      "F02-v8과 충돌 없음: F08-SCN-011은 운영자 환불로 완료가 되는 것을 조건으로 걸 뿐 한 번에 완료된다고 약속하지 않는다",
+      "끝내 완료되지 않는 환불은 환불 진행 중으로 보일 뿐이라 F02와 어긋나지 않는다",
+      "동시 요청·되돌릴 수 없는 결과·유동 표시 모두 해당 없음"
+    ],
+    "feature-analyzer-traceability": [
+      "INTERNAL_ERROR의 시나리오 없음은 공통 처리 몫",
+      "interview.md의 옛 이름은 기록이라 발견 아님"
+    ],
+    "feature-analyzer-boundary": [
+      "이번 변경은 glossary 이름 그대로이고 F02 계약 PENDING 뜻과 맞다",
+      "상대 플랫폼 동작 요구·나누는 선 5 침범 없음",
+      "F08-SCN-031은 정상 경로가 있어 일부러 만든 흐름 위반 아님"
+    ]
+  },
+  "coverage": [
     {
-      "id": "P1",
-      "severity": "MEDIUM",
-      "origin": "unchanged",
-      "location": "spec.md#F08-FR-002",
-      "summary": "구매자의 요청 없이 바뀐 환불 요약이 언제부터 주문 내역에 보이는지 약속이 없다",
-      "reported_by": [
-        {
-          "inspector": "feature-analyzer-promise",
-          "severity": "MEDIUM"
-        }
+      "key": "F08-FR-001",
+      "scenarios": [
+        "F08-SCN-001",
+        "F08-SCN-022",
+        "F08-SCN-026"
       ],
-      "carried_disposition": null,
-      "disposition": {
-        "kind": "fixed",
-        "decision": "사용자가 정한 대로 환불 요약도 바뀌면 다음 조회부터 바뀐 대로 보인다고 F08-FR-002와 F08-SCN-011에 적었다"
+      "note": ""
+    },
+    {
+      "key": "F08-FR-002",
+      "scenarios": [
+        "F08-SCN-001",
+        "F08-SCN-002",
+        "F08-SCN-003",
+        "F08-SCN-004",
+        "F08-SCN-005",
+        "F08-SCN-006",
+        "F08-SCN-007",
+        "F08-SCN-011",
+        "F08-SCN-020"
+      ],
+      "note": "반영 지연 표에 구매자 요청 없이 바뀐 구분·환불 요약 행 추가"
+    },
+    {
+      "key": "F08-FR-003",
+      "scenarios": [
+        "F08-SCN-005",
+        "F08-SCN-013",
+        "F08-SCN-026"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-FR-004",
+      "scenarios": [
+        "F08-SCN-007",
+        "F08-SCN-008",
+        "F08-SCN-009",
+        "F08-SCN-010",
+        "F08-SCN-011",
+        "F08-SCN-012",
+        "F08-SCN-013",
+        "F08-SCN-027"
+      ],
+      "note": "F08-SCN-011이 이번 변경"
+    },
+    {
+      "key": "F08-FR-005",
+      "scenarios": [
+        "F08-SCN-014",
+        "F08-SCN-015",
+        "F08-SCN-016"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-FR-006",
+      "scenarios": [
+        "F08-SCN-017"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-FR-007",
+      "scenarios": [
+        "F08-SCN-002",
+        "F08-SCN-018",
+        "F08-SCN-019",
+        "F08-SCN-029",
+        "F08-SCN-031"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-FR-008",
+      "scenarios": [
+        "F08-SCN-020",
+        "F08-SCN-021",
+        "F08-SCN-027",
+        "F08-SCN-028"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-FR-009",
+      "scenarios": [
+        "F08-SCN-022",
+        "F08-SCN-023",
+        "F08-SCN-024",
+        "F08-SCN-029"
+      ],
+      "note": "F08-SCN-030 삭제. 거부는 F08-SCN-024가 API 응답으로 확인한다"
+    },
+    {
+      "key": "F08-FR-010",
+      "scenarios": [
+        "F08-SCN-025"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-001",
+      "scenarios": [
+        "F08-SCN-001",
+        "F08-SCN-002",
+        "F08-SCN-003",
+        "F08-SCN-004",
+        "F08-SCN-005",
+        "F08-SCN-006",
+        "F08-SCN-007",
+        "F08-SCN-020"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-002",
+      "scenarios": [
+        "F08-SCN-006",
+        "F08-SCN-007",
+        "F08-SCN-009",
+        "F08-SCN-010",
+        "F08-SCN-012",
+        "F08-SCN-028"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-003",
+      "scenarios": [
+        "F08-SCN-015"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-004",
+      "scenarios": [
+        "F08-SCN-018",
+        "F08-SCN-019",
+        "F08-SCN-031"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-005",
+      "scenarios": [
+        "F08-SCN-022",
+        "F08-SCN-023"
+      ],
+      "note": ""
+    },
+    {
+      "key": "F08-SC-006",
+      "scenarios": [
+        "F08-SCN-013"
+      ],
+      "note": ""
+    }
+  ],
+  "fingerprint": {
+    "spec.md": "4c4f87b6969f",
+    "scenarios.md": "f408460cd165",
+    "contract.md": "4c410635ac6c"
+  },
+  "previous_rounds": [
+    {
+      "round": 1,
+      "kind": "첫 회차",
+      "findings": [
+        {
+          "id": "B1",
+          "category": "규칙 위반: conventions/deliberate-flow.md",
+          "severity": "CRITICAL",
+          "location": "features/F08-order-history/scenarios.md#F08-SCN-030",
+          "summary": "회원이 요청 값을 바꿔야만 생기는 입력 제약 위반에 화면 결과(요청이 잘못됐다고 보인다)를 약속한다",
+          "scenario": "회원이 주문 상세 주소의 주문 번호를 abc로 고쳐 연다 → 웹이 400을 공통 처리로 다뤄 일반 오류 화면을 보이거나 목록으로 보낸다 → 저장소 규칙상 받아들일 결과인데 F08-SCN-030 위반이 돼 버그로 보고되고 기능 변경을 거쳐야 한다",
+          "conditions": 1,
+          "evidence": "scenarios.md F08-SCN-030, conventions/deliberate-flow.md 규칙 2·3번째 줄",
+          "same_kind": [],
+          "recommendation_kind": "remove",
+          "recommendation": "F08-SCN-030을 빼고 처리는 인터뷰 기록의 '## 구현 저장소에 맡김'에 둔다. API 응답 약속 F08-SCN-024는 그대로 둔다",
+          "external": null,
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "CRITICAL"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "decided",
+            "decision": "F08-SCN-030(입력 제약 위반 거부의 화면 결과)을 뺀다. 거부 자체는 F08-SCN-024가 API 응답으로 약속하고, 화면 처리는 인터뷰 기록의 '## 구현 저장소에 맡김'에 이미 있다",
+            "reason": "입력 제약 위반은 회원이 요청 값을 바꿔야만 생긴다. 이어 볼 위치는 서버가 만들고, 주문 번호는 목록에서 온다. 저장소 규칙은 이런 흐름에서 돈·데이터·권한에 피해가 없다는 것만 약속하라고 한다. 남기는 안은 규칙을 어기고, 빼는 안은 유동 시나리오 하나를 지우는 것이라 되돌리기 쉽다",
+            "evidence": [
+              {
+                "source": "conventions/deliberate-flow.md:11",
+                "quote": "이런 흐름에서는 돈·데이터·권한에 피해가 없다는 것만 약속한다."
+              },
+              {
+                "source": "conventions/deliberate-flow.md:12",
+                "quote": "그 회원 자신만 불편해지는 결과는 묻지 않고 받아들인다."
+              },
+              {
+                "source": "features/F08-order-history/contract.md",
+                "quote": "이어 볼 위치의 값은 서버가 만들고 뜻을 정한다"
+              },
+              {
+                "source": "features/F08-order-history/interview.md",
+                "quote": "입력 제약을 어겼다는 거부면 같은 요청을 저절로 다시 보내지 않고"
+              }
+            ],
+            "relies_on": [
+              "입력 제약 위반은 화면을 정상적으로 써서는 생기지 않는다",
+              "F08-SCN-024가 거부를 API 응답으로 약속한다"
+            ],
+            "money_data": false,
+            "decided_at": "2026-12-19T03:16:31+09:00",
+            "rechecked_at": "2026-12-19T03:22:07+09:00",
+            "confirmed_at": "2026-12-19T03:23:09.604811+09:00"
+          }
+        },
+        {
+          "id": "B2",
+          "category": "충돌하는 요구",
+          "severity": "MEDIUM",
+          "location": "features/F08-order-history/spec.md#Edge Cases, features/F08-order-history/scenarios.md#F08-SCN-029",
+          "summary": "로그인 필요 응답 뒤 목록 조회를 다시 보낼지를 공통 처리에 맡기면서, 다시 로그인한 뒤 목록은 처음부터라고 따로 약속한다",
+          "scenario": "목록 두 번째 묶음을 불러오다 로그인 필요 응답 → 다시 로그인 → 공통 처리가 이어 볼 위치를 실은 조회를 다시 보내 첫 묶음 뒤에 붙인다 → F08-SCN-029 위반",
+          "conditions": 2,
+          "same_kind": [],
+          "recommendation_kind": "weaken",
+          "recommendation": "Edge Cases의 공통 처리 줄에서 로그인 필요 응답을 받은 목록 조회를 빼거나, F08-SCN-029를 뺀다",
+          "external": null,
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-boundary",
+              "severity": "MEDIUM"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "사용자 결정: Edge Cases의 공통 처리 줄에서 로그인 필요 응답을 받은 목록 조회를 빼 F08-SCN-029와 겹치지 않게 한다"
+          }
+        },
+        {
+          "id": "T1",
+          "category": "계약 반영 지연 누락",
+          "severity": "LOW",
+          "location": "features/F08-order-history/contract.md#반영 지연",
+          "summary": "구매자 요청 없이 바뀐 환불 상태(운영자 환불 완료 등)가 보이는 시점이 계약의 반영 지연 표에 없다",
+          "scenario": "약속은 F08-FR-002와 F08-SCN-011에 있어 구현이 갈릴 실패 시나리오는 없다",
+          "conditions": 1,
+          "same_kind": [],
+          "recommendation_kind": "add",
+          "recommendation": "반영 지연 표에 구매자 요청 없이 바뀐 구분·환불 요약이 다음 조회부터 보인다는 행을 더한다",
+          "external": null,
+          "origin": "unchanged",
+          "reported_by": [
+            {
+              "inspector": "feature-analyzer-traceability",
+              "severity": "LOW"
+            }
+          ],
+          "carried_disposition": null,
+          "disposition": {
+            "kind": "fixed",
+            "decision": "사용자 결정: 반영 지연 표에 구매자 요청 없이 바뀐 구분과 환불 요약이 바뀐 뒤 조회부터 보인다는 행을 더한다(F08-FR-002, F08-SCN-011)"
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "kind": "이어 보기",
+      "findings": [],
+      "resolved": {
+        "feature-analyzer-boundary": [
+          "B1",
+          "B2"
+        ],
+        "feature-analyzer-traceability": [
+          "T1"
+        ]
       }
     }
   ],
-  "not_applicable": {
-    "feature-analyzer-access": [
-      "목록과 주문 상세는 로그인한 회원의 자기 주문만 보이고, 바뀐 F08-SCN-011로 새 권한이나 새로 드러나는 값이 없다"
+  "closing_round": {
+    "round": 3,
+    "kind": "닫기 전",
+    "inspectors": [
+      "feature-analyzer-access",
+      "feature-analyzer-boundary",
+      "feature-analyzer-promise",
+      "feature-analyzer-traceability"
     ],
-    "feature-analyzer-boundary": [
-      "바뀐 F08-SCN-011은 조회 응답에서 확인되는 결과이고 F02-v7의 다시 환불·환불 완료와 맞는다"
-    ],
-    "feature-analyzer-traceability": [
-      "요구 10개와 완료 기준 6개에 모두 시나리오가 있고 계약과 openapi가 같은 말을 한다"
-    ]
+    "findings": [],
+    "resolved": {
+      "feature-analyzer-boundary": [
+        "B1",
+        "B2"
+      ]
+    }
   },
-  "fingerprint": {
-    "spec.md": "97d18ed2317f",
-    "scenarios.md": "01566e93d81d",
-    "contract.md": "ca195090e429"
-  },
-  "closed_at": "2026-12-15T01:14:01.871245+09:00",
+  "closed_at": "2026-12-19T03:23:09.671268+09:00",
   "edited_after_review": {
     "files": [
-      "scenarios.md",
+      "contract.md",
       "spec.md"
     ],
-    "reason": "환불 요약도 다음 조회부터 바뀐 대로 보인다는 사용자 결정 반영, 문장 다듬기",
-    "at": "2026-12-15T01:14:01.871061+09:00"
+    "reason": "문장 다듬기",
+    "at": "2026-12-19T03:23:09.665340+09:00"
   }
 }
